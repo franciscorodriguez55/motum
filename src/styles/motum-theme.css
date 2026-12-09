@@ -1,0 +1,713 @@
+:root {
+  /* Gama Cromática Principal Motum */
+  --azul-motum: #005BBB;
+  --indigo-motum: #00338D;
+  --deep-blue-motum: #002F5F;
+
+  /* Gama Cromática Secundaria Motum */
+  --purple-motum: #272445;
+  --olive-motum: #9EB28F;
+  --terra-motum: #CAC0B6;
+
+  /* Paleta Oficial ANIA */
+  --ania-medianoche: #0B1A4A;
+  --ania-azul: #2252E8;
+  --ania-lavanda: #BDBAF0;
+  --ania-indigo: #6170D0;
+  --ania-profundo: #2D3A9E;
+  --ania-niebla: #F3F5FA;
+  --ania-pizarra: #34405C;
+  --ania-ambar: #F5A524;
+
+  /* UI Tokens Modo Claro Corporativo & Margen Maestro Unificado */
+  --bg-page: #FFFFFF;
+  --bg-soft: #F3F5FA;
+  --border-light: #E2E8F0;
+  --text-primary: #002F5F;
+  --text-body: #34405C;
+  --text-muted: #64748B;
+  --shadow-soft: 0 14px 36px rgba(0, 47, 95, 0.08);
+  --shadow-card: 0 4px 20px rgba(0, 47, 95, 0.05);
+  --gutter-x: clamp(1.25rem, 3.5vw, 3.5rem);
+  --header-row-h: 66px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+/* ================================================================= */
+/* CONTENEDOR MAESTRO ALINEADO AL MARGEN DEL MENÚ PRINCIPAL          */
+/* ================================================================= */
+.motum-container,
+.motum-inner-1240 {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--gutter-x);
+}
+
+.section-container {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  padding: clamp(2.25rem, 4vw, 3.25rem) var(--gutter-x) clamp(3.5rem, 6vw, 5rem);
+}
+
+.section-container > h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  line-height: 1.2;
+}
+
+/* ================================================================= */
+/* HEADER CELDAS RECTANGULARES FULL-HEIGHT + FRANJA OSCURA INFERIOR  */
+/* ================================================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #FFFFFF;
+  transition: box-shadow 0.25s ease;
+}
+
+header.is-scrolled {
+  box-shadow: 0 10px 28px rgba(0, 47, 95, 0.12);
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 100%;
+  height: var(--header-row-h);
+  padding: 0 var(--gutter-x);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  background: #FFFFFF;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  z-index: 1002;
+}
+
+.brand-logo img {
+  height: clamp(36px, 4vw, 44px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-drawer {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex: 1;
+  gap: 0.75rem;
+  margin-left: 20px; /* Separación exacta de 20px respecto al logo */
+}
+
+nav.main-menu {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: nowrap;
+}
+
+/* Celdas rectangulares a altura completa (optimizadas para 7 enlaces + ANIA) */
+.nav-item:not(.ania-pill) {
+  position: relative;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--text-body);
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, padding 0.25s ease;
+}
+
+.nav-item .nav-text {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-item .nav-text::after {
+  content: attr(data-label);
+  font-weight: 700;
+  height: 0;
+  visibility: hidden;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Sombreado rectangular de borde a borde al pasar el puntero */
+.nav-item:not(.ania-pill):hover {
+  background-color: #F4F6FA;
+  color: var(--deep-blue-motum);
+  font-weight: 700;
+}
+
+/* Estado seleccionado (.active): texto azul negrita + baliza pulsante fina */
+.nav-item:not(.ania-pill).active {
+  color: var(--azul-motum);
+  font-weight: 700;
+}
+
+.nav-beacon {
+  display: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--azul-motum);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-item:not(.ania-pill).active .nav-beacon {
+  display: inline-block;
+  animation: navCoreFadePulse 2.4s ease-in-out infinite;
+}
+
+.nav-item:not(.ania-pill).active .nav-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.2px solid var(--azul-motum);
+  animation: navBeaconPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes navCoreFadePulse {
+  0%, 100% {
+    transform: scale(0.65);
+    opacity: 0.15;
+  }
+  45% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+}
+
+@keyframes navBeaconPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* ANIA intacta en su píldora original centrada verticalmente */
+.nav-item.ania-pill {
+  align-self: center;
+  color: var(--ania-profundo);
+  background: rgba(189, 186, 240, 0.24);
+  border-radius: 999px;
+  padding: 0.42rem 0.82rem;
+  font-size: 0.81rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin-left: 0.5rem;
+  transition: background 0.2s ease, color 0.2s ease, padding 0.25s ease;
+}
+
+.nav-item.ania-pill .ania-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2252E8;
+  display: inline-block;
+}
+
+.nav-item.ania-pill:hover {
+  background: rgba(189, 186, 240, 0.42);
+  color: var(--ania-profundo);
+}
+
+.nav-item.ania-pill.active {
+  background: var(--ania-azul);
+  color: #FFFFFF;
+}
+
+.nav-item.ania-pill.active .ania-dot {
+  background: #FFFFFF;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: var(--azul-motum);
+  color: var(--azul-motum);
+  background: var(--bg-soft);
+}
+
+/* ================================================================= */
+/* FRANJA INFERIOR OSCURA + "CONFIGURA TU FLOTA" + CARRITO           */
+/* ================================================================= */
+.header-subbar {
+  width: 100%;
+  background: var(--deep-blue-motum);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.74rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-subbar-inner {
+  width: 100%;
+  padding: 0.42rem var(--gutter-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.subbar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.subbar-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+  flex-shrink: 0;
+}
+
+.subbar-links {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.subbar-cta-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.12rem 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.subbar-cta-link:hover,
+.subbar-cta-link.active {
+  color: #7DD3FC;
+}
+
+.subbar-cart-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.subbar-cta-link:hover .subbar-cart-group,
+.subbar-cta-link.active .subbar-cart-group {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.5);
+}
+
+.subbar-cart-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #38BDF8;
+}
+
+/* ================================================================= */
+/* MODO COMPACTO EN SCROLL (SOLO ESCRITORIO > 1240px)                 */
+/* ================================================================= */
+@media (min-width: 1241px) {
+  .nav-container {
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+
+  .brand-logo img {
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-subbar {
+    max-height: 44px;
+    overflow: hidden;
+    transition: max-height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.22s ease,
+                border-color 0.22s ease;
+  }
+
+  header.is-compact .nav-container {
+    height: 52px;
+  }
+
+  header.is-compact .brand-logo img {
+    height: 31px;
+  }
+
+  header.is-compact .nav-item:not(.ania-pill) {
+    font-size: 0.79rem;
+    padding: 0 0.78rem;
+  }
+
+  header.is-compact .nav-item.ania-pill,
+  header.is-compact .btn-ghost {
+    padding-top: 0.32rem;
+    padding-bottom: 0.32rem;
+    font-size: 0.76rem;
+  }
+
+  header.is-compact .header-subbar {
+    max-height: 0;
+    opacity: 0;
+    border-top-color: transparent;
+    pointer-events: none;
+  }
+}
+
+.mobile-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  color: var(--deep-blue-motum);
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 1002;
+}
+
+.mobile-menu-toggle:hover {
+  background: var(--bg-soft);
+  border-color: var(--azul-motum);
+}
+
+@media (max-width: 1240px) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-drawer {
+    display: none;
+    margin-left: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: auto;
+    background: rgba(255, 255, 255, 0.99);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: 0 22px 45px rgba(0, 47, 95, 0.14);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.15rem var(--gutter-x) 1.5rem;
+    gap: 1rem;
+    max-height: calc(100vh - 66px);
+    overflow-y: auto;
+    z-index: 1001;
+  }
+
+  .nav-drawer.open {
+    display: flex;
+  }
+
+  nav.main-menu {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+  }
+
+  .nav-item:not(.ania-pill) {
+    height: auto;
+    padding: 0.75rem 1rem;
+    font-size: 0.92rem;
+    border-radius: 8px;
+    justify-content: flex-start;
+  }
+
+  .nav-item.ania-pill {
+    align-self: flex-start;
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+
+  .header-actions {
+    margin-left: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border-light);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .btn-ghost {
+    padding: 0.72rem 1rem;
+    font-size: 0.88rem;
+    justify-content: center;
+    border-radius: 12px;
+  }
+
+  .subbar-status {
+    display: none;
+  }
+
+  .header-subbar-inner {
+    justify-content: flex-end;
+  }
+}
+
+/* Barra Flotante de Retorno Contextual */
+#context-return-bar {
+  display: none;
+  background: var(--indigo-motum);
+  color: #FFFFFF;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#context-return-bar.visible {
+  display: block;
+}
+
+.return-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.btn-return {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  padding: 0.34rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.btn-return:hover {
+  background: #FFFFFF;
+  color: var(--deep-blue-motum);
+}
+
+/* BOTONES Y COMPONENTES GENERALES */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--azul-motum);
+  background: rgba(0, 91, 187, 0.08);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.btn-primary {
+  background: var(--azul-motum);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 8px 20px rgba(0, 91, 187, 0.25);
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--indigo-motum);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--azul-motum);
+  border: 1px solid var(--border-light);
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-soft);
+  border-color: var(--azul-motum);
+}
+
+.card-light {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-light:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.media-slot {
+  height: 195px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  border: 1.5px dashed #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--azul-motum);
+  margin-bottom: 1rem;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* FOOTER AMPLIO (100% CON --GUTTER-X) */
+footer {
+  width: 100%;
+  border-top: 1px solid var(--border-light);
+  padding: 1.85rem var(--gutter-x);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

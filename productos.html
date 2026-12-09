@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Productos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <style>
+    body { background: #F5F5F7; }
+
+    .store-hero {
+      padding-block: clamp(2rem, 4vw, 3.25rem) 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .store-hero-title {
+      font-size: clamp(1.85rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--deep-blue-motum);
+      max-width: 780px;
+      margin: 0;
+    }
+    .store-hero-title span { color: #6E6E73; font-weight: 600; }
+
+    .store-assist-stack { display: flex; flex-direction: column; gap: 0.85rem; }
+    .assist-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.84rem; }
+    .assist-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #E0ECFF;
+      color: var(--azul-motum);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .assist-item strong { display: block; color: var(--deep-blue-motum); font-weight: 600; }
+    .assist-item a { color: var(--azul-motum); text-decoration: none; font-weight: 500; }
+    .assist-item a:hover { text-decoration: underline; }
+
+    .family-strip-wrapper { padding-block: 0.5rem 2rem; }
+    .family-strip { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; padding: 0.5rem 0; }
+    .family-strip::-webkit-scrollbar { display: none; }
+
+    .family-item {
+      min-width: 102px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0.35rem;
+      transition: transform 0.2s ease;
+    }
+    .family-item:hover { transform: translateY(-3px); }
+    .family-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-blue-motum);
+      box-shadow: 0 6px 18px rgba(0, 47, 95, 0.05);
+      transition: all 0.2s ease;
+    }
+    .family-item:hover .family-icon-box,
+    .family-item.active .family-icon-box {
+      border-color: var(--azul-motum);
+      color: var(--azul-motum);
+      box-shadow: 0 10px 24px rgba(0, 91, 187, 0.14);
+    }
+    .family-item span { font-size: 0.8rem; font-weight: 600; color: #1D1D1F; }
+    .family-item:hover span { color: var(--azul-motum); }
+
+    .shelf-section { margin-bottom: 3rem; position: relative; }
+    .shelf-header { margin-bottom: 1.15rem; }
+    .shelf-title { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 700; color: var(--deep-blue-motum); letter-spacing: -0.015em; margin: 0; }
+    .shelf-title span { color: #6E6E73; font-weight: 500; }
+
+    .shelf-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-block: 0.5rem 1.1rem;
+      padding-inline: var(--gutter-x);
+    }
+    .shelf-track::-webkit-scrollbar { display: none; }
+
+    .shelf-bottom-controls {
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .shelf-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #D9D9DE;
+      border: none;
+      color: #515154;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+    }
+    .shelf-circle-btn:hover:not(:disabled) { background: #C7C7CC; color: #1D1D1F; transform: scale(1.04); }
+    .shelf-circle-btn:disabled { opacity: 0.38; cursor: default; }
+    .shelf-circle-btn i { width: 20px; height: 20px; stroke-width: 2.6; }
+
+    .apple-card {
+      flex: 0 0 min(385px, 84vw);
+      min-height: 465px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 1.65rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .apple-card:hover { transform: scale(1.014); box-shadow: 0 18px 42px rgba(0, 47, 95, 0.11); }
+    .apple-card.dark-pro { background: linear-gradient(160deg, #0B1A4A 0%, #001F3F 100%); color: #FFFFFF; }
+    .apple-card.dark-pro .card-eyebrow { color: #7DD3FC; }
+    .apple-card.dark-pro .card-heading { color: #FFFFFF; }
+    .apple-card.dark-pro .card-sub { color: #CBD5E1; }
+
+    .card-eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #B64400; margin-bottom: 0.4rem; display: block; }
+    .card-eyebrow.blue { color: var(--azul-motum); }
+    .card-heading { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; color: #1D1D1F; line-height: 1.2; margin: 0 0 0.45rem; letter-spacing: -0.015em; }
+    .card-sub { font-size: 0.86rem; color: #515154; line-height: 1.48; margin: 0; }
+
+    .card-device-stage {
+      margin: 1.15rem 0;
+      height: 165px;
+      border-radius: 18px;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      text-align: center;
+      padding: 0.75rem;
+    }
+    .apple-card.dark-pro .card-device-stage { background: rgba(255, 255, 255, 0.06); border-color: rgba(189, 186, 240, 0.25); }
+    .card-device-stage i { width: 40px; height: 40px; color: var(--azul-motum); }
+    .apple-card.dark-pro .card-device-stage i { color: #38BDF8; }
+    .card-device-stage span { font-size: 0.72rem; font-weight: 500; color: #64748B; }
+    .apple-card.dark-pro .card-device-stage span { color: #94A3B8; }
+
+    .card-swatches { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .swatch-pill { font-size: 0.71rem; font-weight: 600; padding: 0.24rem 0.6rem; border-radius: 999px; background: #F1F5F9; color: #334155; }
+    .apple-card.dark-pro .swatch-pill { background: rgba(255, 255, 255, 0.12); color: #E2E8F0; }
+
+    .card-footer-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding-top: 0.85rem; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+    .apple-card.dark-pro .card-footer-actions { border-top-color: rgba(255, 255, 255, 0.12); }
+    .link-detail { font-size: 0.82rem; font-weight: 600; color: var(--azul-motum); background: transparent; border: none; cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: none; }
+    .apple-card.dark-pro .link-detail { color: #7DD3FC; }
+    .link-detail:hover { text-decoration: underline; }
+
+    .value-card {
+      flex: 0 0 min(330px, 80vw);
+      min-height: 230px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .value-card:hover { transform: scale(1.015); box-shadow: 0 14px 32px rgba(0, 47, 95, 0.09); }
+    .value-card i { width: 34px; height: 34px; color: var(--azul-motum); margin-bottom: 1rem; }
+    .value-card h4 { font-size: 1.15rem; font-weight: 700; color: #1D1D1F; line-height: 1.28; margin: 0 0 0.5rem; }
+    .value-card p { font-size: 0.84rem; color: #515154; margin: 0; line-height: 1.48; }
+
+    .spec-modal-backdrop { position: fixed; inset: 0; background: rgba(11, 26, 74, 0.55); backdrop-filter: blur(6px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .spec-modal-backdrop.open { display: flex; }
+    .spec-modal { background: #FFFFFF; border-radius: 24px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: clamp(1.4rem, 3vw, 2.25rem); box-shadow: 0 28px 65px rgba(0, 0, 0, 0.25); position: relative; animation: modalPop 0.25s ease; }
+    @keyframes modalPop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .modal-close-btn { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #F1F5F9; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #334155; }
+    .spec-list-modal { list-style: none; padding: 0; margin: 1.1rem 0 1.5rem; display: grid; gap: 0.6rem; font-size: 0.86rem; color: #1E293B; }
+    .spec-list-modal li { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.55rem 0.8rem; background: #F8FAFC; border-radius: 10px; }
+    .spec-list-modal i { width: 16px; height: 16px; color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main>
+    <section class="motum-container store-hero">
+      <h1 class="store-hero-title">
+        Productos MOTUM. <span>Hardware de precisión para blindar y optimizar tu flota.</span>
+      </h1>
+
+      <div class="store-assist-stack">
+        <div class="assist-item">
+          <div class="assist-avatar"><i data-lucide="box" style="width:18px; height:18px;"></i></div>
+          <div>
+            <strong>¿No sabes qué equipo elegir?</strong>
+            <a href="cotizador.html">Arma tu unidad en el Cotizador 3D →</a>
+          </div>
+        </div>
+        <div class="assist-item">
+          <div class="assist-avatar"><i data-lucide="code-2" style="width:18px; height:18px;"></i></div>
+          <div>
+            <strong>¿Buscas Web Services o API?</strong>
+            <a href="soluciones.html">Explora Soluciones de Software →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="motum-container family-strip-wrapper">
+      <div class="family-strip">
+        <button class="family-item" onclick="scrollToCard('card-track')">
+          <div class="family-icon-box"><i data-lucide="navigation" style="width:28px; height:28px;"></i></div>
+          <span>GPS Track</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('card-core')">
+          <div class="family-icon-box"><i data-lucide="cpu" style="width:28px; height:28px;"></i></div>
+          <span>GPS Core ECM</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('card-hibrido')">
+          <div class="family-icon-box"><i data-lucide="satellite" style="width:28px; height:28px;"></i></div>
+          <span>Satelital Híbrido</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('card-maxcam')">
+          <div class="family-icon-box"><i data-lucide="video" style="width:28px; height:28px;"></i></div>
+          <span>MaxCam Plus IA</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('card-remolque')">
+          <div class="family-icon-box"><i data-lucide="container" style="width:28px; height:28px;"></i></div>
+          <span>GPS Remolques</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('card-backup')">
+          <div class="family-icon-box"><i data-lucide="shield-check" style="width:28px; height:28px;"></i></div>
+          <span>Motum BackUp</span>
+        </button>
+        <button class="family-item" onclick="scrollToCard('shelf-accesorios')">
+          <div class="family-icon-box"><i data-lucide="thermometer" style="width:28px; height:28px;"></i></div>
+          <span>Sensores y OEM</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="shelf-section">
+      <div class="motum-container shelf-header">
+        <h2 class="shelf-title">Línea principal. <span>Elige la inteligencia para cada unidad.</span></h2>
+      </div>
+
+      <div class="shelf-track" id="track-main" onscroll="updateShelfButtons('track-main')">
+        <article class="apple-card" id="card-core">
+          <div>
+            <span class="card-eyebrow">Más vendido • Telemetría Pesada</span>
+            <h3 class="card-heading">GPS Core (Telematics)</h3>
+            <p class="card-sub">Lectura directa de computadora de motor ECM para controlar diésel, ralentí y prevención de robo.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="cpu"></i><span>[ RENDER / FOTO EQUIPO GPS CORE ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">J1939 / OBD-II</span>
+              <span class="swatch-pill">Anti-Jammer</span>
+              <span class="swatch-pill">Combustible ECM</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('core')">Ficha técnica +</button>
+              <button class="btn-primary" style="padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apple-card dark-pro" id="card-hibrido">
+          <div>
+            <span class="card-eyebrow">Cobertura Global Iridium</span>
+            <h3 class="card-heading">Satelital / Motum Híbrido</h3>
+            <p class="card-sub">Comunicación dual celular + satélite de órbita baja. Opera incluso sin señal o bajo ataque jammer.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="satellite"></i><span>[ RENDER / FOTO EQUIPO SATELITAL ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">Red Iridium</span>
+              <span class="swatch-pill">Paro vía Satélite</span>
+              <span class="swatch-pill">Conmutación Auto</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('hibrido')">Ficha técnica +</button>
+              <button class="btn-primary" style="background:#FFFFFF; color:#002F5F; padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apple-card dark-pro" id="card-maxcam">
+          <div>
+            <span class="card-eyebrow">Videotelemática con IA</span>
+            <h3 class="card-heading">MaxCam Plus IA</h3>
+            <p class="card-sub">Cámara dual Full HD (carretera + cabina) con visión artificial y alertas vocales inmediatas de Ania.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="video"></i><span>[ RENDER / FOTO MAXCAM PLUS IA ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">DMS Fatiga</span>
+              <span class="swatch-pill">ADAS Colisión</span>
+              <span class="swatch-pill">Copiloto Ania</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('maxcam')">Ficha técnica +</button>
+              <button class="btn-primary" style="background:#FFFFFF; color:#002F5F; padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apple-card" id="card-track">
+          <div>
+            <span class="card-eyebrow blue">Rastreo & Última Milla</span>
+            <h3 class="card-heading">GPS Track</h3>
+            <p class="card-sub">Localización en tiempo real, geocercas dinámicas y paro remoto. Disponible en versión Plug & Play.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="navigation"></i><span>[ RENDER / FOTO GPS TRACK ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">Fast Installation</span>
+              <span class="swatch-pill">Paro de Motor</span>
+              <span class="swatch-pill">Antitamper</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('track')">Ficha técnica +</button>
+              <button class="btn-primary" style="padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apple-card" id="card-remolque">
+          <div>
+            <span class="card-eyebrow blue">Cajas Secas y Refrigeradas</span>
+            <h3 class="card-heading">GPS para Remolques</h3>
+            <p class="card-sub">Rastreo autónomo de larga duración para cajas desacopladas, temperatura fría y quinta rueda.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="container"></i><span>[ RENDER / FOTO SPOT TRACK REMOLQUE ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">Batería Autónoma</span>
+              <span class="swatch-pill">Quinta Rueda</span>
+              <span class="swatch-pill">Cadena de Frío</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('remolque')">Ficha técnica +</button>
+              <button class="btn-primary" style="padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="apple-card" id="card-backup">
+          <div>
+            <span class="card-eyebrow">Segunda Línea de Defensa</span>
+            <h3 class="card-heading">Motum BackUp</h3>
+            <p class="card-sub">Equipo oculto con batería independiente y bloqueo remoto para frustrar robos especializados.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="shield-check"></i><span>[ RENDER / FOTO MOTUM BACKUP ]</span></div>
+          <div>
+            <div class="card-swatches">
+              <span class="swatch-pill">Instalación Oculta</span>
+              <span class="swatch-pill">Bloqueo Independiente</span>
+            </div>
+            <div class="card-footer-actions">
+              <button class="link-detail" onclick="openSpecModal('backup')">Ficha técnica +</button>
+              <button class="btn-primary" style="padding:0.5rem 1.05rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar en 3D</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="motum-container shelf-bottom-controls">
+        <button class="shelf-circle-btn" id="prev-track-main" onclick="scrollShelf('track-main', -360)" aria-label="Producto anterior"><i data-lucide="chevron-left"></i></button>
+        <button class="shelf-circle-btn" id="next-track-main" onclick="scrollShelf('track-main', 360)" aria-label="Siguiente producto"><i data-lucide="chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section class="shelf-section" id="shelf-accesorios">
+      <div class="motum-container shelf-header">
+        <h2 class="shelf-title">Sensores y conectividad. <span>Complementa cada unidad y conecta tus datos.</span></h2>
+      </div>
+
+      <div class="shelf-track" id="track-acc" onscroll="updateShelfButtons('track-acc')">
+        <article class="apple-card">
+          <div>
+            <span class="card-eyebrow blue">Integración de Fábrica</span>
+            <h3 class="card-heading">Enlace Freightliner OEM</h3>
+            <p class="card-sub">Habilita telemetría Motum Plug / Clon en unidades Cascadia y M2 sin intervenir arneses originales.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="truck"></i><span>[ TRACTOCAMIÓN FREIGHTLINER OEM ]</span></div>
+          <div class="card-footer-actions">
+            <span style="font-size:0.78rem; color:#64748B;">Sin intervención de arnés</span>
+            <a href="soluciones.html#oem-freightliner" class="link-detail">Ver integración →</a>
+          </div>
+        </article>
+
+        <article class="apple-card">
+          <div>
+            <span class="card-eyebrow blue">Carga y Seguridad</span>
+            <h3 class="card-heading">Kit Sensores de Caja y Frío</h3>
+            <p class="card-sub">Sensores inalámbricos de apertura de puertas, desenganche en quinta rueda y temperatura multipunto.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="thermometer"></i><span>[ SENSORES PUERTA / TEMPERATURA ]</span></div>
+          <div class="card-footer-actions">
+            <span style="font-size:0.78rem; color:#64748B;">Alertas en tiempo real</span>
+            <button class="btn-secondary" style="padding:0.45rem 0.95rem; font-size:0.8rem;" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Agregar a cotización</button>
+          </div>
+        </article>
+
+        <article class="apple-card">
+          <div>
+            <span class="card-eyebrow blue">Ecosistema Software</span>
+            <h3 class="card-heading">Web Services & APIs</h3>
+            <p class="card-sub">Conecta la información de todos estos equipos hacia tu ERP, TMS o torre de control con Web Services a la medida.</p>
+          </div>
+          <div class="card-device-stage"><i data-lucide="webhook"></i><span>[ ARQUITECTURA API / WEB SERVICE ]</span></div>
+          <div class="card-footer-actions">
+            <span style="font-size:0.78rem; color:#64748B;">Genérico o a la medida</span>
+            <a href="soluciones.html" class="link-detail">Ir a Soluciones →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="motum-container shelf-bottom-controls">
+        <button class="shelf-circle-btn" id="prev-track-acc" onclick="scrollShelf('track-acc', -360)" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
+        <button class="shelf-circle-btn" id="next-track-acc" onclick="scrollShelf('track-acc', 360)" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section class="shelf-section">
+      <div class="motum-container shelf-header">
+        <h2 class="shelf-title">El respaldo completo. <span>Tecnología diseñada por transportistas.</span></h2>
+      </div>
+
+      <div class="shelf-track" id="track-value" onscroll="updateShelfButtons('track-value')">
+        <div class="value-card"><div><i data-lucide="wrench"></i><h4>Instalación certificada en tu patio.</h4><p>Ingeniería de campo con cobertura nacional para equipar tu flota sin detener tu operación.</p></div></div>
+        <div class="value-card"><div><i data-lucide="sparkles"></i><h4>Potenciado por Ania IA 24/7.</h4><p>Cada dispositivo alimenta a nuestro Agente Neuronal para filtrar el 99% de falsas alarmas.</p></div></div>
+        <div class="value-card"><div><i data-lucide="credit-card"></i><h4>Esquemas flexibles a 24 y 36 meses.</h4><p>Adquiere tu equipamiento de contado o bajo licenciamiento mensual adaptado a tu flujo.</p></div></div>
+        <div class="value-card"><div><i data-lucide="headset"></i><h4>Centro de Reacción y Monitoreo.</h4><p>Protocolos activos de paro de motor seguro y acompañamiento ante intentos de robo.</p></div></div>
+      </div>
+
+      <div class="motum-container shelf-bottom-controls">
+        <button class="shelf-circle-btn" id="prev-track-value" onclick="scrollShelf('track-value', -330)" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
+        <button class="shelf-circle-btn" id="next-track-value" onclick="scrollShelf('track-value', 330)" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
+      </div>
+    </section>
+  </main>
+
+  <div class="spec-modal-backdrop" id="spec-modal" onclick="if(event.target===this) closeSpecModal()">
+    <div class="spec-modal">
+      <button class="modal-close-btn" onclick="closeSpecModal()" aria-label="Cerrar"><i data-lucide="x" style="width:18px; height:18px;"></i></button>
+      <span class="card-eyebrow blue" id="modal-tag">Especificaciones Técnicas</span>
+      <h3 id="modal-title" style="font-size:1.45rem; color:var(--deep-blue-motum); margin:0 0 0.4rem;">GPS Core</h3>
+      <p id="modal-desc" style="font-size:0.88rem; color:var(--text-body); margin:0;"></p>
+      <ul class="spec-list-modal" id="modal-specs"></ul>
+      <div style="display:flex; gap:0.75rem; justify-content:flex-end; flex-wrap:wrap;">
+        <a id="modal-sol-link" href="soluciones.html" class="btn-secondary">Ver Web Services compatibles</a>
+        <button id="modal-cot-btn" class="btn-primary">Simular en Cotizador 3D</button>
+      </div>
+    </div>
+  </div>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script>
+    const specsData = {
+      core: {
+        tag: 'Telemetría de Motor ECM',
+        title: 'GPS Core (Motum Telematics)',
+        desc: 'Extrae variables críticas directamente de la computadora del tractocamión para maximizar rendimiento de combustible y proteger el motor.',
+        specs: [
+          'Lectura directa de bus de datos J1939 / J1708 / OBD-II',
+          'Medición real de litros consumidos, horas de ralentí, RPM y odómetro',
+          'Detección inmediata de inhibidores de señal (Jammer)',
+          'Diagnóstico preventivo de códigos de falla DTC en tiempo real',
+          'Compatible con Web Service Genérico y Web Service a la Medida'
+        ],
+        cotUrl: 'cotizador.html?producto=telematics',
+        solUrl: 'soluciones.html#ws-medida'
+      },
+      hibrido: {
+        tag: 'Conectividad Dual Celular + Satélite',
+        title: 'Satelital / Motum Híbrido',
+        desc: 'Blindaje de comunicación continuo mediante red celular LTE y constelación satelital Iridium de órbita baja.',
+        specs: [
+          'Conmutación automática a satélite al perder cobertura celular o detectar jammer',
+          'Envío de alerta de pánico y comando de paro de motor seguro vía satélite',
+          'Antena satelital de alta sensibilidad diseñada para cabina pesada',
+          'Integración directa con Torres de Control 24/7 y ERP logísticos'
+        ],
+        cotUrl: 'cotizador.html?producto=hibrido',
+        solUrl: 'soluciones.html#integraciones-erp'
+      },
+      maxcam: {
+        tag: 'Videotelemática con Inteligencia Artificial',
+        title: 'MaxCam Plus IA',
+        desc: 'Sistema de visión artificial dual que analiza simultáneamente el camino y al operador para prevenir siniestros viales.',
+        specs: [
+          'Cámara frontal ADAS: alerta de colisión frontal y salida de carril',
+          'Cámara en cabina DMS: detección de fatiga, microsueños, distracción y celular',
+          'Soporte para cámaras auxiliares en caja de carga o puntos ciegos',
+          'Alertas vocales preventivas en cabina mediante Ania by Motum'
+        ],
+        cotUrl: 'cotizador.html?producto=maxcam',
+        solUrl: 'ania.html'
+      },
+      track: {
+        tag: 'Rastreo Satelital & Última Milla',
+        title: 'GPS Track / Fast Installation',
+        desc: 'Localización precisa segundo a segundo con geocercas inteligentes y control remoto para flotas ligeras y pesadas.',
+        specs: [
+          'Reporte continuo de ubicación, velocidad, rumbo y estado de ignición',
+          'Paro de motor remoto seguro y alerta de desconexión (Antitamper)',
+          'Disponible en versión cableada o autoinstalable Plug & Play',
+          'Consumo inmediato vía Web Service Genérico'
+        ],
+        cotUrl: 'cotizador.html?producto=track',
+        solUrl: 'soluciones.html#ws-generico'
+      },
+      remolque: {
+        tag: 'Rastreo Autónomo de Activos',
+        title: 'GPS para Remolques (Spot Track)',
+        desc: 'Control total de cajas secas, plataformas y cajas refrigeradas incluso cuando están desacopladas del tractocamión.',
+        specs: [
+          'Batería interna recargable de alta autonomía',
+          'Sensor magnético de desenganche en quinta rueda',
+          'Monitoreo de apertura de puertas y sensores de temperatura para cadena de frío',
+          'Trazabilidad para operadores 3PL y generadores de carga'
+        ],
+        cotUrl: 'cotizador.html?producto=backup',
+        solUrl: 'soluciones.html#integraciones-erp'
+      },
+      backup: {
+        tag: 'Segunda Línea de Defensa',
+        title: 'Motum BackUp',
+        desc: 'Dispositivo secundario instalado de forma encubierta para garantizar la recuperación patrimonial ante sabotaje.',
+        specs: [
+          'Instalación oculta de alta complejidad',
+          'Batería de respaldo propia y circuito de paro de motor independiente',
+          'Activación remota desde Centro de Reacción y Monitoreo 24/7'
+        ],
+        cotUrl: 'cotizador.html?producto=backup',
+        solUrl: 'soporte.html'
+      }
+    };
+
+    function scrollShelf(trackId, distance) {
+      const el = document.getElementById(trackId);
+      if (el) el.scrollBy({ left: distance, behavior: 'smooth' });
+    }
+
+    function updateShelfButtons(trackId) {
+      const track = document.getElementById(trackId);
+      const prevBtn = document.getElementById('prev-' + trackId);
+      const nextBtn = document.getElementById('next-' + trackId);
+      if (!track || !prevBtn || !nextBtn) return;
+      prevBtn.disabled = track.scrollLeft <= 5;
+      nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+    }
+
+    function scrollToCard(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    function openSpecModal(key) {
+      const data = specsData[key];
+      if (!data) return;
+      document.getElementById('modal-tag').textContent = data.tag;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+      document.getElementById('modal-specs').innerHTML = data.specs
+        .map(s => `<li><i data-lucide="check-circle-2"></i><span>${s}</span></li>`)
+        .join('');
+      document.getElementById('modal-sol-link').href = data.solUrl;
+      document.getElementById('modal-cot-btn').onclick = () => goWithReturn(data.cotUrl, 'Productos');
+      document.getElementById('spec-modal').classList.add('open');
+      if (window.refreshIcons) window.refreshIcons();
+    }
+
+    function closeSpecModal() { document.getElementById('spec-modal').classList.remove('open'); }
+
+    window.addEventListener('DOMContentLoaded', () => ['track-main', 'track-acc', 'track-value'].forEach(updateShelfButtons));
+    window.addEventListener('resize', () => ['track-main', 'track-acc', 'track-value'].forEach(updateShelfButtons));
+  </script>
+</body>
+</html>

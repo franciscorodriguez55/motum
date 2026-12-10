@@ -1,10 +1,7 @@
 /**
  * MOTUM - Escenario Lineal 2D Interactivo (Inicio)
- * - Edificio del almacén asentado (+64) y gasolinera en +88 sobre la carretera.
- * - Conjunto SUV + ratero separado un poco del camión, manteniendo su distancia entre sí.
- * - Escena del accidente desplazada un poco más a la derecha.
- * - Unidad con sus 5 llantas apenas arriba de la línea punteada central.
- * - Montañas con claros/valles abiertos (oscuros atrás, claros adelante) y variedad de árboles en tonos Motum.
+ * - Llegada suave a cada escena/hito sin salto hacia atrás al detenerse.
+ * - Fondo con montañas reales difuminadas y carretera de asfalto en movimiento continuo.
  */
 
 const NIGHT_MODE = false;
@@ -369,17 +366,19 @@ let height = 0;
 let lastTimestamp = performance.now();
 
 const TRUCK_ASSET_PATHS = {
-  body: 'imagenes/camion-motum.png',
-  wheel: 'imagenes/llanta-motum.png',
-  warehouse: 'imagenes/almacen-motum.png',
-  suv: 'imagenes/suv-interceptor.png',
-  thief: 'imagenes/ladron-interceptor.png',
-  accident: 'imagenes/accidente-pipa.png',
-  gasStation: 'imagenes/gasolinera-motum.png',
-  aniaTower: 'imagenes/torre-ania.png'
+  background: '/imagenes/fondo-carretera-motum.jpg',
+  body: '/imagenes/camion-motum.png',
+  wheel: '/imagenes/llanta-motum.png',
+  warehouse: '/imagenes/almacen-motum.png',
+  suv: '/imagenes/suv-interceptor.png',
+  thief: '/imagenes/ladron-interceptor.png',
+  accident: '/imagenes/accidente-pipa.png',
+  gasStation: '/imagenes/gasolinera-motum.png',
+  aniaTower: '/imagenes/torre-ania.png'
 };
 
 const truckAssets = {
+  bgImg: new Image(),
   bodyImg: new Image(),
   wheelImg: new Image(),
   warehouseImg: new Image(),
@@ -388,6 +387,7 @@ const truckAssets = {
   accidentImg: new Image(),
   gasStationImg: new Image(),
   aniaTowerImg: new Image(),
+  bgLoaded: false,
   bodyLoaded: false,
   wheelLoaded: false,
   warehouseLoaded: false,
@@ -407,6 +407,12 @@ const TRUCK_AXLES_UV = [
 ];
 
 function preloadTruckAssets() {
+  truckAssets.bgImg.onload = () => {
+    truckAssets.bgLoaded = true;
+  };
+  truckAssets.bgImg.onerror = () => {
+    console.warn('No se pudo cargar el fondo en:', truckAssets.bgImg.src);
+  };
   truckAssets.bodyImg.onload = () => {
     truckAssets.bodyLoaded = true;
   };
@@ -432,6 +438,7 @@ function preloadTruckAssets() {
     truckAssets.aniaTowerLoaded = true;
   };
 
+  truckAssets.bgImg.src = TRUCK_ASSET_PATHS.background;
   truckAssets.bodyImg.src = TRUCK_ASSET_PATHS.body;
   truckAssets.wheelImg.src = TRUCK_ASSET_PATHS.wheel;
   truckAssets.warehouseImg.src = TRUCK_ASSET_PATHS.warehouse;
@@ -623,243 +630,108 @@ function resizeCanvas() {
 }
 
 /* ==========================================================================
-   4. MONTAÑAS CON CLAROS (OSCUROS ATRÁS, CLAROS ADELANTE) + ÁRBOLES VARIADOS
+   4. FONDO CON MONTAÑAS REALES DIFUMINADAS + PAVIMENTO ASFÁLTICO EN MOVIMIENTO
    ========================================================================== */
-function drawIllustratedMountains(roadLineY) {
+function drawHighwayBackground(roadLineY) {
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, roadLineY);
+  skyGrad.addColorStop(0, '#BFD8F2');
+  skyGrad.addColorStop(0.55, '#E4EFFA');
+  skyGrad.addColorStop(1, '#F6F9FC');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, width, roadLineY);
+
+  if (!truckAssets.bgLoaded || truckAssets.bgImg.naturalWidth <= 0) return;
+
+  const img = truckAssets.bgImg;
+  const natW = img.naturalWidth;
+  const natH = img.naturalHeight;
+
+  const horizonUV = 0.675;
+  const bgScale = Math.max(roadLineY / (natH * horizonUV), (width / natW) * 1.65);
+  const drawW = natW * bgScale;
+  const drawH = natH * bgScale;
+  const bgY = roadLineY - drawH * horizonUV;
+
+  // Desplazamiento suave y acotado sin cortes ni brincos de módulo
+  const panRange = Math.max(80, drawW - width);
+  const smoothRatio = 1 - Math.exp(-state.worldX * 0.000045);
+  const bgX = -panRange * smoothRatio;
+
   ctx.save();
-
-  const period = 1680;
-
-  // 1) Capa trasera oscura con claros/valles abiertos (no todo lleno de montaña)
-  const darkOffset = (((state.worldX * 0.42) % period) + period) % period;
-  ctx.fillStyle = '#123561';
   ctx.beginPath();
-  ctx.moveTo(-period, roadLineY);
-  for (let x = -period; x <= width + period * 2; x += period) {
-    const dx = x - darkOffset;
-    ctx.lineTo(dx, roadLineY - 8);
-    ctx.bezierCurveTo(dx + 140, roadLineY - 78, dx + 260, roadLineY - 168, dx + 410, roadLineY - 135);
-    ctx.bezierCurveTo(dx + 540, roadLineY - 105, dx + 620, roadLineY - 6, dx + 820, roadLineY - 4);
-    ctx.bezierCurveTo(dx + 1010, roadLineY - 4, dx + 1140, roadLineY - 155, dx + 1290, roadLineY - 122);
-    ctx.bezierCurveTo(dx + 1420, roadLineY - 94, dx + 1500, roadLineY - 8, dx + 1680, roadLineY - 8);
-  }
-  ctx.lineTo(width + period * 2, roadLineY);
-  ctx.closePath();
-  ctx.fill();
+  ctx.rect(0, 0, width, roadLineY);
+  ctx.clip();
 
-  // 2) Capa media azul intermedio con claros amplios
-  const midOffset = (((state.worldX * 0.30) % period) + period) % period;
-  ctx.fillStyle = '#5B8DC2';
-  ctx.beginPath();
-  ctx.moveTo(-period, roadLineY);
-  for (let x = -period; x <= width + period * 2; x += period) {
-    const px = x - midOffset;
-    ctx.lineTo(px, roadLineY - 4);
-    ctx.bezierCurveTo(px + 130, roadLineY - 46, px + 240, roadLineY - 104, px + 375, roadLineY - 82);
-    ctx.bezierCurveTo(px + 490, roadLineY - 64, px + 570, roadLineY - 3, dxToZero(px + 780), roadLineY - 3);
-    ctx.bezierCurveTo(px + 990, roadLineY - 3, px + 1120, roadLineY - 98, px + 1265, roadLineY - 76);
-    ctx.bezierCurveTo(px + 1390, roadLineY - 56, px + 1475, roadLineY - 4, px + 1680, roadLineY - 4);
-  }
-  ctx.lineTo(width + period * 2, roadLineY);
-  ctx.closePath();
-  ctx.fill();
+  ctx.filter = 'blur(0.5px)';
+  ctx.drawImage(img, 0, 0, natW, natH, bgX, bgY, drawW, drawH);
+  ctx.filter = 'none';
 
-  // 3) Capa frontal clara con lomeríos suaves y claros abiertos
-  const lightOffset = (((state.worldX * 0.24) % period) + period) % period;
-  ctx.fillStyle = '#CFE2F3';
-  ctx.beginPath();
-  ctx.moveTo(-period, roadLineY);
-  for (let x = -period; x <= width + period * 2; x += period) {
-    const lx = x - lightOffset;
-    ctx.lineTo(lx, roadLineY - 2);
-    ctx.bezierCurveTo(lx + 150, roadLineY - 22, lx + 265, roadLineY - 66, lx + 390, roadLineY - 52);
-    ctx.bezierCurveTo(lx + 495, roadLineY - 40, lx + 565, roadLineY - 2, lx + 770, roadLineY - 2);
-    ctx.bezierCurveTo(lx + 980, roadLineY - 2, lx + 1115, roadLineY - 62, lx + 1255, roadLineY - 48);
-    ctx.bezierCurveTo(lx + 1380, roadLineY - 36, lx + 1465, roadLineY - 2, lx + 1680, roadLineY - 2);
-  }
-  ctx.lineTo(width + period * 2, roadLineY);
-  ctx.closePath();
-  ctx.fill();
+  const horizonBlend = ctx.createLinearGradient(0, roadLineY - 40, 0, roadLineY);
+  horizonBlend.addColorStop(0, 'rgba(232, 240, 248, 0)');
+  horizonBlend.addColorStop(1, 'rgba(107, 114, 124, 0.25)');
+  ctx.fillStyle = horizonBlend;
+  ctx.fillRect(0, roadLineY - 40, width, 40);
 
   ctx.restore();
 }
 
-function dxToZero(v) {
-  return v;
-}
-
-function drawVariedTree(tx, ty, scale, type, colorMain, colorDark) {
-  const s = scale;
-  ctx.save();
-  ctx.translate(tx, ty);
-
-  // Tronco en tono azul oscuro de Motum
-  ctx.fillStyle = colorDark;
-  ctx.fillRect(-2.4 * s, -13 * s, 4.8 * s, 13 * s);
-
-  if (type === 'tallPine') {
-    // Pino alto y esbelto
-    ctx.fillStyle = colorMain;
-    ctx.beginPath();
-    ctx.moveTo(0, -42 * s);
-    ctx.lineTo(-9 * s, -26 * s);
-    ctx.lineTo(-4.5 * s, -26 * s);
-    ctx.lineTo(-12 * s, -11 * s);
-    ctx.lineTo(12 * s, -11 * s);
-    ctx.lineTo(4.5 * s, -26 * s);
-    ctx.lineTo(9 * s, -26 * s);
-    ctx.closePath();
-    ctx.fill();
-  } else if (type === 'widePine') {
-    // Pino ancho de ramas marcadas
-    ctx.fillStyle = colorMain;
-    ctx.beginPath();
-    ctx.moveTo(0, -34 * s);
-    ctx.lineTo(-13 * s, -22 * s);
-    ctx.lineTo(-7 * s, -22 * s);
-    ctx.lineTo(-16 * s, -10 * s);
-    ctx.lineTo(16 * s, -10 * s);
-    ctx.lineTo(7 * s, -22 * s);
-    ctx.lineTo(13 * s, -22 * s);
-    ctx.closePath();
-    ctx.fill();
-  } else if (type === 'branchy') {
-    // Árbol de copa abierta con ramas y huecos
-    ctx.strokeStyle = colorDark;
-    ctx.lineWidth = 2.3 * s;
-    ctx.beginPath();
-    ctx.moveTo(0, -10 * s);
-    ctx.lineTo(-8 * s, -19 * s);
-    ctx.moveTo(0, -12 * s);
-    ctx.lineTo(8.5 * s, -20 * s);
-    ctx.moveTo(0, -14 * s);
-    ctx.lineTo(0, -24 * s);
-    ctx.stroke();
-
-    ctx.fillStyle = colorMain;
-    ctx.beginPath();
-    ctx.arc(-9 * s, -20 * s, 6.8 * s, 0, Math.PI * 2);
-    ctx.arc(9 * s, -21 * s, 6.5 * s, 0, Math.PI * 2);
-    ctx.arc(0, -27 * s, 8.5 * s, 0, Math.PI * 2);
-    ctx.fill();
-  } else {
-    // Árbol de copa redondeada con contraste lateral
-    ctx.fillStyle = colorMain;
-    ctx.beginPath();
-    ctx.arc(-7.5 * s, -19 * s, 7.5 * s, 0, Math.PI * 2);
-    ctx.arc(7.5 * s, -19 * s, 7.2 * s, 0, Math.PI * 2);
-    ctx.arc(0, -25 * s, 9.8 * s, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = colorDark;
-    ctx.beginPath();
-    ctx.arc(3.5 * s, -17 * s, 6 * s, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.restore();
-}
-
-function drawRoadsideTrees(roadLineY) {
-  const treePeriod = 1680;
-  const treeOffset = (((state.worldX * 0.24) % treePeriod) + treePeriod) % treePeriod;
-
-  // Varios tipos de árboles distribuidos con espacios abiertos
-  const treeList = [
-    { dx: 190, yOffset: -12, scale: 1.12, type: 'tallPine', main: '#7FA8D4', dark: '#4A79AC' },
-    { dx: 255, yOffset: -18, scale: 1.05, type: 'branchy', main: '#95BCE4', dark: '#5B8DC2' },
-    { dx: 430, yOffset: -14, scale: 1.20, type: 'round', main: '#7FA8D4', dark: '#4A79AC' },
-    { dx: 790, yOffset: -4, scale: 1.08, type: 'widePine', main: '#95BCE4', dark: '#5B8DC2' },
-    { dx: 1090, yOffset: -12, scale: 1.16, type: 'branchy', main: '#7FA8D4', dark: '#4A79AC' },
-    { dx: 1270, yOffset: -16, scale: 1.22, type: 'tallPine', main: '#95BCE4', dark: '#5B8DC2' },
-    { dx: 1335, yOffset: -10, scale: 1.06, type: 'round', main: '#7FA8D4', dark: '#4A79AC' }
-  ];
-
-  ctx.save();
-  for (let base = -treePeriod; base <= width + treePeriod * 2; base += treePeriod) {
-    treeList.forEach((t) => {
-      const tx = base + t.dx - treeOffset;
-      if (tx < -90 || tx > width + 90) return;
-      drawVariedTree(tx, roadLineY + t.yOffset, t.scale, t.type, t.main, t.dark);
-    });
-  }
-  ctx.restore();
-}
-
-function drawHighwayLamps(roadLineY) {
-  const lampPeriod = 720;
-  const lampOffset = (((state.worldX * 0.85) % lampPeriod) + lampPeriod) % lampPeriod;
-  const poleTopY = roadLineY - 168;
-
-  ctx.save();
-  for (let lx = -lampPeriod; lx <= width + lampPeriod; lx += lampPeriod) {
-    const px = lx - lampOffset;
-    if (px < -100 || px > width + 100) continue;
-
-    ctx.fillStyle = 'rgba(62, 82, 108, 0.88)';
-    ctx.fillRect(px - 6, roadLineY - 4, 12, 4);
-
-    ctx.strokeStyle = 'rgba(62, 82, 108, 0.88)';
-    ctx.lineWidth = 3.2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(px, roadLineY - 2);
-    ctx.lineTo(px, poleTopY);
-    ctx.lineTo(px + 32, poleTopY - 6);
-    ctx.stroke();
-
-    const glow = ctx.createRadialGradient(px + 32, poleTopY - 3, 1, px + 32, poleTopY - 3, 18);
-    glow.addColorStop(0, 'rgba(255, 244, 198, 0.85)');
-    glow.addColorStop(1, 'rgba(255, 244, 198, 0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(px + 32, poleTopY - 3, 18, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 248, 220, 0.98)';
-    ctx.beginPath();
-    ctx.ellipse(px + 32, poleTopY - 3, 8, 3, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawRoadAndLeftGradient(roadLineY, dashY) {
+function drawRealisticPavementRoad(roadLineY, dashY) {
   const roadBottom = height;
-  const roadGrad = ctx.createLinearGradient(0, roadLineY, 0, roadBottom);
-  roadGrad.addColorStop(0, '#D6DFEA');
-  roadGrad.addColorStop(0.22, '#C7D1DE');
-  roadGrad.addColorStop(0.7, '#B8C4D4');
-  roadGrad.addColorStop(1, '#AAB7C8');
-  ctx.fillStyle = roadGrad;
-  ctx.fillRect(0, roadLineY, width, roadBottom - roadLineY);
+  const roadHeight = Math.max(120, roadBottom - roadLineY);
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-  ctx.fillRect(0, roadLineY, width, 2);
+  const asphaltGrad = ctx.createLinearGradient(0, roadLineY, 0, roadBottom);
+  asphaltGrad.addColorStop(0, '#6B727C');
+  asphaltGrad.addColorStop(0.18, '#5E6570');
+  asphaltGrad.addColorStop(0.58, '#515862');
+  asphaltGrad.addColorStop(1, '#444A54');
+  ctx.fillStyle = asphaltGrad;
+  ctx.fillRect(0, roadLineY, width, roadHeight);
 
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-  ctx.fillRect(0, roadLineY + 18, width, 1.5);
+  const horizonShadow = ctx.createLinearGradient(0, roadLineY, 0, roadLineY + 22);
+  horizonShadow.addColorStop(0, 'rgba(15, 23, 42, 0.28)');
+  horizonShadow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = horizonShadow;
+  ctx.fillRect(0, roadLineY, width, 22);
+
+  const grainPeriod = 112;
+  const grainOffset = (((state.worldX * 0.85) % grainPeriod) + grainPeriod) % grainPeriod;
+  ctx.save();
+  for (let gx = -grainPeriod; gx <= width + grainPeriod; gx += grainPeriod) {
+    const baseX = gx - grainOffset;
+    for (let i = 0; i < 42; i++) {
+      const rx = baseX + ((i * 29) % grainPeriod);
+      const ry = roadLineY + 3 + ((i * 19 + Math.floor(rx * 0.17)) % Math.max(20, roadHeight - 6));
+      if (i % 3 === 0) {
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.08)';
+        ctx.fillRect(rx, ry, 2, 1.2);
+      } else {
+        ctx.fillStyle = 'rgba(17, 24, 39, 0.14)';
+        ctx.fillRect(rx, ry, 2.2, 1.4);
+      }
+    }
+  }
+  ctx.restore();
+
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.35)';
+  ctx.fillRect(0, roadLineY + 1, width, 1.5);
 
   const dashPeriod = 140;
   const dashOffset = (((state.worldX * 0.85) % dashPeriod) + dashPeriod) % dashPeriod;
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+  ctx.fillStyle = 'rgba(248, 250, 252, 0.78)';
   for (let dx = -dashPeriod; dx <= width + dashPeriod; dx += dashPeriod) {
     ctx.fillRect(dx - dashOffset, dashY, 68, 3);
   }
-
-  drawIllustratedMountains(roadLineY);
-  drawRoadsideTrees(roadLineY);
-  drawHighwayLamps(roadLineY);
 }
 
 function drawLeftTextOverlayVeil(roadLineY) {
-  const leftEditorialWash = ctx.createLinearGradient(0, 0, width * 0.68, 0);
-  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.97)');
-  leftEditorialWash.addColorStop(0.42, 'rgba(255, 255, 255, 0.76)');
-  leftEditorialWash.addColorStop(0.74, 'rgba(255, 255, 255, 0.24)');
+  const veilWidth = Math.min(width, Math.max(width * 0.78, 720));
+  const leftEditorialWash = ctx.createLinearGradient(0, 0, veilWidth, 0);
+  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+  leftEditorialWash.addColorStop(0.38, 'rgba(255, 255, 255, 0.72)');
+  leftEditorialWash.addColorStop(0.72, 'rgba(255, 255, 255, 0.20)');
   leftEditorialWash.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = leftEditorialWash;
-  ctx.fillRect(0, 0, width * 0.68, height);
+  ctx.fillRect(0, 0, veilWidth, height);
 
   const leftTextHalo = ctx.createRadialGradient(
     width * 0.19,
@@ -869,11 +741,11 @@ function drawLeftTextOverlayVeil(roadLineY) {
     height * 0.30,
     width * 0.42
   );
-  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-  leftTextHalo.addColorStop(0.68, 'rgba(255, 255, 255, 0.45)');
+  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
+  leftTextHalo.addColorStop(0.68, 'rgba(255, 255, 255, 0.38)');
   leftTextHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = leftTextHalo;
-  ctx.fillRect(0, 0, width * 0.62, roadLineY);
+  ctx.fillRect(0, 0, veilWidth, roadLineY);
 }
 
 /* Almacén bajado (+64) para asentarse justo en el borde superior de la carretera */
@@ -986,6 +858,11 @@ function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
   ctx.save();
   ctx.translate(truckX, baseTruckY);
 
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+  ctx.beginPath();
+  ctx.ellipse(drawW * 0.02, -drawH * 0.10, drawW * 0.43, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+
   ctx.save();
   ctx.rotate(cabinPitch);
   ctx.drawImage(truckAssets.bodyImg, leftX, topY, drawW, drawH);
@@ -1083,28 +960,21 @@ function animate(now) {
   ctx.clearRect(0, 0, width, height);
 
   const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, roadLineY);
-  skyGrad.addColorStop(0, '#BFD8F2');
-  skyGrad.addColorStop(0.55, '#E4EFFA');
-  skyGrad.addColorStop(1, '#F6F9FC');
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, width, height);
-
   const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
 
+  // Curva simétrica que empieza en 0 y llega a 0 sin salto al detenerse
   const travelOffset = state.isMoving
-    ? Math.sin(state.arrivalProgress * Math.PI) * (width < 960 ? 85 : 140)
+    ? Math.sin(state.arrivalProgress * Math.PI) * (width < 960 ? 28 : 42)
     : 0;
   const truckScreenX = baseTruckX + travelOffset;
 
   const movingFactor = Math.min(Math.abs(state.velocity) / 480, 1);
   const bounce = Math.sin(state.wheelAngle * 2) * 0.7 * movingFactor;
-
   const baseTruckY = roadLineY + 78 + bounce;
   const dashY = baseTruckY + 12;
 
-  drawRoadAndLeftGradient(roadLineY, dashY);
+  drawHighwayBackground(roadLineY);
+  drawRealisticPavementRoad(roadLineY, dashY);
 
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
     for (let i = 3; i < SCENES.length; i++) {

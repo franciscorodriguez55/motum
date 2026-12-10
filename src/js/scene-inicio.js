@@ -1,8 +1,13 @@
 /**
  * MOTUM - Escenario Lineal 2D Interactivo (Inicio)
- * Recorrido controlado por tramos con bucle continuo, íconos lineales 1.5px
- * y fotografía real del tractocamión con rotación independiente en los 5 ejes.
+ * - Edificio del almacén asentado (+64) y gasolinera en +88 sobre la carretera.
+ * - Conjunto SUV + ratero separado un poco del camión, manteniendo su distancia entre sí.
+ * - Escena del accidente desplazada un poco más a la derecha.
+ * - Unidad con sus 5 llantas apenas arriba de la línea punteada central.
+ * - Montañas con claros/valles abiertos (oscuros atrás, claros adelante) y variedad de árboles en tonos Motum.
  */
+
+const NIGHT_MODE = false;
 
 /* ==========================================================================
    1. ICONOGRAFÍA LINEAL PURA 1.5px (RETÍCULA 24x24, SIN CÍRCULOS)
@@ -338,7 +343,7 @@ let activeSceneIndex = 0;
 let selectedHotspotIndex = null;
 let isUnitStopped = false;
 
-const SCENE_SPAN = 2600;
+const SCENE_SPAN = 3100;
 const LOOP_LENGTH = SCENE_SPAN * SCENES.length;
 
 const state = {
@@ -346,11 +351,12 @@ const state = {
   startWorldX: 0,
   targetWorldX: 0,
   moveElapsed: 0,
-  moveDuration: 2.6,
+  moveDuration: 4.4,
   isMoving: false,
   velocity: 0,
   wheelAngle: 0,
   cabinPitch: 0,
+  arrivalProgress: 1,
   time: 0
 };
 
@@ -362,35 +368,42 @@ let width = 0;
 let height = 0;
 let lastTimestamp = performance.now();
 
-/* Recursos fotográficos del tractocamión, llanta independiente, SUV y escenarios (en public/imagenes/) */
 const TRUCK_ASSET_PATHS = {
   body: 'imagenes/camion-motum.png',
   wheel: 'imagenes/llanta-motum.png',
-  roadBg: 'imagenes/fondo-carretera.png',
   warehouse: 'imagenes/almacen-motum.png',
-  suv: 'imagenes/suv-interceptor.png'
+  suv: 'imagenes/suv-interceptor.png',
+  thief: 'imagenes/ladron-interceptor.png',
+  accident: 'imagenes/accidente-pipa.png',
+  gasStation: 'imagenes/gasolinera-motum.png',
+  aniaTower: 'imagenes/torre-ania.png'
 };
 
 const truckAssets = {
   bodyImg: new Image(),
   wheelImg: new Image(),
-  roadBgImg: new Image(),
   warehouseImg: new Image(),
   suvImg: new Image(),
+  thiefImg: new Image(),
+  accidentImg: new Image(),
+  gasStationImg: new Image(),
+  aniaTowerImg: new Image(),
   bodyLoaded: false,
   wheelLoaded: false,
-  roadBgLoaded: false,
   warehouseLoaded: false,
-  suvLoaded: false
+  suvLoaded: false,
+  thiefLoaded: false,
+  accidentLoaded: false,
+  gasStationLoaded: false,
+  aniaTowerLoaded: false
 };
 
-/* Coordenadas normalizadas (u, v) de los 5 ejes en camion-motum.png (2816 x 978) */
 const TRUCK_AXLES_UV = [
-  { u: 0.119, v: 0.801, r: 0.103 }, // Eje trasero 2 remolque
-  { u: 0.197, v: 0.801, r: 0.103 }, // Eje trasero 1 remolque
-  { u: 0.631, v: 0.801, r: 0.103 }, // Eje tándem trasero tracto
-  { u: 0.708, v: 0.801, r: 0.103 }, // Eje tándem delantero tracto
-  { u: 0.931, v: 0.801, r: 0.103 }  // Eje direccional delantero
+  { u: 0.119, v: 0.801, r: 0.103 },
+  { u: 0.197, v: 0.801, r: 0.103 },
+  { u: 0.631, v: 0.801, r: 0.103 },
+  { u: 0.708, v: 0.801, r: 0.103 },
+  { u: 0.931, v: 0.801, r: 0.103 }
 ];
 
 function preloadTruckAssets() {
@@ -400,21 +413,33 @@ function preloadTruckAssets() {
   truckAssets.wheelImg.onload = () => {
     truckAssets.wheelLoaded = true;
   };
-  truckAssets.roadBgImg.onload = () => {
-    truckAssets.roadBgLoaded = true;
-  };
   truckAssets.warehouseImg.onload = () => {
     truckAssets.warehouseLoaded = true;
   };
   truckAssets.suvImg.onload = () => {
     truckAssets.suvLoaded = true;
   };
+  truckAssets.thiefImg.onload = () => {
+    truckAssets.thiefLoaded = true;
+  };
+  truckAssets.accidentImg.onload = () => {
+    truckAssets.accidentLoaded = true;
+  };
+  truckAssets.gasStationImg.onload = () => {
+    truckAssets.gasStationLoaded = true;
+  };
+  truckAssets.aniaTowerImg.onload = () => {
+    truckAssets.aniaTowerLoaded = true;
+  };
 
   truckAssets.bodyImg.src = TRUCK_ASSET_PATHS.body;
   truckAssets.wheelImg.src = TRUCK_ASSET_PATHS.wheel;
-  truckAssets.roadBgImg.src = TRUCK_ASSET_PATHS.roadBg;
   truckAssets.warehouseImg.src = TRUCK_ASSET_PATHS.warehouse;
   truckAssets.suvImg.src = TRUCK_ASSET_PATHS.suv;
+  truckAssets.thiefImg.src = TRUCK_ASSET_PATHS.thief;
+  truckAssets.accidentImg.src = TRUCK_ASSET_PATHS.accident;
+  truckAssets.gasStationImg.src = TRUCK_ASSET_PATHS.gasStation;
+  truckAssets.aniaTowerImg.src = TRUCK_ASSET_PATHS.aniaTower;
 }
 
 function setUnitStoppedState(stopped) {
@@ -530,6 +555,7 @@ function startTravelTo(targetX) {
     state.worldX = targetX;
     state.isMoving = false;
     state.velocity = 0;
+    state.arrivalProgress = 1;
     setUnitStoppedState(true);
     return;
   }
@@ -537,8 +563,9 @@ function startTravelTo(targetX) {
   state.startWorldX = state.worldX;
   state.targetWorldX = targetX;
   state.moveElapsed = 0;
+  state.arrivalProgress = 0;
   const spans = Math.max(1, distance / SCENE_SPAN);
-  state.moveDuration = Math.min(4.2, Math.max(2.95, 2.55 + spans * 0.45));
+  state.moveDuration = Math.min(6.0, Math.max(4.0, 3.5 + spans * 0.55));
   state.isMoving = true;
   setUnitStoppedState(false);
 }
@@ -573,10 +600,22 @@ function prevScene() {
 }
 
 function resizeCanvas() {
-  const container = document.getElementById('threejs-canvas-container');
-  if (!container || !canvas || !ctx) return;
-  width = container.clientWidth;
-  height = container.clientHeight;
+  if (!canvas || !ctx) return;
+  const container =
+    document.getElementById('threejs-canvas-container') || canvas.parentElement;
+
+  const rect = container ? container.getBoundingClientRect() : canvas.getBoundingClientRect();
+  width = Math.max(
+    320,
+    Math.floor((container && container.clientWidth) || rect.width || window.innerWidth || 1280)
+  );
+  height = Math.max(
+    360,
+    Math.floor(
+      (container && container.clientHeight) || rect.height || window.innerHeight || 680
+    )
+  );
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.floor(width * dpr);
   canvas.height = Math.floor(height * dpr);
@@ -584,1030 +623,391 @@ function resizeCanvas() {
 }
 
 /* ==========================================================================
-   4. DIBUJO VECTORIAL Y COMPOSICIÓN DE ALTA PRECISIÓN (BRAND BOARD MOTUM)
+   4. MONTAÑAS CON CLAROS (OSCUROS ATRÁS, CLAROS ADELANTE) + ÁRBOLES VARIADOS
    ========================================================================== */
-function roundRect(ctx, x, y, w, h, r) {
-  const radius = Math.min(r, w / 2, h / 2);
+function drawIllustratedMountains(roadLineY) {
+  ctx.save();
+
+  const period = 1680;
+
+  // 1) Capa trasera oscura con claros/valles abiertos (no todo lleno de montaña)
+  const darkOffset = (((state.worldX * 0.42) % period) + period) % period;
+  ctx.fillStyle = '#123561';
   ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.arcTo(x + w, y, x + w, y + h, radius);
-  ctx.arcTo(x + w, y + h, x, y + h, radius);
-  ctx.arcTo(x, y + h, x, y, radius);
-  ctx.arcTo(x, y, x + w, y, radius);
-  ctx.closePath();
-}
-
-let cachedAsphaltPattern = null;
-function getAsphaltPattern() {
-  if (cachedAsphaltPattern) return cachedAsphaltPattern;
-  const pCanvas = document.createElement('canvas');
-  pCanvas.width = 160;
-  pCanvas.height = 160;
-  const pctx = pCanvas.getContext('2d');
-  pctx.fillStyle = '#142033';
-  pctx.fillRect(0, 0, 160, 160);
-  for (let i = 0; i < 1900; i++) {
-    const x = (i * 73) % 160;
-    const y = (i * 137) % 160;
-    pctx.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.045)' : 'rgba(5,12,24,0.22)';
-    pctx.fillRect(x, y, 1.5, 1.5);
+  ctx.moveTo(-period, roadLineY);
+  for (let x = -period; x <= width + period * 2; x += period) {
+    const dx = x - darkOffset;
+    ctx.lineTo(dx, roadLineY - 8);
+    ctx.bezierCurveTo(dx + 140, roadLineY - 78, dx + 260, roadLineY - 168, dx + 410, roadLineY - 135);
+    ctx.bezierCurveTo(dx + 540, roadLineY - 105, dx + 620, roadLineY - 6, dx + 820, roadLineY - 4);
+    ctx.bezierCurveTo(dx + 1010, roadLineY - 4, dx + 1140, roadLineY - 155, dx + 1290, roadLineY - 122);
+    ctx.bezierCurveTo(dx + 1420, roadLineY - 94, dx + 1500, roadLineY - 8, dx + 1680, roadLineY - 8);
   }
-  cachedAsphaltPattern = ctx.createPattern(pCanvas, 'repeat');
-  return cachedAsphaltPattern;
-}
+  ctx.lineTo(width + period * 2, roadLineY);
+  ctx.closePath();
+  ctx.fill();
 
-function drawRealisticCloud(x, y, scale) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  const puffs = [
-    { dx: -52, dy: 8, r: 26 },
-    { dx: -24, dy: -4, r: 36 },
-    { dx: 12, dy: -10, r: 42 },
-    { dx: 48, dy: -1, r: 33 },
-    { dx: 76, dy: 10, r: 24 }
-  ];
-  puffs.forEach((p) => {
-    const g = ctx.createRadialGradient(p.dx, p.dy + 6, 4, p.dx, p.dy + 6, p.r * 1.15);
-    g.addColorStop(0, 'rgba(182, 204, 230, 0.34)');
-    g.addColorStop(1, 'rgba(182, 204, 230, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(p.dx, p.dy + 6, p.r * 1.15, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  puffs.forEach((p) => {
-    const g = ctx.createRadialGradient(p.dx - 4, p.dy - 6, 3, p.dx, p.dy, p.r);
-    g.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
-    g.addColorStop(0.65, 'rgba(248, 251, 255, 0.45)');
-    g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  // 2) Capa media azul intermedio con claros amplios
+  const midOffset = (((state.worldX * 0.30) % period) + period) % period;
+  ctx.fillStyle = '#5B8DC2';
+  ctx.beginPath();
+  ctx.moveTo(-period, roadLineY);
+  for (let x = -period; x <= width + period * 2; x += period) {
+    const px = x - midOffset;
+    ctx.lineTo(px, roadLineY - 4);
+    ctx.bezierCurveTo(px + 130, roadLineY - 46, px + 240, roadLineY - 104, px + 375, roadLineY - 82);
+    ctx.bezierCurveTo(px + 490, roadLineY - 64, px + 570, roadLineY - 3, dxToZero(px + 780), roadLineY - 3);
+    ctx.bezierCurveTo(px + 990, roadLineY - 3, px + 1120, roadLineY - 98, px + 1265, roadLineY - 76);
+    ctx.bezierCurveTo(px + 1390, roadLineY - 56, px + 1475, roadLineY - 4, px + 1680, roadLineY - 4);
+  }
+  ctx.lineTo(width + period * 2, roadLineY);
+  ctx.closePath();
+  ctx.fill();
+
+  // 3) Capa frontal clara con lomeríos suaves y claros abiertos
+  const lightOffset = (((state.worldX * 0.24) % period) + period) % period;
+  ctx.fillStyle = '#CFE2F3';
+  ctx.beginPath();
+  ctx.moveTo(-period, roadLineY);
+  for (let x = -period; x <= width + period * 2; x += period) {
+    const lx = x - lightOffset;
+    ctx.lineTo(lx, roadLineY - 2);
+    ctx.bezierCurveTo(lx + 150, roadLineY - 22, lx + 265, roadLineY - 66, lx + 390, roadLineY - 52);
+    ctx.bezierCurveTo(lx + 495, roadLineY - 40, lx + 565, roadLineY - 2, lx + 770, roadLineY - 2);
+    ctx.bezierCurveTo(lx + 980, roadLineY - 2, lx + 1115, roadLineY - 62, lx + 1255, roadLineY - 48);
+    ctx.bezierCurveTo(lx + 1380, roadLineY - 36, lx + 1465, roadLineY - 2, lx + 1680, roadLineY - 2);
+  }
+  ctx.lineTo(width + period * 2, roadLineY);
+  ctx.closePath();
+  ctx.fill();
+
   ctx.restore();
 }
 
-function drawOrganicTree(x, y, scale, tint) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(scale, scale);
-  ctx.fillStyle = 'rgba(72, 88, 108, 0.55)';
-  ctx.fillRect(-1.5, -10, 3, 10);
-  const clusters = [
-    { dx: -6, dy: -13, r: 7.5 },
-    { dx: 6, dy: -12, r: 7 },
-    { dx: 0, dy: -19, r: 8.5 },
-    { dx: -3, dy: -24, r: 6 }
-  ];
-  ctx.fillStyle = tint;
-  clusters.forEach((c) => {
-    ctx.beginPath();
-    ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.restore();
+function dxToZero(v) {
+  return v;
 }
 
-function drawRoadsideProps(roadY) {
-  const propPeriod = 560;
-  const propOffset = (((state.worldX * 1.0) % propPeriod) + propPeriod) % propPeriod;
+function drawVariedTree(tx, ty, scale, type, colorMain, colorDark) {
+  const s = scale;
   ctx.save();
-  for (let mx = -propPeriod; mx < width + propPeriod; mx += propPeriod) {
-    const px = mx - propOffset;
+  ctx.translate(tx, ty);
 
-    ctx.fillStyle = '#8FA7C4';
-    ctx.fillRect(px, roadY - 138, 3.2, 138);
+  // Tronco en tono azul oscuro de Motum
+  ctx.fillStyle = colorDark;
+  ctx.fillRect(-2.4 * s, -13 * s, 4.8 * s, 13 * s);
+
+  if (type === 'tallPine') {
+    // Pino alto y esbelto
+    ctx.fillStyle = colorMain;
     ctx.beginPath();
-    ctx.moveTo(px + 1.5, roadY - 138);
-    ctx.quadraticCurveTo(px + 12, roadY - 147, px + 34, roadY - 144);
-    ctx.strokeStyle = '#6E88A8';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    roundRect(ctx, px + 24, roadY - 146, 17, 4.8, 2.2);
-    ctx.fillStyle = '#081E43';
-    ctx.fill();
-
-    const lampGlow = ctx.createLinearGradient(px + 32, roadY - 141, px + 32, roadY);
-    lampGlow.addColorStop(0, 'rgba(166, 219, 255, 0.20)');
-    lampGlow.addColorStop(1, 'rgba(166, 219, 255, 0)');
-    ctx.fillStyle = lampGlow;
-    ctx.beginPath();
-    ctx.moveTo(px + 25, roadY - 141);
-    ctx.lineTo(px + 39, roadY - 141);
-    ctx.lineTo(px + 68, roadY);
-    ctx.lineTo(px - 4, roadY);
+    ctx.moveTo(0, -42 * s);
+    ctx.lineTo(-9 * s, -26 * s);
+    ctx.lineTo(-4.5 * s, -26 * s);
+    ctx.lineTo(-12 * s, -11 * s);
+    ctx.lineTo(12 * s, -11 * s);
+    ctx.lineTo(4.5 * s, -26 * s);
+    ctx.lineTo(9 * s, -26 * s);
     ctx.closePath();
     ctx.fill();
-
-    const kmX = px + 265;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(kmX - 4, roadY - 30, 8, 30);
-    ctx.strokeStyle = '#8EA6C4';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(kmX - 4, roadY - 30, 8, 30);
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(kmX - 4, roadY - 30, 8, 8);
-  }
-  ctx.restore();
-}
-
-function drawMirroredPhotoStrip(img, drawW, drawH, speedFactor, clipTopRatio, clipBottomRatio, featherPx) {
-  const pairW = drawW * 2;
-  const scrollOffset = (((state.worldX * speedFactor) % pairW) + pairW) % pairW;
-  const startIdx = Math.floor((scrollOffset - drawW) / drawW);
-  const endIdx = Math.ceil((scrollOffset + width + drawW) / drawW);
-
-  const topY = Math.max(0, height * clipTopRatio - featherPx);
-  const bottomY = height * clipBottomRatio;
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(0, topY, width, bottomY - topY);
-  ctx.clip();
-
-  for (let idx = startIdx; idx <= endIdx; idx++) {
-    const screenX = idx * drawW - scrollOffset;
-    const isMirrored = Math.abs(idx) % 2 === 1;
-
-    ctx.save();
-    if (isMirrored) {
-      ctx.translate(screenX + drawW, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(img, 0, 0, drawW, drawH);
-    } else {
-      ctx.drawImage(img, screenX, 0, drawW, drawH);
-    }
-    ctx.restore();
-  }
-  ctx.restore();
-}
-
-function drawParallaxLayers(roadY) {
-  if (truckAssets.roadBgLoaded && truckAssets.roadBgImg.naturalWidth > 0) {
-    const img = truckAssets.roadBgImg;
-    const drawH = height;
-    const drawW = Math.max(width, drawH * (img.naturalWidth / img.naturalHeight));
-    const guardrailRatio = 0.695;
-
-    drawMirroredPhotoStrip(img, drawW, drawH, 0.22, 0.0, guardrailRatio + 0.015, 0);
-    drawMirroredPhotoStrip(img, drawW, drawH, 1.0, guardrailRatio, 1.0, 0);
-
-    const topSkyBlend = ctx.createLinearGradient(0, 0, 0, roadY * 0.48);
-    topSkyBlend.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-    topSkyBlend.addColorStop(0.55, 'rgba(255, 255, 255, 0.40)');
-    topSkyBlend.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = topSkyBlend;
-    ctx.fillRect(0, 0, width, roadY * 0.48);
-
-    const leftTextHalo = ctx.createRadialGradient(width * 0.18, height * 0.34, 40, width * 0.22, height * 0.36, width * 0.42);
-    leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.86)');
-    leftTextHalo.addColorStop(0.6, 'rgba(255, 255, 255, 0.42)');
-    leftTextHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = leftTextHalo;
-    ctx.fillRect(0, 0, width * 0.65, roadY);
-
-    drawRoadsideProps(height * guardrailRatio);
-    return;
-  }
-
-  const cloudPeriod = 1550;
-  const cloudOffset = (((state.worldX * 0.035) % cloudPeriod) + cloudPeriod) % cloudPeriod;
-  for (let cx = -cloudPeriod; cx < width + cloudPeriod; cx += cloudPeriod) {
-    const px = cx - cloudOffset;
-    drawRealisticCloud(px + 560, roadY - 290, 0.95);
-    drawRealisticCloud(px + 1090, roadY - 255, 1.12);
-  }
-
-  const mountainPeriod = 1600;
-  const mountainOffset = (((state.worldX * 0.08) % mountainPeriod) + mountainPeriod) % mountainPeriod;
-  ctx.save();
-  const farMtnGrad = ctx.createLinearGradient(0, roadY - 205, 0, roadY - 25);
-  farMtnGrad.addColorStop(0, 'rgba(162, 189, 219, 0.52)');
-  farMtnGrad.addColorStop(0.65, 'rgba(198, 217, 238, 0.36)');
-  farMtnGrad.addColorStop(1, 'rgba(235, 243, 252, 0.14)');
-  ctx.fillStyle = farMtnGrad;
-  ctx.beginPath();
-  ctx.moveTo(0, roadY);
-  for (let x = -mountainPeriod; x <= width + mountainPeriod; x += mountainPeriod) {
-    const mx = x - mountainOffset;
-    ctx.lineTo(mx, roadY - 76);
-    ctx.bezierCurveTo(mx + 95, roadY - 122, mx + 165, roadY - 156, mx + 235, roadY - 148);
-    ctx.bezierCurveTo(mx + 305, roadY - 140, mx + 345, roadY - 102, mx + 415, roadY - 108);
-    ctx.bezierCurveTo(mx + 505, roadY - 116, mx + 575, roadY - 188, mx + 665, roadY - 178);
-    ctx.bezierCurveTo(mx + 745, roadY - 168, mx + 815, roadY - 118, mx + 895, roadY - 122);
-    ctx.bezierCurveTo(mx + 995, roadY - 128, mx + 1075, roadY - 172, mx + 1165, roadY - 160);
-    ctx.bezierCurveTo(mx + 1265, roadY - 146, mx + 1345, roadY - 96, mx + 1445, roadY - 92);
-    ctx.bezierCurveTo(mx + 1515, roadY - 88, mx + 1560, roadY - 78, mx + 1600, roadY - 76);
-  }
-  ctx.lineTo(width + mountainPeriod, roadY);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-
-  const hillPeriod = 1200;
-  const hillOffset = (((state.worldX * 0.19) % hillPeriod) + hillPeriod) % hillPeriod;
-  ctx.save();
-  const midHillGrad = ctx.createLinearGradient(0, roadY - 108, 0, roadY - 8);
-  midHillGrad.addColorStop(0, 'rgba(146, 174, 201, 0.45)');
-  midHillGrad.addColorStop(1, 'rgba(214, 227, 241, 0.26)');
-  ctx.fillStyle = midHillGrad;
-  ctx.beginPath();
-  ctx.moveTo(0, roadY);
-  for (let x = -hillPeriod; x <= width + hillPeriod; x += hillPeriod) {
-    const hx = x - hillOffset;
-    ctx.lineTo(hx, roadY - 42);
-    ctx.bezierCurveTo(hx + 140, roadY - 88, hx + 270, roadY - 94, hx + 410, roadY - 56);
-    ctx.bezierCurveTo(hx + 540, roadY - 24, hx + 690, roadY - 34, hx + 835, roadY - 82);
-    ctx.bezierCurveTo(hx + 965, roadY - 106, hx + 1090, roadY - 68, hx + 1200, roadY - 42);
-  }
-  ctx.lineTo(width + hillPeriod, roadY);
-  ctx.closePath();
-  ctx.fill();
-
-  for (let x = -hillPeriod; x < width + hillPeriod; x += hillPeriod) {
-    const tx = x - hillOffset;
-    drawOrganicTree(tx + 195, roadY - 78, 0.95, 'rgba(116, 146, 173, 0.46)');
-    drawOrganicTree(tx + 216, roadY - 81, 1.12, 'rgba(104, 134, 162, 0.50)');
-    drawOrganicTree(tx + 238, roadY - 76, 0.85, 'rgba(122, 152, 178, 0.42)');
-    drawOrganicTree(tx + 845, roadY - 76, 1.05, 'rgba(108, 138, 166, 0.48)');
-    drawOrganicTree(tx + 868, roadY - 73, 0.88, 'rgba(120, 150, 176, 0.42)');
-  }
-  ctx.restore();
-
-  const nearPeriod = 920;
-  const nearOffset = (((state.worldX * 0.38) % nearPeriod) + nearPeriod) % nearPeriod;
-  ctx.save();
-  const shoulderEarthGrad = ctx.createLinearGradient(0, roadY - 26, 0, roadY);
-  shoulderEarthGrad.addColorStop(0, 'rgba(176, 193, 212, 0.42)');
-  shoulderEarthGrad.addColorStop(1, 'rgba(148, 166, 188, 0.58)');
-  ctx.fillStyle = shoulderEarthGrad;
-  ctx.beginPath();
-  ctx.moveTo(0, roadY);
-  for (let x = -nearPeriod; x <= width + nearPeriod; x += 230) {
-    const nx = x - nearOffset;
-    ctx.lineTo(nx, roadY - 15);
-    ctx.quadraticCurveTo(nx + 115, roadY - 24, nx + 230, roadY - 14);
-  }
-  ctx.lineTo(width + nearPeriod, roadY);
-  ctx.closePath();
-  ctx.fill();
-
-  drawRoadsideProps(roadY);
-
-  const postSpacing = 88;
-  const postOffset = (((state.worldX * 0.78) % postSpacing) + postSpacing) % postSpacing;
-  for (let gx = -postSpacing; gx < width + postSpacing; gx += postSpacing) {
-    ctx.fillStyle = '#7C93B2';
-    ctx.fillRect(gx - postOffset, roadY - 23, 3.5, 23);
-  }
-  const beamMetalGrad = ctx.createLinearGradient(0, roadY - 22, 0, roadY - 15);
-  beamMetalGrad.addColorStop(0, '#EDF3FA');
-  beamMetalGrad.addColorStop(0.5, '#C8D6E8');
-  beamMetalGrad.addColorStop(1, '#94AAC6');
-  ctx.fillStyle = beamMetalGrad;
-  ctx.fillRect(0, roadY - 22, width, 7);
-  ctx.restore();
-}
-
-/* Encuadre calibrado para que el almacén y su caseta salgan totalmente antes de llegar a 2. Anti-Robo */
-function getWarehouseLayout(screenX, roadY) {
-  const img = truckAssets.warehouseImg;
-  const isReady = img && img.complete && img.naturalWidth > 0;
-  const drawH = roadY + 2;
-  const natW = isReady ? img.naturalWidth : 2816;
-  const natH = isReady ? Math.round(img.naturalHeight * 0.755) : 900;
-  const drawW = Math.max(width * 1.38, drawH * (natW / natH));
-  const xPos = screenX - drawW * 0.42;
-  return { img, isReady, drawH, natW, natH, drawW, xPos, rightEdge: xPos + drawW };
-}
-
-/* Puente / Caseta de Control en los límites del almacén */
-function drawWarehouseOverpassPortal(portalX, groundY, isExit, layer) {
-  if (portalX < -340 || portalX > width + 340) return;
-
-  ctx.save();
-  ctx.translate(portalX, groundY);
-
-  if (layer === 'back') {
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.22)';
-    roundRect(ctx, -95, -5, 190, 12, 6);
-    ctx.fill();
-
-    const backColGrad = ctx.createLinearGradient(-22, -groundY, 22, 0);
-    backColGrad.addColorStop(0, '#102A50');
-    backColGrad.addColorStop(1, '#081E43');
-    ctx.fillStyle = backColGrad;
-    ctx.fillRect(-22, -groundY, 44, groundY);
-
-    const boothW = 82;
-    const boothH = 138;
-    const boothX = isExit ? -108 : 26;
-    roundRect(ctx, boothX, -boothH, boothW, boothH, 6);
-    ctx.fillStyle = '#F2F6FB';
-    ctx.fill();
-    ctx.strokeStyle = '#9FB4CE';
-    ctx.lineWidth = 1.8;
-    ctx.stroke();
-
-    roundRect(ctx, boothX - 7, -boothH - 10, boothW + 14, 14, 4);
-    ctx.fillStyle = '#081E43';
-    ctx.fill();
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(boothX - 5, -boothH + 3, boothW + 10, 5);
-
-    roundRect(ctx, boothX + 10, -boothH + 22, boothW - 20, 46, 4);
-    ctx.fillStyle = '#102A50';
-    ctx.fill();
-    ctx.fillStyle = '#465D78';
-    ctx.fillRect(boothX + boothW / 2 - 1.5, -boothH + 22, 3, 46);
-
-    ctx.fillStyle = 'rgba(166, 219, 255, 0.36)';
+  } else if (type === 'widePine') {
+    // Pino ancho de ramas marcadas
+    ctx.fillStyle = colorMain;
     ctx.beginPath();
-    ctx.moveTo(boothX + 13, -boothH + 25);
-    ctx.lineTo(boothX + 34, -boothH + 25);
-    ctx.lineTo(boothX + 20, -boothH + 65);
-    ctx.lineTo(boothX + 13, -boothH + 65);
+    ctx.moveTo(0, -34 * s);
+    ctx.lineTo(-13 * s, -22 * s);
+    ctx.lineTo(-7 * s, -22 * s);
+    ctx.lineTo(-16 * s, -10 * s);
+    ctx.lineTo(16 * s, -10 * s);
+    ctx.lineTo(7 * s, -22 * s);
+    ctx.lineTo(13 * s, -22 * s);
     ctx.closePath();
     ctx.fill();
+  } else if (type === 'branchy') {
+    // Árbol de copa abierta con ramas y huecos
+    ctx.strokeStyle = colorDark;
+    ctx.lineWidth = 2.3 * s;
+    ctx.beginPath();
+    ctx.moveTo(0, -10 * s);
+    ctx.lineTo(-8 * s, -19 * s);
+    ctx.moveTo(0, -12 * s);
+    ctx.lineTo(8.5 * s, -20 * s);
+    ctx.moveTo(0, -14 * s);
+    ctx.lineTo(0, -24 * s);
+    ctx.stroke();
 
-    ctx.fillStyle = '#081E43';
-    ctx.fillRect(boothX + 1, -24, boothW - 2, 24);
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(boothX + 1, -28, boothW - 2, 4);
+    ctx.fillStyle = colorMain;
+    ctx.beginPath();
+    ctx.arc(-9 * s, -20 * s, 6.8 * s, 0, Math.PI * 2);
+    ctx.arc(9 * s, -21 * s, 6.5 * s, 0, Math.PI * 2);
+    ctx.arc(0, -27 * s, 8.5 * s, 0, Math.PI * 2);
+    ctx.fill();
   } else {
-    const deckY = -282;
-    const deckH = 48;
-
-    const shadowGrad = ctx.createLinearGradient(0, 0, 0, height - groundY);
-    shadowGrad.addColorStop(0, 'rgba(8, 30, 67, 0.16)');
-    shadowGrad.addColorStop(1, 'rgba(8, 30, 67, 0.03)');
-    ctx.fillStyle = shadowGrad;
-    ctx.fillRect(-38, 0, 76, height - groundY);
-
-    const beamW = 320;
-    const beamGrad = ctx.createLinearGradient(0, deckY, 0, deckY + deckH);
-    beamGrad.addColorStop(0, '#081E43');
-    beamGrad.addColorStop(0.76, '#102A50');
-    beamGrad.addColorStop(1, '#081E43');
-    roundRect(ctx, -beamW / 2, deckY, beamW, deckH, 6);
-    ctx.fillStyle = beamGrad;
+    // Árbol de copa redondeada con contraste lateral
+    ctx.fillStyle = colorMain;
+    ctx.beginPath();
+    ctx.arc(-7.5 * s, -19 * s, 7.5 * s, 0, Math.PI * 2);
+    ctx.arc(7.5 * s, -19 * s, 7.2 * s, 0, Math.PI * 2);
+    ctx.arc(0, -25 * s, 9.8 * s, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(-beamW / 2 + 2, deckY + deckH - 10, beamW - 4, 6);
-    ctx.fillStyle = '#A6DBFF';
-    ctx.fillRect(-beamW / 2 + 2, deckY + 4, beamW - 4, 2.5);
-
-    roundRect(ctx, -102, deckY + 9, 204, 24, 5);
-    ctx.fillStyle = '#0056B8';
+    ctx.fillStyle = colorDark;
+    ctx.beginPath();
+    ctx.arc(3.5 * s, -17 * s, 6 * s, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 11px Poppins, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(isExit ? 'SALIDA CEDIS · RUTA' : 'ACCESO PATIO · MOTUM', 0, deckY + 25);
+  }
 
-    [-36, 36].forEach((sx) => {
-      roundRect(ctx, sx - 11, deckY + deckH, 22, 10, 2.5);
-      ctx.fillStyle = '#465D78';
-      ctx.fill();
-      ctx.fillStyle = '#A6DBFF';
-      ctx.beginPath();
-      ctx.arc(sx, deckY + deckH + 6, 3, 0, Math.PI * 2);
-      ctx.fill();
+  ctx.restore();
+}
+
+function drawRoadsideTrees(roadLineY) {
+  const treePeriod = 1680;
+  const treeOffset = (((state.worldX * 0.24) % treePeriod) + treePeriod) % treePeriod;
+
+  // Varios tipos de árboles distribuidos con espacios abiertos
+  const treeList = [
+    { dx: 190, yOffset: -12, scale: 1.12, type: 'tallPine', main: '#7FA8D4', dark: '#4A79AC' },
+    { dx: 255, yOffset: -18, scale: 1.05, type: 'branchy', main: '#95BCE4', dark: '#5B8DC2' },
+    { dx: 430, yOffset: -14, scale: 1.20, type: 'round', main: '#7FA8D4', dark: '#4A79AC' },
+    { dx: 790, yOffset: -4, scale: 1.08, type: 'widePine', main: '#95BCE4', dark: '#5B8DC2' },
+    { dx: 1090, yOffset: -12, scale: 1.16, type: 'branchy', main: '#7FA8D4', dark: '#4A79AC' },
+    { dx: 1270, yOffset: -16, scale: 1.22, type: 'tallPine', main: '#95BCE4', dark: '#5B8DC2' },
+    { dx: 1335, yOffset: -10, scale: 1.06, type: 'round', main: '#7FA8D4', dark: '#4A79AC' }
+  ];
+
+  ctx.save();
+  for (let base = -treePeriod; base <= width + treePeriod * 2; base += treePeriod) {
+    treeList.forEach((t) => {
+      const tx = base + t.dx - treeOffset;
+      if (tx < -90 || tx > width + 90) return;
+      drawVariedTree(tx, roadLineY + t.yOffset, t.scale, t.type, t.main, t.dark);
     });
   }
-
   ctx.restore();
 }
 
-function drawWarehouseDepartureYard(screenX, roadY) {
-  const { img, isReady, drawH, natW, natH, drawW, xPos, rightEdge } = getWarehouseLayout(screenX, roadY);
-
-  if (xPos > width + 340 || rightEdge < -340) return;
+function drawHighwayLamps(roadLineY) {
+  const lampPeriod = 720;
+  const lampOffset = (((state.worldX * 0.85) % lampPeriod) + lampPeriod) % lampPeriod;
+  const poleTopY = roadLineY - 168;
 
   ctx.save();
-  if (isReady) {
-    ctx.drawImage(img, 0, 0, natW, natH, xPos, 0, drawW, drawH);
-  } else {
-    ctx.fillStyle = '#D5DFEB';
-    ctx.fillRect(xPos, roadY - 42, drawW, 48);
-    roundRect(ctx, screenX - 280, roadY - 230, 480, 192, 6);
-    ctx.fillStyle = '#EDF3FA';
-    ctx.fill();
-    ctx.strokeStyle = '#8FA7C4';
-    ctx.lineWidth = 2;
+  for (let lx = -lampPeriod; lx <= width + lampPeriod; lx += lampPeriod) {
+    const px = lx - lampOffset;
+    if (px < -100 || px > width + 100) continue;
+
+    ctx.fillStyle = 'rgba(62, 82, 108, 0.88)';
+    ctx.fillRect(px - 6, roadLineY - 4, 12, 4);
+
+    ctx.strokeStyle = 'rgba(62, 82, 108, 0.88)';
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(px, roadLineY - 2);
+    ctx.lineTo(px, poleTopY);
+    ctx.lineTo(px + 32, poleTopY - 6);
     ctx.stroke();
-    ctx.fillStyle = '#081E43';
-    ctx.fillRect(screenX - 280, roadY - 230, 480, 26);
-    for (let d = 0; d < 3; d++) {
-      roundRect(ctx, screenX - 225 + d * 105, roadY - 115, 64, 77, 3);
-      ctx.fillStyle = '#102A50';
-      ctx.fill();
-    }
+
+    const glow = ctx.createRadialGradient(px + 32, poleTopY - 3, 1, px + 32, poleTopY - 3, 18);
+    glow.addColorStop(0, 'rgba(255, 244, 198, 0.85)');
+    glow.addColorStop(1, 'rgba(255, 244, 198, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(px + 32, poleTopY - 3, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(255, 248, 220, 0.98)';
+    ctx.beginPath();
+    ctx.ellipse(px + 32, poleTopY - 3, 8, 3, 0, 0, Math.PI * 2);
+    ctx.fill();
   }
-
-  const topSkyBlend = ctx.createLinearGradient(0, 0, 0, roadY * 0.46);
-  topSkyBlend.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
-  topSkyBlend.addColorStop(0.55, 'rgba(255, 255, 255, 0.42)');
-  topSkyBlend.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = topSkyBlend;
-  ctx.fillRect(xPos, 0, drawW, roadY * 0.46);
-
-  const leftTextHalo = ctx.createRadialGradient(
-    width * 0.18,
-    height * 0.34,
-    40,
-    width * 0.22,
-    height * 0.36,
-    width * 0.42
-  );
-  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.90)');
-  leftTextHalo.addColorStop(0.62, 'rgba(255, 255, 255, 0.46)');
-  leftTextHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = leftTextHalo;
-  ctx.fillRect(0, 0, width * 0.65, roadY);
-
   ctx.restore();
-
-  drawWarehouseOverpassPortal(xPos, roadY, false, 'back');
-  drawWarehouseOverpassPortal(rightEdge, roadY, true, 'back');
 }
 
-/* ==========================================================================
-   ESCENA 2 (ANTI-ROBO) EN PRIMER PLANO FRENTE A LA CABINA DEL TRACTOCAMIÓN
-   ========================================================================== */
-function drawRealisticRobberyIntercept(screenX, laneY, t) {
-  // Separación calibrada frente a la defensa delantera del tractocamión
-  const interceptX = screenX + (width < 960 ? 395 : 575);
-  if (interceptX < -420 || interceptX > width + 420) return;
+function drawRoadAndLeftGradient(roadLineY, dashY) {
+  const roadBottom = height;
+  const roadGrad = ctx.createLinearGradient(0, roadLineY, 0, roadBottom);
+  roadGrad.addColorStop(0, '#D6DFEA');
+  roadGrad.addColorStop(0.22, '#C7D1DE');
+  roadGrad.addColorStop(0.7, '#B8C4D4');
+  roadGrad.addColorStop(1, '#AAB7C8');
+  ctx.fillStyle = roadGrad;
+  ctx.fillRect(0, roadLineY, width, roadBottom - roadLineY);
 
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.fillRect(0, roadLineY, width, 2);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.fillRect(0, roadLineY + 18, width, 1.5);
+
+  const dashPeriod = 140;
+  const dashOffset = (((state.worldX * 0.85) % dashPeriod) + dashPeriod) % dashPeriod;
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+  for (let dx = -dashPeriod; dx <= width + dashPeriod; dx += dashPeriod) {
+    ctx.fillRect(dx - dashOffset, dashY, 68, 3);
+  }
+
+  drawIllustratedMountains(roadLineY);
+  drawRoadsideTrees(roadLineY);
+  drawHighwayLamps(roadLineY);
+}
+
+function drawLeftTextOverlayVeil(roadLineY) {
+  const leftEditorialWash = ctx.createLinearGradient(0, 0, width * 0.68, 0);
+  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.97)');
+  leftEditorialWash.addColorStop(0.42, 'rgba(255, 255, 255, 0.76)');
+  leftEditorialWash.addColorStop(0.74, 'rgba(255, 255, 255, 0.24)');
+  leftEditorialWash.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = leftEditorialWash;
+  ctx.fillRect(0, 0, width * 0.68, height);
+
+  const leftTextHalo = ctx.createRadialGradient(
+    width * 0.19,
+    height * 0.28,
+    30,
+    width * 0.21,
+    height * 0.30,
+    width * 0.42
+  );
+  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+  leftTextHalo.addColorStop(0.68, 'rgba(255, 255, 255, 0.45)');
+  leftTextHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = leftTextHalo;
+  ctx.fillRect(0, 0, width * 0.62, roadLineY);
+}
+
+/* Almacén bajado (+64) para asentarse justo en el borde superior de la carretera */
+function drawWarehouseDepartureYard(screenX, roadLineY) {
+  const img = truckAssets.warehouseImg;
+  if (!img || !img.complete || img.naturalWidth <= 0) return;
+
+  const natW = img.naturalWidth;
+  const natH = img.naturalHeight;
+  const drawH = Math.min(height * 0.36, 300);
+  const drawW = drawH * (natW / natH);
+  const xPos = screenX + (width < 960 ? 130 : 240);
+  const yPos = roadLineY - drawH + 64;
+
+  if (xPos > width + 420 || xPos + drawW < -420) return;
+  ctx.drawImage(img, 0, 0, natW, natH, xPos, yPos, drawW, drawH);
+}
+
+function drawRealisticRobberyIntercept(screenX, laneY) {
+  if (screenX < -520 || screenX > width + 520) return;
   const scale = width < 960 ? 0.92 : 1.15;
 
   ctx.save();
-  ctx.translate(interceptX, laneY);
+  ctx.translate(screenX, laneY);
   ctx.scale(scale, scale);
 
-  // 1. SUV Interceptador (imagen real suv-interceptor.png a escala real de Suburban full-size)
   ctx.save();
-  ctx.translate(145, 0);
-
+  ctx.translate(48, 0);
   if (truckAssets.suvLoaded && truckAssets.suvImg.naturalWidth > 0) {
     const natW = truckAssets.suvImg.naturalWidth;
     const natH = truckAssets.suvImg.naturalHeight;
-    // Escala real de SUV full-size frente al tractocamión y el individuo
     const drawW = 305;
     const drawH = drawW * (natH / natW);
-    const leftX = -drawW * 0.5;
-    // Compensamos el margen inferior transparente de suv-interceptor.png para que las llantas pisen el asfalto
-    const topY = -drawH * 0.785;
-
-    // Sombra de contacto difusa y natural pegada a las llantas sobre el asfalto
-    ctx.save();
-    ctx.translate(0, 1);
-    ctx.scale(1, 0.085);
-    const softShadow = ctx.createRadialGradient(0, 0, 16, 0, 0, drawW * 0.46);
-    softShadow.addColorStop(0, 'rgba(5, 11, 22, 0.58)');
-    softShadow.addColorStop(0.65, 'rgba(5, 11, 22, 0.28)');
-    softShadow.addColorStop(1, 'rgba(5, 11, 22, 0)');
-    ctx.fillStyle = softShadow;
-    ctx.beginPath();
-    ctx.arc(0, 0, drawW * 0.46, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Contacto puntual oscuro bajo cada neumático
-    [-drawW * 0.28, drawW * 0.29].forEach((tireX) => {
-      ctx.fillStyle = 'rgba(4, 9, 18, 0.65)';
-      ctx.beginPath();
-      ctx.ellipse(tireX, 1, 28, 3.2, 0, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Dibujo de suv-interceptor.png
-    ctx.drawImage(truckAssets.suvImg, leftX, topY, drawW, drawH);
-
-    // Intermitentes sutiles destellando sobre faro y calavera
-    const blink = Math.abs(Math.sin(t * 6.5));
-    ctx.fillStyle = `rgba(255, 176, 32, ${0.22 + blink * 0.72})`;
-    ctx.beginPath();
-    ctx.arc(leftX + drawW * 0.93, topY + drawH * 0.48, 3.2, 0, Math.PI * 2);
-    ctx.arc(leftX + drawW * 0.06, topY + drawH * 0.45, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-  } else {
-    // Respaldo vectorial mientras carga suv-interceptor.png
-    ctx.save();
-    ctx.translate(0, 1);
-    ctx.scale(1, 0.085);
-    const fallbackShadow = ctx.createRadialGradient(0, 0, 14, 0, 0, 145);
-    fallbackShadow.addColorStop(0, 'rgba(5, 11, 22, 0.58)');
-    fallbackShadow.addColorStop(1, 'rgba(5, 11, 22, 0)');
-    ctx.fillStyle = fallbackShadow;
-    ctx.beginPath();
-    ctx.arc(0, 0, 145, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    const bodyGrad = ctx.createLinearGradient(0, -104, 0, -18);
-    bodyGrad.addColorStop(0, '#1E2D42');
-    bodyGrad.addColorStop(0.32, '#0B1626');
-    bodyGrad.addColorStop(0.68, '#16263D');
-    bodyGrad.addColorStop(1, '#060D18');
-
-    ctx.beginPath();
-    ctx.moveTo(-124, -22);
-    ctx.lineTo(-124, -62);
-    ctx.lineTo(-112, -72);
-    ctx.lineTo(-76, -104);
-    ctx.lineTo(42, -104);
-    ctx.lineTo(76, -70);
-    ctx.lineTo(114, -62);
-    ctx.lineTo(126, -52);
-    ctx.lineTo(124, -22);
-    ctx.closePath();
-    ctx.fillStyle = bodyGrad;
-    ctx.fill();
-
-    [-72, 72].forEach((wx) => {
-      ctx.beginPath();
-      ctx.arc(wx, -19, 19, 0, Math.PI * 2);
-      ctx.fillStyle = '#11161F';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(wx, -19, 11, 0, Math.PI * 2);
-      ctx.fillStyle = '#C8D6E8';
-      ctx.fill();
-    });
+    ctx.drawImage(truckAssets.suvImg, -drawW * 0.5, -drawH * 0.785, drawW, drawH);
   }
-
   ctx.restore();
-
-  // 2. Individuo / Asaltante realista parado entre la SUV y el tractocamión (x = -105)
-  ctx.save();
-  ctx.translate(-105, 2);
-
-  // Sombra realista del individuo proyectada en el asfalto
-  ctx.fillStyle = 'rgba(4, 12, 26, 0.38)';
-  ctx.beginPath();
-  ctx.ellipse(2, 0, 20, 4.2, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Pierna trasera (apoyo firme)
-  ctx.fillStyle = '#141E2E';
-  ctx.beginPath();
-  ctx.moveTo(2, -34);
-  ctx.lineTo(11, -34);
-  ctx.lineTo(15, -4);
-  ctx.lineTo(5, -4);
-  ctx.closePath();
-  ctx.fill();
-
-  // Bota trasera
-  roundRect(ctx, 3, -6, 14, 6, 2.5);
-  ctx.fillStyle = '#080D16';
-  ctx.fill();
-
-  // Pierna delantera (adelantada hacia el camión)
-  ctx.fillStyle = '#1B283C';
-  ctx.beginPath();
-  ctx.moveTo(-7, -34);
-  ctx.lineTo(3, -34);
-  ctx.lineTo(-4, -4);
-  ctx.lineTo(-14, -4);
-  ctx.closePath();
-  ctx.fill();
-
-  // Bota delantera
-  roundRect(ctx, -18, -6, 15, 6, 2.5);
-  ctx.fillStyle = '#080D16';
-  ctx.fill();
-
-  // Torso con chamarra / sudadera oscura estructurada
-  const jacketGrad = ctx.createLinearGradient(-12, -66, 12, -32);
-  jacketGrad.addColorStop(0, '#1D2C42');
-  jacketGrad.addColorStop(0.5, '#0F1A2B');
-  jacketGrad.addColorStop(1, '#08101C');
-  ctx.beginPath();
-  ctx.moveTo(-11, -32);
-  ctx.lineTo(-13, -60);
-  ctx.quadraticCurveTo(-8, -67, 0, -67);
-  ctx.quadraticCurveTo(9, -67, 13, -59);
-  ctx.lineTo(11, -32);
-  ctx.closePath();
-  ctx.fillStyle = jacketGrad;
-  ctx.fill();
-
-  // Brazo derecho detrás (sosteniendo inhibidor RF / radio portátil)
-  ctx.strokeStyle = '#0F1A2B';
-  ctx.lineWidth = 6.5;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(10, -58);
-  ctx.lineTo(16, -42);
-  ctx.lineTo(11, -34);
-  ctx.stroke();
-
-  // Inhibidor portátil con LED de pulso RF (Jammer detectado por MOTUM)
-  roundRect(ctx, 5, -39, 9, 13, 2);
-  ctx.fillStyle = '#081E43';
-  ctx.fill();
-  ctx.strokeStyle = '#465D78';
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  // Antenas del inhibidor
-  ctx.strokeStyle = '#081E43';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(7, -39);
-  ctx.lineTo(6, -48);
-  ctx.moveTo(12, -39);
-  ctx.lineTo(13, -48);
-  ctx.stroke();
-
-  // Ondas RF sutiles en Azul Motum (#0056B8) indicando detección Anti-Jamming
-  const rfPhase = (t * 2.2) % 1;
-  ctx.strokeStyle = `rgba(0, 86, 184, ${(1 - rfPhase) * 0.55})`;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.arc(9, -45, 8 + rfPhase * 22, -Math.PI * 0.85, -Math.PI * 0.15);
-  ctx.stroke();
-
-  // Brazo izquierdo extendido hacia adelante ordenando alto al operador
-  ctx.strokeStyle = '#18263B';
-  ctx.lineWidth = 6.5;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(-10, -59);
-  ctx.lineTo(-25, -55);
-  ctx.lineTo(-37, -53);
-  ctx.stroke();
-
-  // Mano / guante oscuro
-  ctx.fillStyle = '#0B1320';
-  ctx.beginPath();
-  ctx.arc(-39, -53, 3.6, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Cabeza con capucha y pasamontañas oscuro
-  ctx.fillStyle = '#0D1726';
-  ctx.beginPath();
-  ctx.arc(-1, -75, 8.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Contorno de capucha
-  ctx.strokeStyle = '#243652';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(1, -75, 9, -Math.PI * 0.45, Math.PI * 0.55);
-  ctx.stroke();
-
-  // Franja facial mirando hacia el tractocamión (izquierda)
-  ctx.fillStyle = '#C9A88E';
-  roundRect(ctx, -8.5, -77.5, 6.5, 3.8, 1.5);
-  ctx.fill();
-  ctx.fillStyle = '#08101C';
-  ctx.fillRect(-7, -76.5, 2, 1.8);
-
-  ctx.restore();
-  ctx.restore();
-}
-
-function drawMilestone(sceneIdx, screenX, roadY, t) {
-  // Escena 0 se dibuja en drawWarehouseDepartureYard;
-  // Escena 1 (Anti-Robo) se dibuja en primer plano en drawRealisticRobberyIntercept para que la unidad nunca la tape.
-  if (sceneIdx === 0 || sceneIdx === 1) return;
 
   ctx.save();
-  ctx.translate(screenX, roadY);
-
-  if (sceneIdx === 2) {
-    ctx.save();
-    ctx.translate(225, 0);
-
-    ctx.beginPath();
-    ctx.moveTo(-44, 0);
-    ctx.lineTo(-34, -17);
-    ctx.lineTo(-24, 0);
-    ctx.closePath();
-    ctx.fillStyle = '#0056B8';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.moveTo(-39, -3);
-    ctx.lineTo(-34, -12);
-    ctx.lineTo(-29, -3);
-    ctx.closePath();
-    ctx.fillStyle = '#A6DBFF';
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.16)';
-    roundRect(ctx, -12, -4, 190, 9, 4.5);
-    ctx.fill();
-
-    ctx.save();
-    ctx.translate(45, 0);
-    const otherBoxGrad = ctx.createLinearGradient(0, -70, 0, -20);
-    otherBoxGrad.addColorStop(0, '#EBF2FA');
-    otherBoxGrad.addColorStop(1, '#CEDDF0');
-    roundRect(ctx, -50, -70, 68, 50, 4);
-    ctx.fillStyle = otherBoxGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#9EB2CA';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    ctx.fillStyle = '#102A50';
-    ctx.fillRect(-48, -20, 98, 6);
-
-    ctx.save();
-    ctx.translate(22, -20);
-    ctx.rotate(0.05);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -43);
-    ctx.quadraticCurveTo(16, -43, 25, -28);
-    ctx.lineTo(37, -23);
-    ctx.lineTo(37, 0);
-    ctx.closePath();
-    ctx.fillStyle = '#465D78';
-    ctx.fill();
-    ctx.restore();
-
-    [-34, 8, 47].forEach((wx) => {
-      ctx.beginPath();
-      ctx.arc(wx, -9, 8.8, 0, Math.PI * 2);
-      ctx.fillStyle = '#081E43';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(wx, -9, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#DCE5F0';
-      ctx.fill();
-    });
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(135, 0);
-    ctx.rotate(-0.045);
-
-    ctx.beginPath();
-    ctx.moveTo(-35, -10);
-    ctx.lineTo(-33, -27);
-    ctx.lineTo(-19, -29);
-    ctx.lineTo(-8, -43);
-    ctx.lineTo(17, -43);
-    ctx.lineTo(29, -28);
-    ctx.lineTo(37, -25);
-    ctx.lineTo(37, -10);
-    ctx.closePath();
-    ctx.fillStyle = '#B8CDE6';
-    ctx.fill();
-    ctx.strokeStyle = '#465D78';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(-33, -27);
-    ctx.lineTo(-19, -37);
-    ctx.strokeStyle = '#081E43';
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-
-    [-21, 21].forEach((wx) => {
-      ctx.beginPath();
-      ctx.arc(wx, -9, 8.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#081E43';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(wx, -9, 3.8, 0, Math.PI * 2);
-      ctx.fillStyle = '#DCE5F0';
-      ctx.fill();
-    });
-
-    const warnAlpha = 0.25 + Math.abs(Math.sin(t * 5.5)) * 0.7;
-    ctx.fillStyle = `rgba(0, 86, 184, ${warnAlpha})`;
-    ctx.beginPath();
-    ctx.arc(-33, -22, 3.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    const adasGrad = ctx.createLinearGradient(-90, -45, -20, -45);
-    adasGrad.addColorStop(0, 'rgba(0, 86, 184, 0.20)');
-    adasGrad.addColorStop(1, 'rgba(0, 86, 184, 0.02)');
-    ctx.fillStyle = adasGrad;
-    ctx.beginPath();
-    ctx.moveTo(-90, -52);
-    ctx.lineTo(-20, -66);
-    ctx.lineTo(-20, -14);
-    ctx.lineTo(-90, -34);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-  } else if (sceneIdx === 3) {
-    ctx.save();
-    ctx.translate(435, 0);
-
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.14)';
-    roundRect(ctx, -64, -4, 128, 8, 4);
-    ctx.fill();
-
-    roundRect(ctx, -94, -172, 188, 22, 6);
-    ctx.fillStyle = '#081E43';
-    ctx.fill();
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(-94, -155, 188, 5);
-
-    ctx.fillStyle = '#CBD8EA';
-    ctx.fillRect(-72, -150, 9, 150);
-    ctx.fillRect(63, -150, 9, 150);
-
-    roundRect(ctx, -26, -94, 52, 94, 6);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.strokeStyle = '#B4CCE8';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    roundRect(ctx, -17, -82, 34, 24, 4);
-    ctx.fillStyle = '#081E43';
-    ctx.fill();
-
-    ctx.fillStyle = '#A6DBFF';
-    ctx.fillRect(-12, -75, 24, 3);
-    ctx.fillStyle = '#0056B8';
-    ctx.fillRect(-12, -68, 17, 3);
-
-    ctx.beginPath();
-    ctx.moveTo(26, -64);
-    ctx.quadraticCurveTo(38, -42, 26, -24);
-    ctx.strokeStyle = '#081E43';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.restore();
-  } else if (sceneIdx === 4) {
-    ctx.save();
-    ctx.translate(250, 0);
-
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.18)';
-    roundRect(ctx, -92, -5, 184, 10, 5);
-    ctx.fill();
-
-    roundRect(ctx, -84, -206, 168, 206, 12);
-    const aniaGrad = ctx.createLinearGradient(-84, -206, 84, 0);
-    aniaGrad.addColorStop(0, '#003C82');
-    aniaGrad.addColorStop(1, '#081E43');
-    ctx.fillStyle = aniaGrad;
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-    ctx.beginPath();
-    ctx.moveTo(-84, -206);
-    ctx.lineTo(15, -206);
-    ctx.lineTo(-45, 0);
-    ctx.lineTo(-84, 0);
-    ctx.closePath();
-    ctx.fill();
-
-    for (let row = 0; row < 4; row++) {
-      for (let col = 0; col < 3; col++) {
-        roundRect(ctx, -60 + col * 43, -174 + row * 35, 31, 19, 4);
-        ctx.fillStyle =
-          (row + col) % 2 === 0 ? 'rgba(166, 219, 255, 0.36)' : 'rgba(255, 255, 255, 0.14)';
-        ctx.fill();
-      }
-    }
-
-    roundRect(ctx, -38, -228, 76, 22, 11);
-    ctx.fillStyle = '#0056B8';
-    ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 10px Poppins, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('ANIA', 0, -213);
-    ctx.restore();
+  ctx.translate(-118, 2);
+  if (truckAssets.thiefLoaded && truckAssets.thiefImg.naturalWidth > 0) {
+    const natW = truckAssets.thiefImg.naturalWidth;
+    const natH = truckAssets.thiefImg.naturalHeight;
+    const drawH = 116;
+    const drawW = drawH * (natW / natH);
+    ctx.drawImage(truckAssets.thiefImg, -drawW * 0.5, -drawH * 0.95, drawW, drawH);
   }
+  ctx.restore();
 
   ctx.restore();
 }
 
-/* Tractocamión fotográfico real + rotación independiente de sus 5 llantas */
-function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
-  if (truckAssets.bodyLoaded) {
-    const natW = truckAssets.bodyImg.naturalWidth || 2816;
-    const natH = truckAssets.bodyImg.naturalHeight || 978;
-    const drawW = width < 960 ? 440 : 680;
+function drawForegroundAccident(screenX, truckLaneY) {
+  if (screenX < -720 || screenX > width + 720) return;
+  if (!truckAssets.accidentLoaded || truckAssets.accidentImg.naturalWidth <= 0) return;
+
+  const targetBottomY = height - 54;
+  const lowerLaneY = Math.min(height - 46, Math.max(truckLaneY + 36, targetBottomY));
+  const natW = truckAssets.accidentImg.naturalWidth;
+  const natH = truckAssets.accidentImg.naturalHeight;
+  const drawW = width < 960 ? 540 : 720;
+  const drawH = drawW * (natH / natW);
+
+  ctx.save();
+  ctx.translate(screenX, lowerLaneY);
+  ctx.drawImage(truckAssets.accidentImg, -drawW * 0.5, -drawH * 0.90, drawW, drawH);
+  ctx.restore();
+}
+
+function drawMilestone(sceneIdx, screenX, roadLineY) {
+  if (sceneIdx !== 3 && sceneIdx !== 4) return;
+
+  ctx.save();
+  ctx.translate(screenX, roadLineY);
+
+  if (sceneIdx === 3 && truckAssets.gasStationLoaded && truckAssets.gasStationImg.naturalWidth > 0) {
+    const stationOffsetX = width < 960 ? 390 : 540;
+    const natW = truckAssets.gasStationImg.naturalWidth;
+    const natH = truckAssets.gasStationImg.naturalHeight;
+    const drawW = width < 960 ? 480 : 620;
     const drawH = drawW * (natH / natW);
-    const leftX = -drawW * 0.52;
-    const topY = -drawH * 0.905;
-
     ctx.save();
-    ctx.translate(truckX, baseTruckY);
-
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.14)';
-    roundRect(ctx, leftX + 10, -6, drawW - 18, 12, 6);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(8, 30, 67, 0.32)';
-    roundRect(ctx, leftX + 22, -3, drawW - 42, 6, 3);
-    ctx.fill();
-
+    ctx.translate(stationOffsetX, 88);
+    ctx.drawImage(truckAssets.gasStationImg, -drawW * 0.5, -drawH, drawW, drawH);
+    ctx.restore();
+  } else if (sceneIdx === 4 && truckAssets.aniaTowerLoaded && truckAssets.aniaTowerImg.naturalWidth > 0) {
+    const towerOffsetX = width < 960 ? 340 : 480;
+    const natW = truckAssets.aniaTowerImg.naturalWidth;
+    const natH = truckAssets.aniaTowerImg.naturalHeight;
+    const drawW = width < 960 ? 210 : 280;
+    const drawH = drawW * (natH / natW);
     ctx.save();
-    ctx.rotate(cabinPitch);
-    ctx.drawImage(truckAssets.bodyImg, leftX, topY, drawW, drawH);
+    ctx.translate(towerOffsetX, 0);
+    ctx.drawImage(truckAssets.aniaTowerImg, -drawW * 0.5, -drawH * 0.96, drawW, drawH);
     ctx.restore();
-
-    TRUCK_AXLES_UV.forEach((axle) => {
-      const wx = leftX + drawW * axle.u;
-      const wy = topY + drawH * axle.v;
-      const radius = drawH * axle.r;
-
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.rotate(wheelAngle);
-
-      if (truckAssets.wheelLoaded) {
-        ctx.drawImage(truckAssets.wheelImg, -radius, -radius, radius * 2, radius * 2);
-      } else {
-        ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
-        ctx.fillStyle = '#081E43';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 0, radius * 0.55, 0, Math.PI * 2);
-        ctx.fillStyle = '#DCE6F3';
-        ctx.fill();
-      }
-      ctx.restore();
-    });
-
-    ctx.restore();
-    return;
   }
 
-  const scale = width < 960 ? 1.25 : 1.72;
+  ctx.restore();
+}
+
+function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
+  if (!truckAssets.bodyLoaded) return;
+
+  const natW = truckAssets.bodyImg.naturalWidth || 2816;
+  const natH = truckAssets.bodyImg.naturalHeight || 978;
+  const drawW = width < 960 ? 440 : 680;
+  const drawH = drawW * (natH / natW);
+  const leftX = -drawW * 0.52;
+  const topY = -drawH * 0.905;
+
   ctx.save();
   ctx.translate(truckX, baseTruckY);
-  ctx.scale(scale, scale);
-
-  ctx.fillStyle = 'rgba(8, 30, 67, 0.12)';
-  roundRect(ctx, -158, -7, 306, 13, 6.5);
-  ctx.fill();
-
-  ctx.fillStyle = 'rgba(8, 30, 67, 0.32)';
-  roundRect(ctx, -142, -3, 276, 6, 3);
-  ctx.fill();
 
   ctx.save();
   ctx.rotate(cabinPitch);
-
-  const trailerGrad = ctx.createLinearGradient(0, -106, 0, -24);
-  trailerGrad.addColorStop(0, '#FFFFFF');
-  trailerGrad.addColorStop(0.75, '#F4F8FD');
-  trailerGrad.addColorStop(1, '#E2ECF8');
-  roundRect(ctx, -142, -106, 188, 82, 6);
-  ctx.fillStyle = trailerGrad;
-  ctx.fill();
-  ctx.lineWidth = 1.6;
-  ctx.strokeStyle = '#BFD0E6';
-  ctx.stroke();
-
-  ctx.fillStyle = '#081E43';
-  ctx.fillRect(-138, -24, 268, 8);
-
-  const cabGrad = ctx.createLinearGradient(54, -98, 136, -24);
-  cabGrad.addColorStop(0, '#0063D1');
-  cabGrad.addColorStop(0.55, '#0056B8');
-  cabGrad.addColorStop(1, '#003C82');
-  ctx.beginPath();
-  ctx.moveTo(54, -24);
-  ctx.lineTo(54, -98);
-  ctx.quadraticCurveTo(85, -98, 102, -70);
-  ctx.lineTo(130, -58);
-  ctx.quadraticCurveTo(137, -55, 137, -41);
-  ctx.lineTo(137, -24);
-  ctx.closePath();
-  ctx.fillStyle = cabGrad;
-  ctx.fill();
-  ctx.strokeStyle = '#081E43';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
+  ctx.drawImage(truckAssets.bodyImg, leftX, topY, drawW, drawH);
   ctx.restore();
 
-  [-112, -78, 22, 110].forEach((wx) => {
+  TRUCK_AXLES_UV.forEach((axle) => {
+    const wx = leftX + drawW * axle.u;
+    const wy = topY + drawH * axle.v;
+    const radius = drawH * axle.r;
+
     ctx.save();
-    ctx.translate(wx, -13);
+    ctx.translate(wx, wy);
     ctx.rotate(wheelAngle);
-    ctx.beginPath();
-    ctx.arc(0, 0, 13, 0, Math.PI * 2);
-    ctx.fillStyle = '#081E43';
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(0, 0, 7, 0, Math.PI * 2);
-    ctx.fillStyle = '#DCE6F3';
-    ctx.fill();
+
+    if (truckAssets.wheelLoaded) {
+      ctx.drawImage(truckAssets.wheelImg, -radius, -radius, radius * 2, radius * 2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#081E43';
+      ctx.fill();
+    }
     ctx.restore();
   });
 
@@ -1632,6 +1032,10 @@ function updateHotspotsScreenPositions(truckX, baseTruckY) {
 function animate(now) {
   if (!canvas || !ctx) return;
 
+  if (width === 0 || height === 0) {
+    resizeCanvas();
+  }
+
   const dt = Math.min((now - lastTimestamp) / 1000, 0.05);
   lastTimestamp = now;
   state.time += dt;
@@ -1645,6 +1049,7 @@ function animate(now) {
     const eased = easeSmoothHeavyVehicle(progress);
 
     state.worldX = state.startWorldX + (state.targetWorldX - state.startWorldX) * eased;
+    state.arrivalProgress = eased;
     const deltaX = state.worldX - prevX;
     state.velocity = deltaX / Math.max(dt, 0.001);
     state.wheelAngle += deltaX * 0.068;
@@ -1663,11 +1068,13 @@ function animate(now) {
       state.worldX = state.targetWorldX;
       state.isMoving = false;
       state.velocity = 0;
+      state.arrivalProgress = 1;
       setUnitStoppedState(true);
     }
   } else {
     state.velocity = 0;
     state.cabinPitch += (0 - state.cabinPitch) * Math.min(dt * 7, 1);
+    state.arrivalProgress = 1;
     setUnitStoppedState(true);
   }
 
@@ -1675,42 +1082,38 @@ function animate(now) {
 
   ctx.clearRect(0, 0, width, height);
 
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-  skyGrad.addColorStop(0, '#CBE0F6');
-  skyGrad.addColorStop(0.48, '#EAF2FB');
-  skyGrad.addColorStop(0.78, '#F8FAFD');
-  skyGrad.addColorStop(1, '#FFFFFF');
+  const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
+
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, roadLineY);
+  skyGrad.addColorStop(0, '#BFD8F2');
+  skyGrad.addColorStop(0.55, '#E4EFFA');
+  skyGrad.addColorStop(1, '#F6F9FC');
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, width, height);
 
-  const roadY = Math.min(height - 94, Math.max(height * 0.77, 420));
-  const truckScreenX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
+  const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
+
+  const travelOffset = state.isMoving
+    ? Math.sin(state.arrivalProgress * Math.PI) * (width < 960 ? 85 : 140)
+    : 0;
+  const truckScreenX = baseTruckX + travelOffset;
 
   const movingFactor = Math.min(Math.abs(state.velocity) / 480, 1);
   const bounce = Math.sin(state.wheelAngle * 2) * 0.7 * movingFactor;
-  const baseTruckY = roadY + 6 + bounce;
 
-  const leftEditorialWash = ctx.createLinearGradient(0, 0, width * 0.56, 0);
-  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
-  leftEditorialWash.addColorStop(0.65, 'rgba(255, 255, 255, 0.65)');
-  leftEditorialWash.addColorStop(1, 'rgba(255, 255, 255, 0)');
-  ctx.fillStyle = leftEditorialWash;
-  ctx.fillRect(0, 0, width * 0.56, roadY);
+  const baseTruckY = roadLineY + 78 + bounce;
+  const dashY = baseTruckY + 12;
 
-  drawParallaxLayers(roadY);
-
-  const hasPhotoRoad = truckAssets.roadBgLoaded && truckAssets.roadBgImg.naturalWidth > 0;
-  const milestoneGroundY = hasPhotoRoad ? height * 0.695 : roadY;
-  const truckLaneY = hasPhotoRoad ? height * 0.775 : roadY;
+  drawRoadAndLeftGradient(roadLineY, dashY);
 
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
-    for (let i = 2; i < SCENES.length; i++) {
+    for (let i = 3; i < SCENES.length; i++) {
       const milestoneWorldX = i * SCENE_SPAN + cycleOffset * LOOP_LENGTH;
       const relX = milestoneWorldX - cyclePos;
-      const screenX = truckScreenX + relX;
+      const screenX = baseTruckX + relX;
 
-      if (screenX > -680 && screenX < width + 680) {
-        drawMilestone(i, screenX, milestoneGroundY, state.time);
+      if (screenX > -780 && screenX < width + 780) {
+        drawMilestone(i, screenX, roadLineY);
       }
     }
   }
@@ -1718,107 +1121,55 @@ function animate(now) {
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
     const warehouseWorldX = cycleOffset * LOOP_LENGTH;
     const relX = warehouseWorldX - cyclePos;
-    const screenX = truckScreenX + relX;
-    drawWarehouseDepartureYard(screenX, milestoneGroundY);
+    const screenX = baseTruckX + relX;
+    drawWarehouseDepartureYard(screenX, roadLineY);
   }
 
-  if (!hasPhotoRoad) {
-    ctx.fillStyle = '#D6E1EF';
-    ctx.fillRect(0, roadY, width, 5);
-    ctx.fillStyle = '#9FB3CC';
-    ctx.fillRect(0, roadY + 5, width, 2);
+  drawLeftTextOverlayVeil(roadLineY);
 
-    const asphaltPat = getAsphaltPattern();
-    if (asphaltPat) {
-      ctx.save();
-      const texShift = -(((state.worldX) % 160) + 160) % 160;
-      ctx.translate(texShift, roadY + 7);
-      ctx.fillStyle = asphaltPat;
-      ctx.fillRect(-160, 0, width + 320, height - roadY);
-      ctx.restore();
-    }
+  drawMotumTruck(truckScreenX, baseTruckY, state.wheelAngle, state.cabinPitch);
 
-    const roadGrad = ctx.createLinearGradient(0, roadY + 7, 0, height);
-    roadGrad.addColorStop(0, 'rgba(27, 43, 68, 0.55)');
-    roadGrad.addColorStop(0.35, 'rgba(13, 25, 45, 0.62)');
-    roadGrad.addColorStop(1, 'rgba(6, 14, 28, 0.85)');
-    ctx.fillStyle = roadGrad;
-    ctx.fillRect(0, roadY + 7, width, height - roadY);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
-    ctx.fillRect(0, roadY + 10, width, 1.8);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.035)';
-    ctx.fillRect(0, roadY + 14, width, 14);
-
-    const grainPeriod = 140;
-    const grainOffset = ((state.worldX % grainPeriod) + grainPeriod) % grainPeriod;
-    ctx.fillStyle = 'rgba(166, 219, 255, 0.08)';
-    for (let gx = -grainPeriod; gx < width + grainPeriod; gx += grainPeriod) {
-      const baseGx = gx - grainOffset;
-      ctx.fillRect(baseGx + 18, roadY + 18, 2, 1.5);
-      ctx.fillRect(baseGx + 64, roadY + 26, 2.5, 1.5);
-      ctx.fillRect(baseGx + 102, roadY + 46, 2, 1.5);
-      ctx.fillRect(baseGx + 42, roadY + 56, 3, 1.5);
-    }
-
-    const dashPeriod = 96;
-    const dashOffset = ((state.worldX % dashPeriod) + dashPeriod) % dashPeriod;
-    ctx.fillStyle = '#A6DBFF';
-    for (let dx = -dashPeriod; dx < width + dashPeriod; dx += dashPeriod) {
-      roundRect(ctx, dx - dashOffset, roadY + 35, 38, 4.5, 2);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = 'rgba(166, 219, 255, 0.22)';
-    ctx.fillRect(0, roadY + 64, width, 2);
-  }
-
-  const effectiveTruckY = hasPhotoRoad ? truckLaneY + bounce : baseTruckY;
-
-  // Dibujamos primero el tractocamión
-  drawMotumTruck(truckScreenX, effectiveTruckY, state.wheelAngle, state.cabinPitch);
-
-  // Escena 2 (Anti-Robo) en primer plano frente al tractocamión para que nunca sea tapada por la unidad
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
     const robberyWorldX = 1 * SCENE_SPAN + cycleOffset * LOOP_LENGTH;
     const relX = robberyWorldX - cyclePos;
-    const screenX = truckScreenX + relX;
-    drawRealisticRobberyIntercept(screenX, hasPhotoRoad ? truckLaneY : baseTruckY, state.time);
+    const screenX = baseTruckX + relX + (width < 960 ? 395 : 545);
+    drawRealisticRobberyIntercept(screenX, baseTruckY);
   }
 
-  // Capa frontal del tablero superior en los límites del almacén: el tractocamión pasa limpio por debajo
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
-    const warehouseWorldX = cycleOffset * LOOP_LENGTH;
-    const relX = warehouseWorldX - cyclePos;
-    const screenX = truckScreenX + relX;
-    const { xPos, rightEdge } = getWarehouseLayout(screenX, milestoneGroundY);
-    drawWarehouseOverpassPortal(xPos, milestoneGroundY, false, 'front');
-    drawWarehouseOverpassPortal(rightEdge, milestoneGroundY, true, 'front');
+    const accidentWorldX = 2 * SCENE_SPAN + cycleOffset * LOOP_LENGTH;
+    const relX = accidentWorldX - cyclePos;
+    const screenX = baseTruckX + relX + (width < 960 ? 350 : 510);
+    drawForegroundAccident(screenX, baseTruckY);
   }
 
-  updateHotspotsScreenPositions(truckScreenX, effectiveTruckY);
+  updateHotspotsScreenPositions(truckScreenX, baseTruckY);
 
   requestAnimationFrame(animate);
 }
 
 let homeSceneInitialized = false;
 
-export function initHomeScene() {
+function initHomeScene() {
   if (homeSceneInitialized) return;
-  canvas = document.getElementById('motum-linear-canvas');
+  canvas =
+    document.getElementById('motum-linear-canvas') ||
+    document.querySelector('#threejs-canvas-container canvas') ||
+    document.querySelector('canvas');
   hotspotsMount = document.getElementById('hotspot-buttons-mount');
   popoverEl = document.getElementById('hotspot-popover');
 
   if (!canvas) return;
   homeSceneInitialized = true;
   ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   window.selectScene = selectScene;
   window.nextScene = nextScene;
   window.prevScene = prevScene;
   window.toggleHotspotPopover = toggleHotspotPopover;
   window.closeHotspotPopover = closeHotspotPopover;
+  window.initHomeScene = initHomeScene;
 
   canvas.addEventListener('click', () => {
     if (selectedHotspotIndex !== null) {
@@ -1827,6 +1178,7 @@ export function initHomeScene() {
   });
 
   window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('load', resizeCanvas);
 
   preloadTruckAssets();
   resizeCanvas();

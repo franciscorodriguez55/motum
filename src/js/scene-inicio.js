@@ -2,6 +2,7 @@
  * MOTUM - Escenario Lineal 2D Interactivo (Inicio)
  * - Llegada suave a cada escena/hito sin salto hacia atrás al detenerse.
  * - Fondo con montañas reales difuminadas y carretera de asfalto en movimiento continuo.
+ * - Rutas de assets resueltas con BASE_URL para funcionar tanto en local como en GitHub Pages.
  */
 
 const NIGHT_MODE = false;
@@ -365,16 +366,21 @@ let width = 0;
 let height = 0;
 let lastTimestamp = performance.now();
 
+const ASSET_BASE =
+  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
 const TRUCK_ASSET_PATHS = {
-  background: '/imagenes/fondo-carretera-motum.jpg',
-  body: '/imagenes/camion-motum.png',
-  wheel: '/imagenes/llanta-motum.png',
-  warehouse: '/imagenes/almacen-motum.png',
-  suv: '/imagenes/suv-interceptor.png',
-  thief: '/imagenes/ladron-interceptor.png',
-  accident: '/imagenes/accidente-pipa.png',
-  gasStation: '/imagenes/gasolinera-motum.png',
-  aniaTower: '/imagenes/torre-ania.png'
+  background: `${ASSET_BASE}imagenes/fondo-carretera-motum.jpg`,
+  body: `${ASSET_BASE}imagenes/camion-motum.png`,
+  wheel: `${ASSET_BASE}imagenes/llanta-motum.png`,
+  warehouse: `${ASSET_BASE}imagenes/almacen-motum.png`,
+  suv: `${ASSET_BASE}imagenes/suv-interceptor.png`,
+  thief: `${ASSET_BASE}imagenes/ladron-interceptor.png`,
+  accident: `${ASSET_BASE}imagenes/accidente-pipa.png`,
+  gasStation: `${ASSET_BASE}imagenes/gasolinera-motum.png`,
+  aniaTower: `${ASSET_BASE}imagenes/torre-ania.png`
 };
 
 const truckAssets = {
@@ -652,7 +658,6 @@ function drawHighwayBackground(roadLineY) {
   const drawH = natH * bgScale;
   const bgY = roadLineY - drawH * horizonUV;
 
-  // Desplazamiento suave y acotado sin cortes ni brincos de módulo
   const panRange = Math.max(80, drawW - width);
   const smoothRatio = 1 - Math.exp(-state.worldX * 0.000045);
   const bgX = -panRange * smoothRatio;
@@ -962,7 +967,6 @@ function animate(now) {
   const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
   const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
 
-  // Curva simétrica que empieza en 0 y llega a 0 sin salto al detenerse
   const travelOffset = state.isMoving
     ? Math.sin(state.arrivalProgress * Math.PI) * (width < 960 ? 28 : 42)
     : 0;

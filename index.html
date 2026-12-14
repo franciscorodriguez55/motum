@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/styles/motum-theme.css" />
@@ -111,8 +111,8 @@
             <span class="hp-step__num">02</span>
             <span class="hp-step__icon"><i data-lucide="sparkles"></i></span>
             <h3 class="hp-h3">Diagnostica</h3>
-            <p>La plataforma y ANIA, nuestra inteligencia artificial, analizan los datos y priorizan los eventos que sí requieren atención.</p>
-            <a href="ania.html" class="hp-link">Conocer ANIA <i data-lucide="arrow-right"></i></a>
+            <p>La plataforma y Ania, nuestra inteligencia artificial, analizan los datos y priorizan los eventos que sí requieren atención.</p>
+            <a href="ania.html" class="hp-link">Conocer Ania <i data-lucide="arrow-right"></i></a>
           </li>
           <li class="hp-step">
             <span class="hp-step__num">03</span>
@@ -233,14 +233,14 @@
         </div>
       </section>
 
-      <!-- ============ ANIA ============ -->
+      <!-- ============ ANIA (paleta Ania) ============ -->
       <section class="hp-ania" aria-labelledby="hp-ania-title">
         <div class="hp-ania__copy">
           <p class="hp-eyebrow hp-eyebrow--lavanda">Inteligencia artificial</p>
-          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Pregúntale a tu flota. ANIA responde.</h2>
+          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Pregúntale a tu flota. Ania responde.</h2>
           <p class="hp-lead hp-lead--light">
-            ANIA es la inteligencia artificial de Motum. Escríbele como a una persona de tu equipo
-            y te dice dónde está una unidad, cuáles no reportan, si hay incidentes en la ruta o
+            Ania (Agente Neuronal de Inteligencia Artificial) es la IA de Motum. Escríbele como a
+            alguien de tu equipo y te dice dónde está una unidad, cuáles no reportan, si hay incidentes en la ruta o
             envía un comando de recuperación, en español o en inglés.
           </p>
           <ul class="hp-ania__list">
@@ -251,7 +251,7 @@
           </ul>
           <div class="hp-hero__actions">
             <button type="button" class="hp-btn hp-btn--light" data-open-ania>
-              Probar ANIA <i data-lucide="message-circle"></i>
+              Probar Ania <i data-lucide="message-circle"></i>
             </button>
             <a href="ania.html" class="hp-btn hp-btn--glass">Conocer más</a>
           </div>
@@ -259,7 +259,7 @@
         <div class="hp-ania__chat" aria-hidden="true">
           <div class="hp-chat__head">
             <span class="hp-chat__avatar">A</span>
-            <div><strong>ANIA</strong><small>by Motum</small></div>
+            <div><strong>Ania</strong><small>by Motum</small></div>
             <span class="hp-chat__status">En línea</span>
           </div>
           <div class="hp-chat__body">
@@ -379,7 +379,7 @@
 
         const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        // Botones que abren el chat de ANIA
+        // Botones que abren el chat de Ania
         document.querySelectorAll("[data-open-ania]").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (window.__aniaWidget && typeof window.__aniaWidget.open === "function") {

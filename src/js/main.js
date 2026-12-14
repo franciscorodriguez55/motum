@@ -169,10 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Inicializa el widget de ANIA con respuestas locales de prueba
+  // Inicializa el widget de Ania con respuestas locales de prueba
   initAniaWidget({
     greeting:
-      'Hola, soy ANIA de Motum. Pruébame con preguntas como: "¿Dónde está la unidad XF5230?", "¿Hay robos en Celaya?" o "Show me units without position."',
+      'Hola, soy Ania de Motum. Pruébame con preguntas como: "¿Dónde está la unidad XF5230?", "¿Hay robos en Celaya?" o "Show me units without position."',
     onSendMessage: (text, api) => resolverRespuestaAnia(text, api)
   });
 

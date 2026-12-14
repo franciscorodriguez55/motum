@@ -53,11 +53,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const groups = Array.from(document.querySelectorAll('.nav-group'));
   const desktopMQ = window.matchMedia('(min-width: 1181px)');
 
-  // Sombra del header al hacer scroll
+  // Sombra al hacer scroll y encabezado compacto en escritorio:
+  // se hace más pequeño al bajar y vuelve a su tamaño al subir.
   if (headerEl) {
-    const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 8);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      headerEl.classList.toggle('is-scrolled', y > 8);
+      const menuAbierto = groups.some(g => g.classList.contains('open'));
+      if (!desktopMQ.matches || y <= 60) {
+        headerEl.classList.remove('is-compact');
+      } else if (!menuAbierto) {
+        const delta = y - lastY;
+        if (delta > 6 && y > 110) headerEl.classList.add('is-compact');
+        else if (delta < -6) headerEl.classList.remove('is-compact');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    desktopMQ.addEventListener('change', update);
+    update();
   }
 
   const setGroup = (group, open) => {

@@ -49,19 +49,22 @@
     .hero-main-headline p { font-size: clamp(0.88rem, 1.05vw, 0.96rem); color: rgba(255, 255, 255, 0.86); line-height: 1.5; margin: 0; }
     .hero-actions { flex-shrink: 0; }
 
-    .hero-story-footer-bar { position: relative; z-index: 12; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-block: 0.95rem 1.15rem; background: rgba(0, 16, 36, 0.35); backdrop-filter: blur(8px); }
-    .hero-story-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-    .story-thumbs-row { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); flex-wrap: wrap; }
-    .story-thumb-btn { background: transparent; border: none; border-bottom: 2px solid transparent; padding: 0.25rem 0 0.45rem; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 0.55rem; color: rgba(255, 255, 255, 0.66); transition: color 0.25s ease, border-color 0.25s ease; }
-    .story-thumb-btn:hover { color: #FFFFFF; }
-    .story-thumb-btn.active { color: #FFFFFF; border-bottom-color: #38BDF8; }
-    .story-thumb-icon { color: rgba(255, 255, 255, 0.65); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: color 0.25s ease; }
-    .story-thumb-btn.active .story-thumb-icon, .story-thumb-btn:hover .story-thumb-icon { color: #38BDF8; }
-    .story-thumb-info strong { display: block; font-size: 0.82rem; font-weight: 600; line-height: 1.15; }
-    .story-thumb-info span { display: block; font-size: 0.69rem; opacity: 0.78; margin-top: 0.08rem; }
-    .story-arrows-group { display: flex; align-items: center; gap: 0.35rem; flex-shrink: 0; }
-    .story-nav-btn { width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.8); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
-    .story-nav-btn:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF; }
+    /* Carrusel: puntitos al centro y flechas discretas */
+    .hero-story-footer-bar { position: relative; z-index: 12; width: 100%; padding-block: 0 1.25rem; }
+    .hero-story-footer-inner { display: flex; justify-content: center; }
+    .story-thumbs-row, .story-arrows-group { display: contents; }
+    .hero-story-footer-inner { gap: 0; }
+    .story-thumbs-wrap { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.4rem; border-radius: 999px; background: rgba(0, 16, 36, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .story-thumb-btn { order: 2; position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: width 0.3s ease, background-color 0.2s ease; }
+    .story-thumb-btn:hover { background: rgba(255, 255, 255, 0.7); }
+    .story-thumb-btn.active { width: 26px; background: #FFFFFF; }
+    .story-thumb-icon, .story-thumb-info { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #storyPrevBtn { order: 1; margin-right: 0.1rem; }
+    #storyNextBtn { order: 3; margin-left: 0.1rem; }
+    .story-nav-btn { width: 28px; height: 28px; border-radius: 999px; border: 0; background: transparent; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+    .story-nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .story-nav-btn svg { width: 16px !important; height: 16px !important; }
+    .story-thumb-btn:focus-visible, .story-nav-btn:focus-visible { outline: 3px solid #38BDF8; outline-offset: 3px; }
 
     .logo-ribbon-band { width: 100%; padding-block: 2.5rem; background: #FFFFFF; border-bottom: 1px solid var(--border-light); }
     .logo-ribbon-label { text-align: center; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.75rem; }
@@ -176,7 +179,7 @@
       </div>
 
       <div class="hero-story-footer-bar">
-        <div class="motum-container hero-story-footer-inner">
+        <div class="motum-container hero-story-footer-inner"><div class="story-thumbs-wrap">
           <div class="story-thumbs-row">
             <button type="button" class="story-thumb-btn active" data-goto-story="0">
               <span class="story-thumb-icon"><i data-lucide="truck" style="width:17px; height:17px;"></i></span>
@@ -199,7 +202,7 @@
           <div class="story-arrows-group">
             <button type="button" class="story-nav-btn" id="storyPrevBtn" aria-label="Anterior"><i data-lucide="chevron-left" style="width:15px; height:15px;"></i></button>
             <button type="button" class="story-nav-btn" id="storyNextBtn" aria-label="Siguiente"><i data-lucide="chevron-right" style="width:15px; height:15px;"></i></button>
-          </div>
+          </div></div>
         </div>
       </div>
     </section>

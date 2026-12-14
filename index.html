@@ -199,69 +199,6 @@
         </div>
       </section>
 
-      <!-- ============ MAPA POR TIPO DE FLOTA ============ -->
-      <section
-        class="motum-flotas hp-map"
-        data-escena-mapa
-        data-geojson="/data/mapa_mexico.geojson"
-        aria-labelledby="hp-map-title"
-      >
-        <div class="motum-flotas__contenedor">
-          <div class="hp-section__head hp-map__head" data-parallax="0.1" data-parallax-max="24" data-parallax-ref=".hp-map">
-            <p class="hp-eyebrow">Por tipo de flota</p>
-            <h2 id="hp-map-title" class="hp-h2">Cada flota enfrenta riesgos distintos en carretera</h2>
-            <p class="hp-lead">Elige un tipo de unidad y conoce sus principales riesgos en ruta y cómo los controla Motum.</p>
-          </div>
-
-          <div class="motum-flotas__unidades" role="group" aria-label="Seleccionar tipo de unidad">
-            <button type="button" class="motum-unidad-btn" data-filtro="todas" aria-pressed="true">
-              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="map"></i></span>
-              <span class="motum-unidad-btn__label">Todas</span>
-            </button>
-            <button type="button" class="motum-unidad-btn" data-filtro="fulles" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="truck"></i></span>
-              <span class="motum-unidad-btn__label">Fulles</span>
-            </button>
-            <button type="button" class="motum-unidad-btn" data-filtro="pipas" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="fuel"></i></span>
-              <span class="motum-unidad-btn__label">Pipas</span>
-            </button>
-            <button type="button" class="motum-unidad-btn" data-filtro="reparto" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="package"></i></span>
-              <span class="motum-unidad-btn__label">Reparto</span>
-            </button>
-            <button type="button" class="motum-unidad-btn" data-filtro="utilitarios" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="car"></i></span>
-              <span class="motum-unidad-btn__label">Utilitarios</span>
-            </button>
-          </div>
-
-          <div class="motum-flotas__escenario">
-            <p class="motum-flotas__estado" data-mapa-estado>Representación visual · Todas las flotas</p>
-            <aside class="motum-flotas__ficha-operativa" data-ficha-unidad aria-live="polite" aria-label="Contexto operativo de la unidad seleccionada">
-              <div class="motum-ficha-unidad__top">
-                <span class="motum-ficha-unidad__tag" data-ficha-tag>PANORAMA NACIONAL</span>
-                <button type="button" class="motum-ficha-unidad__close" data-ficha-close aria-label="Cerrar ficha operativa">×</button>
-              </div>
-              <h3 class="motum-ficha-unidad__titulo" data-ficha-titulo>Operación integral en corredores de México</h3>
-              <p class="motum-ficha-unidad__resumen" data-ficha-resumen></p>
-              <dl class="motum-ficha-unidad__datos">
-                <div><dt>Robo y carga</dt><dd data-ficha-robo></dd></div>
-                <div><dt>Accidentes y ruta</dt><dd data-ficha-riesgo></dd></div>
-                <div><dt>Control Motum</dt><dd data-ficha-control></dd></div>
-              </dl>
-              <!-- PENDIENTE: citar la fuente real de las cifras (p. ej. AMIS, ANERPV, SESNSP) -->
-            </aside>
-            <canvas class="motum-flotas__lienzo" data-mapa-lienzo aria-label="Mapa animado de corredores en México"></canvas>
-            <div class="motum-flotas__zoom" role="group" aria-label="Controles de zoom">
-              <button type="button" data-zoom="in" aria-label="Acercar">+</button>
-              <button type="button" data-zoom="out" aria-label="Alejar">−</button>
-              <button type="button" data-zoom="reset" aria-label="Restablecer zoom">100%</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ============ ANIA (paleta Ania) ============ -->
       <section class="hp-ania" aria-labelledby="hp-ania-title" data-parallax="0.18" data-parallax-max="60" data-parallax-var data-parallax-ref=".hp-ania">
         <div class="hp-ania__copy">
@@ -398,7 +335,6 @@
     <load src="/src/partials/footer.html" />
 
     <script type="module" src="/src/js/main.js"></script>
-    <script type="module" src="/src/js/escena-mapa.js"></script>
     <script>
       (() => {
         const heroVideo = document.getElementById("motumHeroVideo");
@@ -418,106 +354,6 @@
             }
           });
         });
-
-        // Ficha operativa por tipo de unidad en el mapa (sin alterar escena-mapa.js)
-        const UNIT_INFO = {
-          todas: {
-            tag: "PANORAMA NACIONAL",
-            titulo: "Operación integral en corredores de México",
-            resumen:
-              "Supervisión unificada de flotas pesadas, carga especializada, reparto y unidades ligeras.",
-            robo: "46.7% de los robos de carga se concentran en Edo. Méx., Puebla y Gto.; alimentos y bebidas encabezan con ~31%.",
-            riesgo:
-              "El factor humano lidera siniestros en vías federales; neumáticos y fallas mecánicas/eléctricas destacan en causas vehiculares.",
-            control:
-              "Geocercas de riesgo, telemetría en tiempo real y monitoreo de eventos en ruta."
-          },
-          fulles: {
-            tag: "DOBLE ARTICULADO · LARGO RECORRIDO",
-            titulo: "Operación y riesgos en Fulles",
-            resumen:
-              "Alta capacidad de carga en corredores carreteros; sensible a intercepciones, paradas no autorizadas y condiciones de vía.",
-            robo: "Exposición elevada en corredores troncales y cargas de alta rotación; requiere vigilancia de arrastre y detenciones.",
-            riesgo:
-              "Mayor longitud y masa exigen distancia de seguimiento, control de velocidad y revisión de neumáticos y frenos.",
-            control:
-              "Alertas de desenganche/apertura, control de velocidad y seguimiento continuo de ruta."
-          },
-          pipas: {
-            tag: "CARGA LÍQUIDA Y SENSIBLE",
-            titulo: "Operación y riesgos en Pipas",
-            resumen:
-              "Traslado de líquidos y combustibles donde la estabilidad dinámica y la integridad del contenedor son prioritarias.",
-            robo: "Combustibles (~7% de robos de carga) y descargas no autorizadas exigen control estricto de nivel y paradas.",
-            riesgo:
-              "El movimiento de líquidos y el clima adverso (lluvia, niebla, viento) exigen frenadas suaves y respeto de límites.",
-            control:
-              "Monitoreo de nivel/válvulas, geocercas de carga/descarga y telemetría de conducción."
-          },
-          reparto: {
-            tag: "DISTRIBUCIÓN Y ÚLTIMA MILLA",
-            titulo: "Operación y riesgos en unidades de Reparto",
-            resumen:
-              "Entregas frecuentes con múltiples paradas en rutas urbanas, metropolitanas y regionales.",
-            robo: "El robo en paradas cortas o unidades detenidas y categorías como alimentos y bebidas (31%) requieren control de puertas.",
-            riesgo:
-              "Alto número de maniobras, arranques y frenados en tráfico mixto; atención a puntos ciegos y distracciones.",
-            control:
-              "Validación de paradas, control de apertura de caja y evidencia en ruta."
-          },
-          utilitarios: {
-            tag: "SERVICIO Y CARGA LIGERA",
-            titulo: "Operación y riesgos en Utilitarios",
-            resumen:
-              "Unidades ágiles de soporte técnico, supervisión o traslado ligero con alta rotación diaria.",
-            robo: "Riesgo relevante de robo de unidad o equipo/herramienta en estacionamientos o visitas de servicio.",
-            riesgo:
-              "Conducción ágil en ciudad y carretera; la distracción al volante y el exceso de velocidad son factores clave.",
-            control:
-              "Geocercas de horario/zona, rastreo continuo y hábitos de manejo."
-          }
-        };
-
-        const unitButtons = Array.from(document.querySelectorAll(".motum-unidad-btn[data-filtro]"));
-        const fichaEl = document.querySelector("[data-ficha-unidad]");
-        const fichaTag = document.querySelector("[data-ficha-tag]");
-        const fichaTitulo = document.querySelector("[data-ficha-titulo]");
-        const fichaResumen = document.querySelector("[data-ficha-resumen]");
-        const fichaRobo = document.querySelector("[data-ficha-robo]");
-        const fichaRiesgo = document.querySelector("[data-ficha-riesgo]");
-        const fichaControl = document.querySelector("[data-ficha-control]");
-        const fichaClose = document.querySelector("[data-ficha-close]");
-
-        const renderUnitFicha = (key, forceOpen = true) => {
-          const info = UNIT_INFO[key] || UNIT_INFO.todas;
-          unitButtons.forEach((btn) => {
-            const active = btn.dataset.filtro === key;
-            btn.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-          if (fichaTag) fichaTag.textContent = info.tag;
-          if (fichaTitulo) fichaTitulo.textContent = info.titulo;
-          if (fichaResumen) fichaResumen.textContent = info.resumen;
-          if (fichaRobo) fichaRobo.textContent = info.robo;
-          if (fichaRiesgo) fichaRiesgo.textContent = info.riesgo;
-          if (fichaControl) fichaControl.textContent = info.control;
-          if (fichaEl && forceOpen) {
-            fichaEl.classList.remove("is-hidden");
-          }
-        };
-
-        unitButtons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            renderUnitFicha(btn.dataset.filtro || "todas", true);
-          });
-        });
-
-        if (fichaClose && fichaEl) {
-          fichaClose.addEventListener("click", () => {
-            fichaEl.classList.add("is-hidden");
-          });
-        }
-
-        renderUnitFicha("todas", true);
 
         // Conteo limpio y sincronizado con entrada suave escalonada (sin rodillos que se encimen)
         const metricItems = Array.from(document.querySelectorAll(".fleet-metric-item"));

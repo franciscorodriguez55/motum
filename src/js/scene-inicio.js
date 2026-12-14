@@ -2,7 +2,7 @@ const NIGHT_MODE = false;
 
 function makeSvg(paths) {
   return (
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' +
     paths +
     '</svg>'
   );
@@ -71,15 +71,16 @@ const LINEAR_ICONS = {
 
 const SCENES = [
   {
-    eyebrow: '+30,000 dispositivos conectados en México',
-    title: 'Tu flota más segura, protegida y controlada',
-    desc: 'Motum es el ecosistema más completo para el rastreo satelital y monitoreo de unidades pesadas, vehículos y carga desde que salen de tu almacén y regresan a patio.',
+    statNumber: '+30K',
+    statLabel: 'dispositivos conectados en México',
+    title: 'Tu flota más segura y controlada',
+    desc: 'Monitoreo de almacén a patio.',
     hotspots: [
       {
         icon: 'radar',
         label: 'Rastreo vivo',
-        offsetX: -75,
-        offsetY: -195,
+        offsetX: -120,
+        offsetY: -225,
         eyebrow: 'TELEMETRÍA CONTINUA',
         title: 'Ubicación satelital segundo a segundo',
         desc: 'Trazabilidad precisa desde la salida de andén, tránsito en carretera y arribo de regreso a patio.',
@@ -89,8 +90,8 @@ const SCENES = [
       {
         icon: 'video',
         label: 'Video con IA',
-        offsetX: 195,
-        offsetY: -195,
+        offsetX: 115,
+        offsetY: -235,
         eyebrow: 'AUDITORÍA VISUAL',
         title: 'Verificación de carga y maniobras',
         desc: 'Evidencia visual en tiempo real al salir del almacén y durante entregas en puntos críticos.',
@@ -101,7 +102,7 @@ const SCENES = [
         icon: 'smartphone',
         label: 'Apps móviles',
         offsetX: 395,
-        offsetY: -315,
+        offsetY: -330,
         eyebrow: 'CONTROL EJECUTIVO',
         title: 'Supervisión total desde cualquier lugar',
         desc: 'Consulta estatus de flota, alertas prioritarias y tiempos estimados de arribo desde tu móvil.',
@@ -112,7 +113,7 @@ const SCENES = [
         icon: 'satellite',
         label: 'Telemática 4G',
         offsetX: 395,
-        offsetY: -85,
+        offsetY: -55,
         eyebrow: 'DOBLE CONECTIVIDAD',
         title: 'Respaldo satelital y red celular 4G',
         desc: 'Transmisión ininterrumpida incluso en tramos carreteros sin cobertura celular tradicional.',
@@ -122,9 +123,10 @@ const SCENES = [
     ]
   },
   {
-    eyebrow: 'Blindaje activo contra robo en carretera',
-    title: 'Protección total para tus unidades y carga',
-    desc: 'Detecta desvíos de ruta, inhibidores de señal (jamming) y apertura no autorizada de puertas con protocolos inmediatos de reacción y paro remoto seguro.',
+    statNumber: '98.6%',
+    statLabel: 'recuperación y respuesta anti-robo',
+    title: 'Unidad y carga blindadas en ruta',
+    desc: 'Detección de jammer, geocercas y paro seguro.',
     hotspots: [
       {
         icon: 'door',
@@ -173,9 +175,10 @@ const SCENES = [
     ]
   },
   {
-    eyebrow: 'Videotelemática con visión artificial',
-    title: 'Prevención activa de accidentes en cabina y ruta',
-    desc: 'Cámaras inteligentes ADAS y DMS analizan la conducción en tiempo real para alertar fatiga, distracción o riesgo de colisión frontal antes de que ocurra un siniestro.',
+    statNumber: '-45%',
+    statLabel: 'menos siniestros con videotelemática IA',
+    title: 'Prevención activa en cabina y ruta',
+    desc: 'Alertas en tiempo real ante fatiga, distracción y colisión.',
     hotspots: [
       {
         icon: 'eye',
@@ -224,9 +227,10 @@ const SCENES = [
     ]
   },
   {
-    eyebrow: 'Control exacto de rendimiento y consumo',
-    title: 'Elimina mermas y optimiza cada litro recorrido',
-    desc: 'Integra lectura directa de computadora CAN Bus con sensores de alta precisión para detectar extracciones irregulares, ralentí excesivo y hábitos ineficientes.',
+    statNumber: '-12%',
+    statLabel: 'ahorro en consumo de combustible',
+    title: 'Control exacto de diésel y ralentí',
+    desc: 'Lectura CAN Bus, cargas conciliadas y alertas de consumo.',
     hotspots: [
       {
         icon: 'cpu',
@@ -275,9 +279,10 @@ const SCENES = [
     ]
   },
   {
-    eyebrow: 'Inteligencia Artificial Predictiva ANIA',
-    title: 'Convierte millones de datos en decisiones rentables',
-    desc: 'Nuestro copiloto de IA audita continuamente toda tu operación, prioriza alertas críticas y guía el retorno seguro de cada unidad de vuelta al almacén.',
+    statNumber: '98.4%',
+    statLabel: 'cumplimiento con IA predictiva ANIA',
+    title: 'Decisiones rentables de origen a patio',
+    desc: 'Prioriza alertas críticas y anticipa riesgos en ruta.',
     hotspots: [
       {
         icon: 'refresh',
@@ -304,8 +309,8 @@ const SCENES = [
       {
         icon: 'layers',
         label: 'Priorización',
-        offsetX: 295,
-        offsetY: -435,
+        offsetX: 215,
+        offsetY: -425,
         eyebrow: 'TORRE DE CONTROL',
         title: 'Filtrado inteligente de alertas',
         desc: 'Elimina el ruido operativo y escala únicamente eventos críticos con acción recomendada.',
@@ -315,8 +320,8 @@ const SCENES = [
       {
         icon: 'trending',
         label: 'Rentabilidad',
-        offsetX: 675,
-        offsetY: -435,
+        offsetX: 565,
+        offsetY: -425,
         eyebrow: 'KPIs EJECUTIVOS',
         title: 'Optimización de costo por kilómetro',
         desc: 'Detecta patrones de ahorro en combustible, mantenimiento preventivo y cumplimiento de ventana.',
@@ -327,12 +332,85 @@ const SCENES = [
   }
 ];
 
+const SCENE_LAYOUT_CONFIG = [
+  {
+    desktopTruckFactor: 0.43,
+    mobileTruckFactor: 0.5,
+    warehouseOffsetDesktop: 190,
+    warehouseOffsetMobile: 110,
+    hotspotShiftX: 0
+  },
+  {
+    desktopTruckFactor: 0.43,
+    mobileTruckFactor: 0.5,
+    interceptOffsetDesktop: 470,
+    interceptOffsetMobile: 330,
+    hotspotShiftX: 0
+  },
+  {
+    desktopTruckFactor: 0.43,
+    mobileTruckFactor: 0.5,
+    accidentOffsetDesktop: 410,
+    accidentOffsetMobile: 295,
+    hotspotShiftX: 0
+  },
+  {
+    desktopTruckFactor: 0.43,
+    mobileTruckFactor: 0.5,
+    stationOffsetDesktop: 450,
+    stationOffsetMobile: 320,
+    hotspotShiftX: 0
+  },
+  {
+    desktopTruckFactor: 0.43,
+    mobileTruckFactor: 0.5,
+    towerOffsetDesktop: 390,
+    towerOffsetMobile: 270,
+    hotspotShiftX: 0
+  }
+];
+
+function getBaseTruckX() {
+  const cfg = SCENE_LAYOUT_CONFIG[0];
+  if (width < 960) {
+    return width * cfg.mobileTruckFactor;
+  }
+  const minLeftClearance = 450;
+  return Math.max(minLeftClearance, width * cfg.desktopTruckFactor);
+}
+
+function getWarehouseOffset() {
+  const cfg = SCENE_LAYOUT_CONFIG[0];
+  return width < 960 ? cfg.warehouseOffsetMobile : cfg.warehouseOffsetDesktop;
+}
+
+function getInterceptOffset() {
+  const cfg = SCENE_LAYOUT_CONFIG[1];
+  return width < 960 ? cfg.interceptOffsetMobile : cfg.interceptOffsetDesktop;
+}
+
+function getAccidentOffset() {
+  const cfg = SCENE_LAYOUT_CONFIG[2];
+  return width < 960 ? cfg.accidentOffsetMobile : cfg.accidentOffsetDesktop;
+}
+
+function getStationOffset() {
+  const cfg = SCENE_LAYOUT_CONFIG[3];
+  return width < 960 ? cfg.stationOffsetMobile : cfg.stationOffsetDesktop;
+}
+
+function getTowerOffset() {
+  const cfg = SCENE_LAYOUT_CONFIG[4];
+  return width < 960 ? cfg.towerOffsetMobile : cfg.towerOffsetDesktop;
+}
+
 let activeSceneIndex = 0;
 let pendingSceneIndex = null;
 let selectedHotspotIndex = null;
 let selectedHotspotScreenPos = null;
 let currentTruckScreenPos = null;
 let isUnitStopped = false;
+let statCounterRaf = null;
 
 const SCENE_SPAN = 3100;
 const LOOP_LENGTH = SCENE_SPAN * SCENES.length;
@@ -347,6 +425,7 @@ const state = {
   velocity: 0,
   wheelAngle: 0,
   cabinPitch: 0,
+  cabinBounce: 0,
   arrivalProgress: 1,
   adasBeamAlpha: 0,
   geofenceAlpha: 0,
@@ -357,6 +436,9 @@ const state = {
 
 let canvas = null;
 let ctx = null;
+let asphaltPatternCanvas = null;
+let asphaltPattern = null;
+let warehouseCleanedCanvas = null;
 let hotspotsMount = null;
 let popoverEl = null;
 let width = 0;
@@ -409,6 +491,110 @@ const TRUCK_AXLES_UV = [
   { u: 0.931, v: 0.801, r: 0.103 }
 ];
 
+function createSeededRandom(seed) {
+  let s = seed >>> 0;
+  return function next() {
+    s = (1664525 * s + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function applyEdgeFeatherMask(canvasEl) {
+  if (!canvasEl) return canvasEl;
+  const w = canvasEl.width;
+  const h = canvasEl.height;
+  const fCanvas = document.createElement('canvas');
+  fCanvas.width = w;
+  fCanvas.height = h;
+  const fCtx = fCanvas.getContext('2d');
+  if (!fCtx) return canvasEl;
+
+  fCtx.drawImage(canvasEl, 0, 0);
+  fCtx.globalCompositeOperation = 'destination-in';
+
+  const hGrad = fCtx.createLinearGradient(0, 0, w, 0);
+  hGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  hGrad.addColorStop(0.07, 'rgba(0, 0, 0, 0.65)');
+  hGrad.addColorStop(0.14, 'rgba(0, 0, 0, 1)');
+  hGrad.addColorStop(0.86, 'rgba(0, 0, 0, 1)');
+  hGrad.addColorStop(0.93, 'rgba(0, 0, 0, 0.65)');
+  hGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  fCtx.fillStyle = hGrad;
+  fCtx.fillRect(0, 0, w, h);
+
+  const vGrad = fCtx.createLinearGradient(0, 0, 0, h);
+  vGrad.addColorStop(0, 'rgba(0, 0, 0, 0.9)');
+  vGrad.addColorStop(0.08, 'rgba(0, 0, 0, 1)');
+  vGrad.addColorStop(0.75, 'rgba(0, 0, 0, 1)');
+  vGrad.addColorStop(0.79, 'rgba(0, 0, 0, 0)');
+  vGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  fCtx.fillStyle = vGrad;
+  fCtx.fillRect(0, 0, w, h);
+
+  return fCanvas;
+}
+
+function cleanBlackBackgroundToAlpha(img) {
+  if (!img || !img.complete || img.naturalWidth <= 0) return null;
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const cCtx = c.getContext('2d');
+  if (!cCtx) return img;
+
+  cCtx.drawImage(img, 0, 0, w, h);
+  const imageData = cCtx.getImageData(0, 0, w, h);
+  const data = imageData.data;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const maxChannel = Math.max(r, g, b);
+
+    if (maxChannel <= 16) {
+      data[i + 3] = 0;
+    } else if (maxChannel < 36) {
+      const alphaFactor = (maxChannel - 16) / 20;
+      data[i + 3] = Math.round(data[i + 3] * alphaFactor);
+    }
+  }
+
+  cCtx.putImageData(imageData, 0, 0);
+  return applyEdgeFeatherMask(c);
+}
+
+function buildAsphaltPattern() {
+  if (!ctx) return;
+  const tileSize = 180;
+  const pCanvas = document.createElement('canvas');
+  pCanvas.width = tileSize;
+  pCanvas.height = tileSize;
+  const pCtx = pCanvas.getContext('2d');
+  if (!pCtx) return;
+
+  const rand = createSeededRandom(20260405);
+  pCtx.clearRect(0, 0, tileSize, tileSize);
+
+  for (let i = 0; i < 1500; i++) {
+    const x = rand() * tileSize;
+    const y = rand() * tileSize;
+    const r = 0.5 + rand() * 0.95;
+    const isLight = rand() > 0.55;
+    pCtx.fillStyle = isLight
+      ? `rgba(226, 234, 244, ${(0.03 + rand() * 0.05).toFixed(3)})`
+      : `rgba(15, 23, 42, ${(0.05 + rand() * 0.08).toFixed(3)})`;
+    pCtx.beginPath();
+    pCtx.arc(x, y, r, 0, Math.PI * 2);
+    pCtx.fill();
+  }
+
+  asphaltPatternCanvas = pCanvas;
+  asphaltPattern = ctx.createPattern(pCanvas, 'repeat');
+}
+
 function preloadTruckAssets() {
   truckAssets.bgImg.onload = () => {
     truckAssets.bgLoaded = true;
@@ -423,6 +609,7 @@ function preloadTruckAssets() {
     truckAssets.wheelLoaded = true;
   };
   truckAssets.warehouseImg.onload = () => {
+    warehouseCleanedCanvas = cleanBlackBackgroundToAlpha(truckAssets.warehouseImg);
     truckAssets.warehouseLoaded = true;
   };
   truckAssets.suvImg.onload = () => {
@@ -463,13 +650,15 @@ function setUnitStoppedState(stopped) {
       renderSceneHotspots(activeSceneIndex);
     }
     state.hotspotsDriftX = 0;
+    state.hotspotsAlpha = 0.08;
     const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-    const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
+    const baseTruckX = getBaseTruckX();
     const baseTruckY = roadLineY + 78;
     updateHotspotsScreenPositions(baseTruckX, baseTruckY);
     hotspotsMount.classList.add('is-visible');
   } else {
     closeHotspotPopover();
+    hotspotsMount.classList.remove('is-visible');
   }
 }
 
@@ -506,7 +695,7 @@ function getRobberyRectInParent(parent, parentRect) {
   const cyclePos = ((state.worldX % LOOP_LENGTH) + LOOP_LENGTH) % LOOP_LENGTH;
   const robberyWorldX = 1 * SCENE_SPAN;
   const relX = robberyWorldX - cyclePos;
-  const robberyScreenX = currentTruckScreenPos.x + relX + (width < 960 ? 395 : 545);
+  const robberyScreenX = currentTruckScreenPos.x + relX + getInterceptOffset();
 
   const scale = width < 960 ? 0.92 : 1.15;
   const suvW = 305 * scale;
@@ -532,7 +721,7 @@ function getGasStationInfoInParent(parent, parentRect) {
   const cyclePos = ((state.worldX % LOOP_LENGTH) + LOOP_LENGTH) % LOOP_LENGTH;
   const milestoneWorldX = 3 * SCENE_SPAN;
   const relX = milestoneWorldX - cyclePos;
-  const stationOffsetX = width < 960 ? 390 : 540;
+  const stationOffsetX = getStationOffset();
   const stationCenterX = currentTruckScreenPos.x + relX + stationOffsetX;
 
   const natW = truckAssets.gasStationImg.naturalWidth || 1200;
@@ -541,7 +730,7 @@ function getGasStationInfoInParent(parent, parentRect) {
   const drawH = drawW * (natH / natW);
 
   const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-  const stationBottomY = roadLineY + 88;
+  const stationBottomY = roadLineY + 78;
   const stationTopY = stationBottomY - drawH;
 
   const canvasRect = canvas ? canvas.getBoundingClientRect() : parentRect;
@@ -567,7 +756,7 @@ function getAniaTowerInfoInParent(parent, parentRect) {
   const cyclePos = ((state.worldX % LOOP_LENGTH) + LOOP_LENGTH) % LOOP_LENGTH;
   const milestoneWorldX = 4 * SCENE_SPAN;
   const relX = milestoneWorldX - cyclePos;
-  const towerOffsetX = width < 960 ? 340 : 480;
+  const towerOffsetX = getTowerOffset();
   const towerCenterX = currentTruckScreenPos.x + relX + towerOffsetX;
 
   const natW = truckAssets.aniaTowerImg.naturalWidth || 600;
@@ -576,7 +765,7 @@ function getAniaTowerInfoInParent(parent, parentRect) {
   const drawH = drawW * (natH / natW);
 
   const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-  const towerBottomY = roadLineY;
+  const towerBottomY = roadLineY + 6;
   const towerTopY = towerBottomY - drawH * 0.96;
 
   const canvasRect = canvas ? canvas.getBoundingClientRect() : parentRect;
@@ -736,71 +925,29 @@ function updateHotspotPopoverPosition() {
   }
 
   candidates.push(
-    {
-      side: sideA,
-      left: clampLeft(iconCenterX - cardW * 0.5),
-      top: clampTop(iconCenterY - cardH - btnRect.height * 0.5 - gap)
-    },
-    {
-      side: sideA,
-      left: leftForSide(sideA),
-      top: clampTop(iconCenterY - cardH * 0.5)
-    },
-    {
-      side: sideB,
-      left: leftForSide(sideB),
-      top: clampTop(iconCenterY - cardH * 0.5)
-    },
-    {
-      side: sideA,
-      left: clampLeft(iconCenterX - cardW * 0.5),
-      top: clampTop(iconCenterY + btnRect.height * 0.5 + gap)
-    },
-    {
-      side: sideB,
-      left: clampLeft(iconCenterX - cardW * 0.5),
-      top: clampTop(iconCenterY - cardH - btnRect.height * 0.5 - gap)
-    },
-    {
-      side: sideB,
-      left: clampLeft(iconCenterX - cardW * 0.5),
-      top: clampTop(iconCenterY + btnRect.height * 0.5 + gap)
-    }
+    { side: sideA, left: clampLeft(iconCenterX - cardW * 0.5), top: clampTop(iconCenterY - cardH - btnRect.height * 0.5 - gap) },
+    { side: sideA, left: leftForSide(sideA), top: clampTop(iconCenterY - cardH * 0.5) },
+    { side: sideB, left: leftForSide(sideB), top: clampTop(iconCenterY - cardH * 0.5) },
+    { side: sideA, left: clampLeft(iconCenterX - cardW * 0.5), top: clampTop(iconCenterY + btnRect.height * 0.5 + gap) },
+    { side: sideB, left: clampLeft(iconCenterX - cardW * 0.5), top: clampTop(iconCenterY - cardH - btnRect.height * 0.5 - gap) },
+    { side: sideB, left: clampLeft(iconCenterX - cardW * 0.5), top: clampTop(iconCenterY + btnRect.height * 0.5 + gap) }
   );
 
   let best = candidates[0];
   let bestScore = Infinity;
 
   candidates.forEach((cand) => {
-    const cardRect = {
-      left: cand.left,
-      top: cand.top,
-      right: cand.left + cardW,
-      bottom: cand.top + cardH
-    };
+    const cardRect = { left: cand.left, top: cand.top, right: cand.left + cardW, bottom: cand.top + cardH };
     let overlap = 0;
     allIconRects.forEach((ir) => {
       overlap += rectOverlapArea(cardRect, ir) * 6;
     });
-    if (truckRect) {
-      overlap += rectOverlapArea(cardRect, truckRect) * 4;
-    }
-    if (robberyRect) {
-      overlap += rectOverlapArea(cardRect, robberyRect) * 4;
-    }
-    if (gasStationRect) {
-      overlap += rectOverlapArea(cardRect, gasStationRect) * 4;
-    }
-    if (aniaTowerRect) {
-      overlap += rectOverlapArea(cardRect, aniaTowerRect) * 4;
-    }
-    if (editorialRect) {
-      overlap += rectOverlapArea(cardRect, editorialRect) * 4;
-    }
-    const dist = Math.hypot(
-      cand.left + cardW * 0.5 - iconCenterX,
-      cand.top + cardH * 0.5 - iconCenterY
-    );
+    if (truckRect) overlap += rectOverlapArea(cardRect, truckRect) * 4;
+    if (robberyRect) overlap += rectOverlapArea(cardRect, robberyRect) * 4;
+    if (gasStationRect) overlap += rectOverlapArea(cardRect, gasStationRect) * 4;
+    if (aniaTowerRect) overlap += rectOverlapArea(cardRect, aniaTowerRect) * 4;
+    if (editorialRect) overlap += rectOverlapArea(cardRect, editorialRect) * 4;
+    const dist = Math.hypot(cand.left + cardW * 0.5 - iconCenterX, cand.top + cardH * 0.5 - iconCenterY);
     const score = overlap * 100000 + dist;
     if (score < bestScore) {
       bestScore = score;
@@ -829,7 +976,7 @@ function renderSceneHotspots(sceneIdx) {
 
   if (width > 0 && height > 0) {
     const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-    const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
+    const baseTruckX = getBaseTruckX();
     const baseTruckY = roadLineY + 78;
     updateHotspotsScreenPositions(baseTruckX, baseTruckY);
   }
@@ -884,17 +1031,88 @@ function closeHotspotPopover() {
   });
 }
 
+function parseStatValue(rawText) {
+  const str = String(rawText || '').trim();
+  const match = str.match(/^([+-]?)\s*([0-9]+(?:\.[0-9]+)?)\s*(.*)$/);
+  if (!match) {
+    return { prefix: '', target: null, suffix: '', decimals: 0, raw: str };
+  }
+  const sign = match[1] || '';
+  const numPart = match[2];
+  const suffix = match[3] || '';
+  const decimals = numPart.includes('.') ? numPart.split('.')[1].length : 0;
+  return {
+    prefix: sign,
+    target: parseFloat(numPart),
+    suffix,
+    decimals,
+    raw: str
+  };
+}
+
+function renderStatText(el, prefix, numVal, suffix, decimals) {
+  if (!el) return;
+  const formatted =
+    decimals > 0
+      ? numVal.toFixed(decimals)
+      : Math.round(numVal).toLocaleString('en-US');
+  if (prefix === '+') {
+    el.innerHTML = `<span>+</span>${formatted}${suffix}`;
+  } else {
+    el.textContent = `${prefix}${formatted}${suffix}`;
+  }
+}
+
+function animateStatCounter(el, targetRawText, duration = 2400) {
+  if (!el) return;
+  if (statCounterRaf) {
+    cancelAnimationFrame(statCounterRaf);
+    statCounterRaf = null;
+  }
+
+  const parsed = parseStatValue(targetRawText);
+  if (parsed.target === null) {
+    el.textContent = parsed.raw;
+    return;
+  }
+
+  const startVal = parsed.target * 0.25;
+  const startTime = performance.now();
+
+  function step(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 2.4);
+    const currentVal = startVal + (parsed.target - startVal) * eased;
+
+    renderStatText(el, parsed.prefix, currentVal, parsed.suffix, parsed.decimals);
+
+    if (t < 1) {
+      statCounterRaf = requestAnimationFrame(step);
+    } else {
+      renderStatText(el, parsed.prefix, parsed.target, parsed.suffix, parsed.decimals);
+      statCounterRaf = null;
+    }
+  }
+
+  statCounterRaf = requestAnimationFrame(step);
+}
+
 function updateEditorialUI(index) {
   const scene = SCENES[index];
 
-  const eyebrowEl = document.getElementById('hero-eyebrow');
+  const statNumberEl = document.getElementById('hero-stat-number');
+  const statLabelEl = document.getElementById('hero-stat-label');
   const titleEl = document.getElementById('hero-title');
   const descEl = document.getElementById('hero-desc');
   const primaryBtn = document.getElementById('hero-primary-btn');
   const secondaryBtn = document.getElementById('hero-secondary-btn');
 
-  if (eyebrowEl) {
-    eyebrowEl.innerHTML = `<span style="width:7px; height:7px; border-radius:50%; background:#0056B8; display:inline-block;"></span>${scene.eyebrow}`;
+  if (statNumberEl && scene.statNumber) {
+    animateStatCounter(statNumberEl, scene.statNumber, 2400);
+  }
+  if (statLabelEl && scene.statLabel) {
+    statLabelEl.textContent = scene.statLabel;
   }
   if (titleEl) titleEl.textContent = scene.title;
   if (descEl) descEl.textContent = scene.desc;
@@ -924,6 +1142,8 @@ function startTravelTo(targetX) {
     state.isMoving = false;
     state.velocity = 0;
     state.arrivalProgress = 1;
+    state.cabinPitch = 0;
+    state.cabinBounce = 0;
     state.hotspotsDriftX = 0;
     setUnitStoppedState(true);
     return;
@@ -972,9 +1192,7 @@ function prevScene() {
 
 function resizeCanvas() {
   if (!canvas || !ctx) return;
-  const container =
-    document.getElementById('threejs-canvas-container') || canvas.parentElement;
-
+  const container = document.getElementById('threejs-canvas-container') || canvas.parentElement;
   const rect = container ? container.getBoundingClientRect() : canvas.getBoundingClientRect();
   width = Math.max(
     320,
@@ -991,14 +1209,28 @@ function resizeCanvas() {
   canvas.width = Math.floor(width * dpr);
   canvas.height = Math.floor(height * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  buildAsphaltPattern();
   updateHotspotPopoverPosition();
+}
+
+function drawGroundShadow(cx, cy, rx, ry, alpha = 0.22) {
+  ctx.save();
+  const grad = ctx.createRadialGradient(cx, cy, rx * 0.12, cx, cy, rx);
+  grad.addColorStop(0, `rgba(15, 23, 42, ${alpha.toFixed(3)})`);
+  grad.addColorStop(0.6, `rgba(15, 23, 42, ${(alpha * 0.35).toFixed(3)})`);
+  grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }
 
 function drawHighwayBackground(roadLineY) {
   const skyGrad = ctx.createLinearGradient(0, 0, 0, roadLineY);
-  skyGrad.addColorStop(0, '#BFD8F2');
-  skyGrad.addColorStop(0.55, '#E4EFFA');
-  skyGrad.addColorStop(1, '#F6F9FC');
+  skyGrad.addColorStop(0, '#B9D6F2');
+  skyGrad.addColorStop(0.55, '#E2EEF9');
+  skyGrad.addColorStop(1, '#EEF3F8');
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, width, roadLineY);
 
@@ -1009,7 +1241,7 @@ function drawHighwayBackground(roadLineY) {
   const natH = img.naturalHeight;
 
   const horizonUV = 0.675;
-  const bgScale = Math.max(roadLineY / (natH * horizonUV), (width / natW) * 1.65);
+  const bgScale = Math.max((roadLineY + 12) / (natH * horizonUV), (width / natW) * 1.65);
   const drawW = natW * bgScale;
   const drawH = natH * bgScale;
   const bgY = roadLineY - drawH * horizonUV;
@@ -1023,15 +1255,13 @@ function drawHighwayBackground(roadLineY) {
   ctx.rect(0, 0, width, roadLineY);
   ctx.clip();
 
-  ctx.filter = 'blur(0.5px)';
   ctx.drawImage(img, 0, 0, natW, natH, bgX, bgY, drawW, drawH);
-  ctx.filter = 'none';
 
-  const horizonBlend = ctx.createLinearGradient(0, roadLineY - 40, 0, roadLineY);
-  horizonBlend.addColorStop(0, 'rgba(232, 240, 248, 0)');
-  horizonBlend.addColorStop(1, 'rgba(107, 114, 124, 0.25)');
-  ctx.fillStyle = horizonBlend;
-  ctx.fillRect(0, roadLineY - 40, width, 40);
+  const valleyMist = ctx.createLinearGradient(0, roadLineY - 46, 0, roadLineY);
+  valleyMist.addColorStop(0, 'rgba(232, 240, 248, 0)');
+  valleyMist.addColorStop(1, 'rgba(198, 208, 218, 0.34)');
+  ctx.fillStyle = valleyMist;
+  ctx.fillRect(0, roadLineY - 46, width, 46);
 
   ctx.restore();
 }
@@ -1041,43 +1271,31 @@ function drawRealisticPavementRoad(roadLineY, dashY) {
   const roadHeight = Math.max(120, roadBottom - roadLineY);
 
   const asphaltGrad = ctx.createLinearGradient(0, roadLineY, 0, roadBottom);
-  asphaltGrad.addColorStop(0, '#6B727C');
+  asphaltGrad.addColorStop(0, '#6B727D');
   asphaltGrad.addColorStop(0.18, '#5E6570');
   asphaltGrad.addColorStop(0.58, '#515862');
   asphaltGrad.addColorStop(1, '#444A54');
   ctx.fillStyle = asphaltGrad;
   ctx.fillRect(0, roadLineY, width, roadHeight);
 
-  const horizonShadow = ctx.createLinearGradient(0, roadLineY, 0, roadLineY + 22);
-  horizonShadow.addColorStop(0, 'rgba(15, 23, 42, 0.28)');
-  horizonShadow.addColorStop(1, 'rgba(15, 23, 42, 0)');
-  ctx.fillStyle = horizonShadow;
-  ctx.fillRect(0, roadLineY, width, 22);
-
-  const grainPeriod = 112;
-  const grainOffset = (((state.worldX * 0.85) % grainPeriod) + grainPeriod) % grainPeriod;
-  ctx.save();
-  for (let gx = -grainPeriod; gx <= width + grainPeriod; gx += grainPeriod) {
-    const baseX = gx - grainOffset;
-    for (let i = 0; i < 42; i++) {
-      const rx = baseX + ((i * 29) % grainPeriod);
-      const ry = roadLineY + 3 + ((i * 19 + Math.floor(rx * 0.17)) % Math.max(20, roadHeight - 6));
-      if (i % 3 === 0) {
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.08)';
-        ctx.fillRect(rx, ry, 2, 1.2);
-      } else {
-        ctx.fillStyle = 'rgba(17, 24, 39, 0.14)';
-        ctx.fillRect(rx, ry, 2.2, 1.4);
-      }
-    }
+  if (asphaltPattern && asphaltPatternCanvas) {
+    const tileW = asphaltPatternCanvas.width;
+    const offsetX = -((((state.worldX * 0.92) % tileW) + tileW) % tileW);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, roadLineY, width, roadHeight);
+    ctx.clip();
+    ctx.translate(offsetX, roadLineY);
+    ctx.fillStyle = asphaltPattern;
+    ctx.fillRect(-offsetX, 0, width + tileW * 2, roadHeight);
+    ctx.restore();
   }
-  ctx.restore();
 
-  ctx.fillStyle = 'rgba(241, 245, 249, 0.35)';
-  ctx.fillRect(0, roadLineY + 1, width, 1.5);
+  ctx.fillStyle = 'rgba(241, 245, 249, 0.32)';
+  ctx.fillRect(0, roadLineY + 1, width, 1.2);
 
   const dashPeriod = 140;
-  const dashOffset = (((state.worldX * 0.85) % dashPeriod) + dashPeriod) % dashPeriod;
+  const dashOffset = (((state.worldX * 0.92) % dashPeriod) + dashPeriod) % dashPeriod;
   ctx.fillStyle = 'rgba(248, 250, 252, 0.78)';
   for (let dx = -dashPeriod; dx <= width + dashPeriod; dx += dashPeriod) {
     ctx.fillRect(dx - dashOffset, dashY, 68, 3);
@@ -1085,11 +1303,11 @@ function drawRealisticPavementRoad(roadLineY, dashY) {
 }
 
 function drawLeftTextOverlayVeil(roadLineY) {
-  const veilWidth = Math.min(width, Math.max(width * 0.78, 720));
+  const veilWidth = Math.min(width, Math.max(width * 0.72, 640));
   const leftEditorialWash = ctx.createLinearGradient(0, 0, veilWidth, 0);
-  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
-  leftEditorialWash.addColorStop(0.38, 'rgba(255, 255, 255, 0.72)');
-  leftEditorialWash.addColorStop(0.72, 'rgba(255, 255, 255, 0.20)');
+  leftEditorialWash.addColorStop(0, 'rgba(255, 255, 255, 0.94)');
+  leftEditorialWash.addColorStop(0.4, 'rgba(255, 255, 255, 0.62)');
+  leftEditorialWash.addColorStop(0.75, 'rgba(255, 255, 255, 0.16)');
   leftEditorialWash.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = leftEditorialWash;
   ctx.fillRect(0, 0, veilWidth, height);
@@ -1100,37 +1318,41 @@ function drawLeftTextOverlayVeil(roadLineY) {
     25,
     width * 0.21,
     height * 0.18,
-    width * 0.42
+    width * 0.4
   );
-  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
-  leftTextHalo.addColorStop(0.68, 'rgba(255, 255, 255, 0.38)');
+  leftTextHalo.addColorStop(0, 'rgba(255, 255, 255, 0.86)');
+  leftTextHalo.addColorStop(0.68, 'rgba(255, 255, 255, 0.32)');
   leftTextHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = leftTextHalo;
   ctx.fillRect(0, 0, veilWidth, roadLineY);
 }
 
 function drawWarehouseDepartureYard(screenX, roadLineY) {
-  const img = truckAssets.warehouseImg;
-  if (!img || !img.complete || img.naturalWidth <= 0) return;
+  const source = warehouseCleanedCanvas || truckAssets.warehouseImg;
+  if (!source || !truckAssets.warehouseLoaded) return;
 
-  const natW = img.naturalWidth;
-  const natH = img.naturalHeight;
-  const drawH = Math.min(height * 0.36, 300);
+  const natW = source.width || source.naturalWidth || 1280;
+  const natH = source.height || source.naturalHeight || 720;
+  const drawH = Math.min(height * 0.46, 390);
   const drawW = drawH * (natW / natH);
-  const xPos = screenX + (width < 960 ? 130 : 240);
-  const yPos = roadLineY - drawH + 64;
+  const xPos = screenX + getWarehouseOffset();
+  const yPos = roadLineY - drawH + 38;
 
-  if (xPos > width + 420 || xPos + drawW < -420) return;
-  ctx.drawImage(img, 0, 0, natW, natH, xPos, yPos, drawW, drawH);
+  if (xPos > width + 600 || xPos + drawW < -600) return;
+
+  ctx.save();
+  drawGroundShadow(xPos + drawW * 0.5, roadLineY + 2, drawW * 0.4, 7, 0.18);
+  ctx.drawImage(source, 0, 0, natW, natH, xPos, yPos, drawW, drawH);
+  ctx.restore();
 }
 
 function drawPulsingGeofence(truckX, baseTruckY, alpha) {
   if (alpha <= 0.01) return;
 
   const scale = width < 960 ? 0.68 : 1;
-  const pulseWave = 0.5 + 0.5 * Math.sin(state.time * 3.2);
-  const rx = (565 + pulseWave * 22) * scale;
-  const ry = (38 + pulseWave * 5) * scale;
+  const pulseWave = 0.5 + 0.5 * Math.sin(state.time * 2.4);
+  const rx = (565 + pulseWave * 14) * scale;
+  const ry = (38 + pulseWave * 3) * scale;
   const centerX = truckX + (width < 960 ? 225 : 315) * scale;
   const centerY = baseTruckY + 4 * scale;
 
@@ -1138,25 +1360,25 @@ function drawPulsingGeofence(truckX, baseTruckY, alpha) {
   ctx.globalAlpha = alpha;
 
   const fillGrad = ctx.createRadialGradient(centerX, centerY, rx * 0.15, centerX, centerY, rx);
-  fillGrad.addColorStop(0, `rgba(220, 38, 38, ${0.12 + pulseWave * 0.09})`);
-  fillGrad.addColorStop(0.75, `rgba(220, 38, 38, ${0.07 + pulseWave * 0.06})`);
-  fillGrad.addColorStop(1, 'rgba(220, 38, 38, 0)');
+  fillGrad.addColorStop(0, `rgba(0, 86, 184, ${0.12 + pulseWave * 0.06})`);
+  fillGrad.addColorStop(0.75, `rgba(0, 86, 184, ${0.06 + pulseWave * 0.04})`);
+  fillGrad.addColorStop(1, 'rgba(0, 86, 184, 0)');
 
   ctx.fillStyle = fillGrad;
   ctx.beginPath();
   ctx.ellipse(centerX, centerY, rx, ry, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = `rgba(220, 38, 38, ${0.48 + pulseWave * 0.44})`;
-  ctx.lineWidth = 2 + pulseWave * 0.9;
+  ctx.strokeStyle = `rgba(0, 86, 184, ${0.46 + pulseWave * 0.28})`;
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.ellipse(centerX, centerY, rx, ry, 0, 0, Math.PI * 2);
   ctx.stroke();
 
   const innerRx = rx * 0.94;
   const innerRy = ry * 0.88;
-  ctx.strokeStyle = `rgba(239, 68, 68, ${0.32 + (1 - pulseWave) * 0.36})`;
-  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = `rgba(0, 91, 187, ${0.28 + (1 - pulseWave) * 0.22})`;
+  ctx.lineWidth = 1.2;
   ctx.setLineDash([8, 5]);
   ctx.beginPath();
   ctx.ellipse(centerX, centerY, innerRx, innerRy, 0, 0, Math.PI * 2);
@@ -1169,6 +1391,8 @@ function drawPulsingGeofence(truckX, baseTruckY, alpha) {
 function drawRealisticRobberyIntercept(screenX, laneY) {
   if (screenX < -520 || screenX > width + 520) return;
   const scale = width < 960 ? 0.92 : 1.15;
+
+  drawGroundShadow(screenX - 18 * scale, laneY - 2 * scale, 180 * scale, 9 * scale, 0.22);
 
   ctx.save();
   ctx.translate(screenX, laneY);
@@ -1210,6 +1434,8 @@ function drawForegroundAccident(screenX, truckLaneY) {
   const drawW = width < 960 ? 420 : 510;
   const drawH = drawW * (natH / natW);
 
+  drawGroundShadow(screenX + 10, lowerLaneY - 6, drawW * 0.42, 11, 0.24);
+
   ctx.save();
   ctx.translate(screenX, lowerLaneY);
   ctx.drawImage(truckAssets.accidentImg, -drawW * 0.5, -drawH * 0.90, drawW, drawH);
@@ -1224,15 +1450,15 @@ function drawAdasScanBeam(truckX, baseTruckY, accidentScreenX, accidentLaneY, al
   const frontY = baseTruckY - 76 * scale;
   const targetX = accidentScreenX - 55 * scale;
   const targetY = accidentLaneY - 58 * scale;
-  const pulse = 0.5 + Math.sin(state.time * 4) * 0.5;
+  const pulse = 0.5 + Math.sin(state.time * 2.8) * 0.5;
 
   ctx.save();
   ctx.globalAlpha = alpha;
 
   const coneGrad = ctx.createLinearGradient(frontX, frontY, targetX, targetY);
-  coneGrad.addColorStop(0, 'rgba(0, 91, 187, 0.30)');
-  coneGrad.addColorStop(0.75, 'rgba(0, 91, 187, 0.14)');
-  coneGrad.addColorStop(1, 'rgba(217, 119, 6, 0.22)');
+  coneGrad.addColorStop(0, 'rgba(0, 91, 187, 0.28)');
+  coneGrad.addColorStop(0.75, 'rgba(0, 91, 187, 0.13)');
+  coneGrad.addColorStop(1, 'rgba(0, 86, 184, 0.20)');
 
   ctx.fillStyle = coneGrad;
   ctx.beginPath();
@@ -1243,8 +1469,8 @@ function drawAdasScanBeam(truckX, baseTruckY, accidentScreenX, accidentLaneY, al
   ctx.closePath();
   ctx.fill();
 
-  ctx.strokeStyle = 'rgba(0, 91, 187, 0.62)';
-  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(0, 91, 187, 0.58)';
+  ctx.lineWidth = 1.4;
   ctx.beginPath();
   ctx.moveTo(frontX, frontY - 6 * scale);
   ctx.lineTo(targetX, targetY - 54 * scale);
@@ -1254,20 +1480,20 @@ function drawAdasScanBeam(truckX, baseTruckY, accidentScreenX, accidentLaneY, al
 
   const waveCount = 3;
   for (let w = 0; w < waveCount; w++) {
-    const t = (state.time * 0.8 + w / waveCount) % 1;
+    const t = (state.time * 0.65 + w / waveCount) % 1;
     const wx = frontX + (targetX - frontX) * t;
     const wy = frontY + (targetY - frontY) * t;
     const halfSpan = (8 + t * 40) * scale;
-    ctx.strokeStyle = `rgba(0, 91, 187, ${(1 - t) * 0.5})`;
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = `rgba(0, 91, 187, ${(1 - t) * 0.45})`;
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
     ctx.moveTo(wx, wy - halfSpan);
     ctx.lineTo(wx, wy + halfSpan * 0.7);
     ctx.stroke();
   }
 
-  ctx.strokeStyle = `rgba(217, 119, 6, ${0.42 + pulse * 0.4})`;
-  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = `rgba(0, 86, 184, ${0.38 + pulse * 0.28})`;
+  ctx.lineWidth = 1.6;
   ctx.setLineDash([6, 4]);
   ctx.beginPath();
   ctx.ellipse(targetX + 42 * scale, targetY - 10 * scale, 118 * scale, 52 * scale, 0, 0, Math.PI * 2);
@@ -1282,25 +1508,25 @@ function drawAniaTowerSignal(emitterX, emitterY) {
 
   ctx.save();
 
-  const corePulse = 0.5 + 0.5 * Math.sin(state.time * 5);
-  ctx.fillStyle = `rgba(0, 86, 184, ${0.65 + corePulse * 0.3})`;
+  const corePulse = 0.5 + 0.5 * Math.sin(state.time * 4);
+  ctx.fillStyle = `rgba(0, 86, 184, ${0.65 + corePulse * 0.25})`;
   ctx.beginPath();
   ctx.arc(emitterX, emitterY, 4.5, 0, Math.PI * 2);
   ctx.fill();
 
   const ringCount = 4;
   for (let r = 0; r < ringCount; r++) {
-    const progress = (state.time * 0.48 + r / ringCount) % 1;
+    const progress = (state.time * 0.45 + r / ringCount) % 1;
     const radius = 20 + progress * 680;
     const fade = Math.pow(1 - progress, 1.8);
 
-    ctx.strokeStyle = `rgba(0, 86, 184, ${fade * 0.55})`;
-    ctx.lineWidth = 1.8 - progress * 0.85;
+    ctx.strokeStyle = `rgba(0, 86, 184, ${fade * 0.52})`;
+    ctx.lineWidth = 1.7 - progress * 0.8;
     ctx.beginPath();
     ctx.arc(emitterX, emitterY + 95, radius, 0, Math.PI * 2);
     ctx.stroke();
 
-    ctx.strokeStyle = `rgba(14, 165, 233, ${fade * 0.32})`;
+    ctx.strokeStyle = `rgba(0, 91, 187, ${fade * 0.3})`;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(emitterX, emitterY + 95, radius * 0.92, 0, Math.PI * 2);
@@ -1317,23 +1543,25 @@ function drawMilestone(sceneIdx, screenX, roadLineY) {
   ctx.translate(screenX, roadLineY);
 
   if (sceneIdx === 3 && truckAssets.gasStationLoaded && truckAssets.gasStationImg.naturalWidth > 0) {
-    const stationOffsetX = width < 960 ? 390 : 540;
+    const stationOffsetX = getStationOffset();
     const natW = truckAssets.gasStationImg.naturalWidth;
     const natH = truckAssets.gasStationImg.naturalHeight;
     const drawW = width < 960 ? 480 : 620;
     const drawH = drawW * (natH / natW);
+    drawGroundShadow(stationOffsetX, 74, drawW * 0.4, 9, 0.2);
     ctx.save();
-    ctx.translate(stationOffsetX, 88);
+    ctx.translate(stationOffsetX, 78);
     ctx.drawImage(truckAssets.gasStationImg, -drawW * 0.5, -drawH, drawW, drawH);
     ctx.restore();
   } else if (sceneIdx === 4 && truckAssets.aniaTowerLoaded && truckAssets.aniaTowerImg.naturalWidth > 0) {
-    const towerOffsetX = width < 960 ? 340 : 480;
+    const towerOffsetX = getTowerOffset();
     const natW = truckAssets.aniaTowerImg.naturalWidth;
     const natH = truckAssets.aniaTowerImg.naturalHeight;
     const drawW = width < 960 ? 210 : 280;
     const drawH = drawW * (natH / natW);
+    drawGroundShadow(towerOffsetX, 4, drawW * 0.35, 8, 0.2);
     ctx.save();
-    ctx.translate(towerOffsetX, 0);
+    ctx.translate(towerOffsetX, 6);
     drawAniaTowerSignal(0, -drawH * 0.94);
     ctx.drawImage(truckAssets.aniaTowerImg, -drawW * 0.5, -drawH * 0.96, drawW, drawH);
     ctx.restore();
@@ -1342,7 +1570,7 @@ function drawMilestone(sceneIdx, screenX, roadLineY) {
   ctx.restore();
 }
 
-function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
+function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch, cabinBounce = 0) {
   if (!truckAssets.bodyLoaded) return;
 
   const natW = truckAssets.bodyImg.naturalWidth || 2816;
@@ -1355,12 +1583,10 @@ function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
   ctx.save();
   ctx.translate(truckX, baseTruckY);
 
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-  ctx.beginPath();
-  ctx.ellipse(drawW * 0.02, -drawH * 0.10, drawW * 0.43, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
+  drawGroundShadow(drawW * 0.02, -drawH * 0.095, drawW * 0.44, 9.5, 0.24);
 
   ctx.save();
+  ctx.translate(0, cabinBounce);
   ctx.rotate(cabinPitch);
   ctx.drawImage(truckAssets.bodyImg, leftX, topY, drawW, drawH);
   ctx.restore();
@@ -1391,21 +1617,11 @@ function drawMotumTruck(truckX, baseTruckY, wheelAngle, cabinPitch) {
 function updateHotspotsScreenPositions(truckX, baseTruckY) {
   currentTruckScreenPos = { x: truckX, y: baseTruckY };
   const scene = SCENES[activeSceneIndex];
+  const cfg = SCENE_LAYOUT_CONFIG[activeSceneIndex] || SCENE_LAYOUT_CONFIG[0];
   if (!scene || !hotspotsMount) return;
 
   hotspotsMount.style.opacity = state.hotspotsAlpha.toFixed(3);
-  hotspotsMount.style.pointerEvents = state.hotspotsAlpha > 0.25 && !state.isMoving ? 'auto' : 'none';
-
-  if (state.isMoving) {
-    const buttons = hotspotsMount.querySelectorAll('.pure-icon-hotspot');
-    buttons.forEach((btn) => {
-      const currentLeft = parseFloat(btn.style.left);
-      if (!Number.isNaN(currentLeft)) {
-        btn.style.transform = `translate(-50%, -50%) translateX(${state.hotspotsDriftX.toFixed(1)}px)`;
-      }
-    });
-    return;
-  }
+  hotspotsMount.style.pointerEvents = state.hotspotsAlpha > 0.35 && !state.isMoving ? 'auto' : 'none';
 
   const xScale = width < 960 ? 0.68 : 1;
   const yScale = width < 960 ? 0.82 : 1;
@@ -1413,11 +1629,13 @@ function updateHotspotsScreenPositions(truckX, baseTruckY) {
   buttons.forEach((btn, idx) => {
     const hp = scene.hotspots[idx];
     if (!hp) return;
-    const x = truckX + hp.offsetX * xScale;
+    const x = truckX + (hp.offsetX + (cfg.hotspotShiftX || 0)) * xScale;
     const y = baseTruckY + hp.offsetY * yScale;
     btn.style.left = `${x.toFixed(1)}px`;
     btn.style.top = `${y.toFixed(1)}px`;
-    btn.style.transform = 'translate(-50%, -50%)';
+    btn.style.transform = state.isMoving
+      ? `translate(-50%, -50%) translateX(${state.hotspotsDriftX.toFixed(1)}px)`
+      : 'translate(-50%, -50%)';
     if (selectedHotspotIndex === idx) {
       selectedHotspotScreenPos = { x, y };
     }
@@ -1441,7 +1659,6 @@ function animate(now) {
 
   if (state.isMoving) {
     const prevX = state.worldX;
-    const prevVel = state.velocity;
 
     state.moveElapsed += dt;
     const progress = Math.min(state.moveElapsed / state.moveDuration, 1);
@@ -1453,33 +1670,39 @@ function animate(now) {
     state.velocity = deltaX / Math.max(dt, 0.001);
     state.wheelAngle += deltaX * 0.068;
 
-    const fadeOutProgress = Math.min(state.moveElapsed / 0.35, 1);
+    const fadeOutProgress = Math.min(state.moveElapsed / 0.45, 1);
     state.hotspotsAlpha = 1 - fadeOutProgress;
     const dirSign = state.targetWorldX >= state.startWorldX ? -1 : 1;
-    state.hotspotsDriftX = dirSign * fadeOutProgress * 28;
+    state.hotspotsDriftX = dirSign * fadeOutProgress * 16;
 
-    const accel = (state.velocity - prevVel) / Math.max(dt, 0.001);
-    const targetPitch = Math.max(-0.0025, Math.min(0.0025, -accel * 0.0000018));
+    const accelNorm = 6 * progress * (1 - progress);
+    const dirPitch = state.targetWorldX >= state.startWorldX ? -1 : 1;
+    const targetPitch = dirPitch * (accelNorm - 0.75) * 0.00065;
     state.cabinPitch += (targetPitch - state.cabinPitch) * Math.min(dt * 6, 1);
 
-    setUnitStoppedState(false);
+    const speedFactor = Math.min(1, Math.abs(state.velocity) / 900);
+    const targetBounce =
+      Math.sin(state.wheelAngle * 1.45) * 1.35 * speedFactor +
+      Math.cos(state.wheelAngle * 0.7) * 0.55 * speedFactor;
+    state.cabinBounce += (targetBounce - state.cabinBounce) * Math.min(dt * 12, 1);
 
     if (progress >= 1) {
       state.worldX = state.targetWorldX;
       state.isMoving = false;
       state.velocity = 0;
       state.arrivalProgress = 1;
-      state.hotspotsAlpha = 1;
+      state.cabinPitch = 0;
+      state.cabinBounce = 0;
       state.hotspotsDriftX = 0;
       setUnitStoppedState(true);
     }
   } else {
     state.velocity = 0;
     state.cabinPitch += (0 - state.cabinPitch) * Math.min(dt * 8, 1);
+    state.cabinBounce += (0 - state.cabinBounce) * Math.min(dt * 10, 1);
     state.arrivalProgress = 1;
-    state.hotspotsAlpha += (1 - state.hotspotsAlpha) * Math.min(dt * 8, 1);
+    state.hotspotsAlpha += (1 - state.hotspotsAlpha) * Math.min(dt * 3.4, 1);
     state.hotspotsDriftX += (0 - state.hotspotsDriftX) * Math.min(dt * 8, 1);
-    setUnitStoppedState(true);
   }
 
   const cyclePos = ((state.worldX % LOOP_LENGTH) + LOOP_LENGTH) % LOOP_LENGTH;
@@ -1487,13 +1710,11 @@ function animate(now) {
   ctx.clearRect(0, 0, width, height);
 
   const roadLineY = Math.min(height - 125, Math.max(height * 0.67, 360));
-  const baseTruckX = width < 960 ? width * 0.44 : Math.max(width * 0.47, 520);
+  const baseTruckX = getBaseTruckX();
   const truckScreenX = baseTruckX;
 
-  const movingFactor = Math.min(Math.abs(state.velocity) / 520, 1);
-  const bounce = Math.sin(state.wheelAngle * 2) * 0.2 * movingFactor;
-  const baseTruckY = roadLineY + 78 + bounce;
-  const dashY = baseTruckY + 12;
+  const baseTruckY = roadLineY + 78;
+  const dashY = baseTruckY + 26;
 
   drawHighwayBackground(roadLineY);
   drawRealisticPavementRoad(roadLineY, dashY);
@@ -1520,10 +1741,10 @@ function animate(now) {
   drawLeftTextOverlayVeil(roadLineY);
 
   const targetGeofenceAlpha = !state.isMoving && activeSceneIndex === 1 ? 1 : 0;
-  state.geofenceAlpha += (targetGeofenceAlpha - state.geofenceAlpha) * Math.min(dt * 6, 1);
+  state.geofenceAlpha += (targetGeofenceAlpha - state.geofenceAlpha) * Math.min(dt * 4.5, 1);
   drawPulsingGeofence(truckScreenX, baseTruckY, state.geofenceAlpha);
 
-  const accidentOffset = width < 960 ? 340 : 470;
+  const accidentOffset = getAccidentOffset();
   let activeAccidentScreenX = null;
   let accidentProximityFactor = 0;
 
@@ -1536,20 +1757,19 @@ function animate(now) {
     }
   }
 
-  const targetAdasAlpha =
-    !state.isMoving && activeSceneIndex === 2 ? accidentProximityFactor : 0;
-  state.adasBeamAlpha += (targetAdasAlpha - state.adasBeamAlpha) * Math.min(dt * 6, 1);
+  const targetAdasAlpha = !state.isMoving && activeSceneIndex === 2 ? accidentProximityFactor : 0;
+  state.adasBeamAlpha += (targetAdasAlpha - state.adasBeamAlpha) * Math.min(dt * 4.5, 1);
 
   if (activeAccidentScreenX !== null && state.adasBeamAlpha > 0.01) {
     drawAdasScanBeam(truckScreenX, baseTruckY, activeAccidentScreenX, baseTruckY, state.adasBeamAlpha);
   }
 
-  drawMotumTruck(truckScreenX, baseTruckY, state.wheelAngle, state.cabinPitch);
+  drawMotumTruck(truckScreenX, baseTruckY, state.wheelAngle, state.cabinPitch, state.cabinBounce);
 
   for (let cycleOffset = -1; cycleOffset <= 1; cycleOffset++) {
     const robberyWorldX = 1 * SCENE_SPAN + cycleOffset * LOOP_LENGTH;
     const relX = robberyWorldX - cyclePos;
-    const screenX = baseTruckX + relX + (width < 960 ? 395 : 545);
+    const screenX = baseTruckX + relX + getInterceptOffset();
     drawRealisticRobberyIntercept(screenX, baseTruckY);
   }
 

@@ -1,4 +1,5 @@
 import { createIcons, icons } from 'lucide';
+import './ania-widget.js';
 
 export function refreshIcons() {
   createIcons({ icons });

@@ -17,14 +17,102 @@
   <main>
     <!-- Contenido basado en el Catálogo de productos Telematics 2026 (DC-03-PRD v6). Sin precios ni números de parte. -->
     <!-- PENDIENTE: reemplazar equipo-temporal.webp por la foto real de cada producto -->
-    <section class="pd-hero" aria-labelledby="pd-title">
-      <div class="pd-hero__copy">
-        <p class="pd-eyebrow">Productos</p>
-        <h1 id="pd-title" class="pd-hero__title">Tecnología pensada para tu tipo de operación</h1>
-        <p class="pd-hero__lead">Cada flota tiene un reto distinto. Algunas necesitan los indicadores del camión, otras cumplir sus rutas, otras proteger la carga o cuidar al operador. Dinos cómo trabajas y te mostramos qué necesitas.</p>
-        <div class="pd-hero__actions">
-          <a href="#por-operacion" class="pd-btn pd-btn--primary pd-btn--lg">Elegir mi operación <i data-lucide="arrow-down"></i></a>
-          <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--outline pd-btn--lg">Hablar con un especialista</a>
+    <!-- PENDIENTE: imágenes temporales; reemplazar por fotos reales de cada operación y de cada producto -->
+    <section class="pd-banner" aria-roledescription="carrusel" aria-labelledby="pd-title">
+      <h1 id="pd-title" class="visually-hidden">Productos Motum por tipo de operación</h1>
+      <div class="pd-banner__track">
+        <article class="pd-bslide is-active" data-sector="largo-recorrido" role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Carga de largo recorrido">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-largo-recorrido.webp" alt="" fetchpriority="high" />
+          <div class="pd-bslide__inner">
+            <div class="pd-bslide__copy">
+              <p class="pd-bslide__eyebrow"><i data-lucide="truck"></i>Carga de largo recorrido</p>
+              <h2 class="pd-bslide__title">Cada kilómetro cuesta. Mídelo todo.</h2>
+              <p class="pd-bslide__lead">Indicadores del motor, video con IA y cada remolque localizado, en una sola plataforma.</p>
+              <ul class="pd-bslide__chips"><li>Motum Telematics</li><li>MaxCam Plus</li><li>Motum Remolque</li></ul>
+              <div class="pd-bslide__actions">
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=largo-recorrido#por-operacion" data-go-sector="largo-recorrido">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+              </div>
+            </div>
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+          </div>
+        </article>
+        <article class="pd-bslide" data-sector="reparto" role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Reparto y última milla" aria-hidden="true">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-reparto.webp" alt="" loading="lazy" />
+          <div class="pd-bslide__inner">
+            <div class="pd-bslide__copy">
+              <p class="pd-bslide__eyebrow"><i data-lucide="package"></i>Reparto y última milla</p>
+              <h2 class="pd-bslide__title">Que cada entrega llegue, y que lo sepas.</h2>
+              <p class="pd-bslide__lead">Rutas, despachos y tiempos en cada parada para que ninguna entrega se quede en el camino.</p>
+              <ul class="pd-bslide__chips"><li>Motum Track</li><li>MotumCam</li></ul>
+              <div class="pd-bslide__actions">
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=reparto#por-operacion" data-go-sector="reparto" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')" tabindex="-1">Cotizar</button>
+              </div>
+            </div>
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+          </div>
+        </article>
+        <article class="pd-bslide" data-sector="refrigerado" role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Refrigerado" aria-hidden="true">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-refrigerado.webp" alt="" loading="lazy" />
+          <div class="pd-bslide__inner">
+            <div class="pd-bslide__copy">
+              <p class="pd-bslide__eyebrow"><i data-lucide="snowflake"></i>Refrigerado</p>
+              <h2 class="pd-bslide__title">La temperatura correcta, de origen a destino.</h2>
+              <p class="pd-bslide__lead">Temperatura, puertas y remolques siempre a la vista, de origen a destino.</p>
+              <ul class="pd-bslide__chips"><li>Sensores y accesorios</li><li>Motum Remolque</li><li>Motum Telematics</li></ul>
+              <div class="pd-bslide__actions">
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=refrigerado#por-operacion" data-go-sector="refrigerado" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')" tabindex="-1">Cotizar</button>
+              </div>
+            </div>
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+          </div>
+        </article>
+        <article class="pd-bslide" data-sector="alto-valor" role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Carga de alto valor" aria-hidden="true">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-alto-valor.webp" alt="" loading="lazy" />
+          <div class="pd-bslide__inner">
+            <div class="pd-bslide__copy">
+              <p class="pd-bslide__eyebrow"><i data-lucide="shield"></i>Carga de alto valor</p>
+              <h2 class="pd-bslide__title">Varias capas de protección para tu carga.</h2>
+              <p class="pd-bslide__lead">Satélite, equipo de respaldo y rastreo oculto para reaccionar a tiempo.</p>
+              <ul class="pd-bslide__chips"><li>Motum Híbrido</li><li>Motum BackUp</li><li>Motum Spot Track</li></ul>
+              <div class="pd-bslide__actions">
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=alto-valor#por-operacion" data-go-sector="alto-valor" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')" tabindex="-1">Cotizar</button>
+              </div>
+            </div>
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+          </div>
+        </article>
+        <article class="pd-bslide" data-sector="flota-mixta" role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Flota mixta o subcontratada" aria-hidden="true">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-flota-mixta.webp" alt="" loading="lazy" />
+          <div class="pd-bslide__inner">
+            <div class="pd-bslide__copy">
+              <p class="pd-bslide__eyebrow"><i data-lucide="layers"></i>Flota mixta o subcontratada</p>
+              <h2 class="pd-bslide__title">Toda tu operación en una sola pantalla.</h2>
+              <p class="pd-bslide__lead">Equipos de distintos proveedores y unidades de terceros en una sola pantalla.</p>
+              <ul class="pd-bslide__chips"><li>Motum Plug | Clon</li><li>Motum Spot Track</li><li>Motum Portátil</li></ul>
+              <div class="pd-bslide__actions">
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=flota-mixta#por-operacion" data-go-sector="flota-mixta" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')" tabindex="-1">Cotizar</button>
+              </div>
+            </div>
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+          </div>
+        </article>
+      </div>
+      <div class="pd-banner__controls">
+        <div class="pd-banner__dots">
+          <button type="button" class="pd-banner__dot is-active" data-slide="0" aria-label="Carga de largo recorrido" aria-current="true"><span>Carga de largo recorrido</span></button>
+          <button type="button" class="pd-banner__dot" data-slide="1" aria-label="Reparto y última milla"><span>Reparto y última milla</span></button>
+          <button type="button" class="pd-banner__dot" data-slide="2" aria-label="Refrigerado"><span>Refrigerado</span></button>
+          <button type="button" class="pd-banner__dot" data-slide="3" aria-label="Carga de alto valor"><span>Carga de alto valor</span></button>
+          <button type="button" class="pd-banner__dot" data-slide="4" aria-label="Flota mixta o subcontratada"><span>Flota mixta o subcontratada</span></button>
+        </div>
+        <div class="pd-banner__arrows">
+          <button type="button" class="pd-banner__arrow" data-dir="-1" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
+          <button type="button" class="pd-banner__arrow" data-dir="1" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
         </div>
       </div>
     </section>
@@ -660,6 +748,54 @@
       });
     });
     // Enlace directo: productos.html#sector-reparto
+    const tabFor = (key) => tabs.find(t => t.getAttribute('aria-controls') === 'sector-' + key);
+
+    // Carrusel de tipos de operación (portada)
+    const carousel = document.querySelector('.pd-banner');
+    const slides = Array.from(document.querySelectorAll('.pd-bslide'));
+    const dots = Array.from(document.querySelectorAll('.pd-banner__dot'));
+    let current = 0, timer = null;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function showSlide(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        const on = n === current;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a, button').forEach(el => { el.tabIndex = on ? 0 : -1; });
+      });
+      dots.forEach((d, n) => {
+        d.classList.toggle('is-active', n === current);
+        if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function play() { if (reduceMotion) { carousel && carousel.classList.add('is-paused'); return; } carousel && carousel.classList.remove('is-paused'); if (!timer) timer = setInterval(() => showSlide(current + 1), 6500); }
+    function pause() { clearInterval(timer); timer = null; carousel && carousel.classList.add('is-paused'); }
+    if (carousel) {
+      dots.forEach(d => d.addEventListener('click', () => { showSlide(+d.dataset.slide); pause(); }));
+      carousel.querySelectorAll('.pd-banner__arrow').forEach(b => b.addEventListener('click', () => { showSlide(current + +b.dataset.dir); pause(); }));
+      carousel.addEventListener('mouseenter', pause);
+      carousel.addEventListener('mouseleave', play);
+      carousel.addEventListener('focusin', pause);
+      play();
+    }
+    // "Ver solución": abre la pestaña de esa operación
+    document.querySelectorAll('[data-go-sector]').forEach(a => a.addEventListener('click', (e) => {
+      const t = tabFor(a.dataset.goSector);
+      if (!t) return;
+      e.preventDefault();
+      selectSector(t);
+      document.getElementById('por-operacion').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
+
+    // productos.html?operacion=reparto → muestra la portada con esa operación y deja lista su pestaña
+    const fromQuery = new URLSearchParams(location.search).get('operacion');
+    if (fromQuery && tabFor(fromQuery)) {
+      selectSector(tabFor(fromQuery));
+      const idx = slides.findIndex(s => s.dataset.sector === fromQuery);
+      if (idx >= 0) showSlide(idx);
+    }
+    // Enlaces antiguos con #sector-…
     function sectorFromHash() {
       const t = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
       if (t) { selectSector(t); document.getElementById('por-operacion').scrollIntoView(); }

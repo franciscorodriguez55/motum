@@ -4,6 +4,7 @@ import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
 import { initCart } from './cart.js';
 import { initParallax } from './parallax.js';
 import { initBienvenida } from './bienvenida.js';
+import { initRiesgos } from './riesgos.js';
 
 export function refreshIcons() {
   createIcons({ icons });
@@ -194,6 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Inicializa el widget de Ania con respuestas locales de prueba
   initCart();
   initParallax();
+  initRiesgos();
   initBienvenida();
 
   initAniaWidget({

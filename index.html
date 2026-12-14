@@ -131,43 +131,71 @@
           <p class="hp-eyebrow">Lo que resolvemos</p>
           <h2 id="hp-challenges-title" class="hp-h2">Un equipo para cada riesgo de tu operación</h2>
         </div>
-        <div class="hp-cards">
-          <a class="hp-card" href="productos.html#card-hibrido">
-            <div class="hp-card__media hp-card__media--foto"><img src="/imagenes/home/reto-robo-foto.webp" alt="Tractocamión en carretera con su ubicación en tiempo real" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
-            <div class="hp-card__body">
-              <span class="hp-tag">Seguridad patrimonial</span>
-              <h3 class="hp-h3">Robo de unidad y carga</h3>
-              <p>Comunicación celular + satélite que sigue reportando aun con inhibidores de señal, paro de motor remoto y equipo de respaldo oculto.</p>
-              <span class="hp-card__products">Motum Híbrido · Motum BackUp · Motum Tag</span>
+        <div class="hp-risks" data-risks>
+          <div class="hp-risks__list" role="tablist" aria-orientation="vertical" aria-label="Riesgos de la operación">
+            <button type="button" class="hp-risk is-active" role="tab" id="riesgo-tab-robo" aria-selected="true" aria-controls="riesgo-panel-robo" tabindex="0" data-risk="0">
+              <span class="hp-risk__icon"><i data-lucide="shield-alert"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Seguridad patrimonial</span>
+                <span class="hp-risk__title">Robo de unidad y carga</span>
+                <span class="hp-risk__desc">Comunicación celular + satélite que sigue reportando aun con inhibidores de señal, paro de motor remoto y equipo de respaldo oculto.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-vial" aria-selected="false" aria-controls="riesgo-panel-vial" tabindex="-1" data-risk="1">
+              <span class="hp-risk__icon"><i data-lucide="video"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Seguridad vial</span>
+                <span class="hp-risk__title">Accidentes y fatiga</span>
+                <span class="hp-risk__desc">Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión, y alerta al operador en el momento.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-combustible" aria-selected="false" aria-controls="riesgo-panel-combustible" tabindex="-1" data-risk="2">
+              <span class="hp-risk__icon"><i data-lucide="fuel"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Eficiencia</span>
+                <span class="hp-risk__title">Combustible y ralentí</span>
+                <span class="hp-risk__desc">Lectura directa de la computadora del motor (J1939 / OBD-II) para medir consumo real, horas en ralentí y hábitos de manejo.</span>
+              </span>
+            </button>
+            <button type="button" class="hp-risk" role="tab" id="riesgo-tab-remolques" aria-selected="false" aria-controls="riesgo-panel-remolques" tabindex="-1" data-risk="3">
+              <span class="hp-risk__icon"><i data-lucide="thermometer-snowflake"></i></span>
+              <span class="hp-risk__text">
+                <span class="hp-risk__tag">Carga y arrastre</span>
+                <span class="hp-risk__title">Remolques y cadena de frío</span>
+                <span class="hp-risk__desc">Rastreo con batería propia para cajas secas y refrigeradas, incluso desenganchadas, con alertas de temperatura.</span>
+              </span>
+            </button>
+          </div>
+          <div class="hp-risks__media">
+            <div class="hp-risks__panel is-active" role="tabpanel" id="riesgo-panel-robo" aria-labelledby="riesgo-tab-robo">
+              <img src="/imagenes/home/reto-robo-foto.webp" alt="Tractocamión en carretera con su ubicación en tiempo real" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Híbrido</li><li>Motum BackUp</li><li>Motum Tag</li></ul>
+                <a href="productos.html#card-hibrido" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
-          </a>
-          <a class="hp-card" href="productos.html#card-maxcam">
-            <div class="hp-card__media hp-card__media--foto"><img src="/imagenes/home/reto-seguridad-foto.webp" alt="Operador en cabina con alertas de cámara, fatiga y colisión" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
-            <div class="hp-card__body">
-              <span class="hp-tag">Seguridad vial</span>
-              <h3 class="hp-h3">Accidentes y fatiga</h3>
-              <p>Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión, y alerta al operador en el momento.</p>
-              <span class="hp-card__products">MaxCam Plus · MotumCam</span>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-vial" aria-labelledby="riesgo-tab-vial" hidden>
+              <img src="/imagenes/home/reto-seguridad-foto.webp" alt="Operador en cabina con alertas de cámara, fatiga y colisión" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>MaxCam Plus</li><li>MotumCam</li></ul>
+                <a href="productos.html#card-maxcam" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
-          </a>
-          <a class="hp-card" href="productos.html#card-core">
-            <div class="hp-card__media hp-card__media--foto"><img src="/imagenes/home/reto-combustible-foto.webp" alt="Tractocamión cargando combustible con medición de consumo" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
-            <div class="hp-card__body">
-              <span class="hp-tag">Eficiencia</span>
-              <h3 class="hp-h3">Combustible y ralentí</h3>
-              <p>Lectura directa de la computadora del motor (J1939 / OBD-II) para medir consumo real, horas en ralentí y hábitos de manejo.</p>
-              <span class="hp-card__products">Motum Telematics</span>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-combustible" aria-labelledby="riesgo-tab-combustible" hidden>
+              <img src="/imagenes/home/reto-combustible-foto.webp" alt="Tractocamión cargando combustible con medición de consumo" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Telematics</li></ul>
+                <a href="productos.html#card-core" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
-          </a>
-          <a class="hp-card" href="productos.html#card-remolque">
-            <div class="hp-card__media hp-card__media--foto"><img src="/imagenes/home/reto-remolques-foto.webp" alt="Caja refrigerada a -18 °C con carga paletizada" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
-            <div class="hp-card__body">
-              <span class="hp-tag">Carga y arrastre</span>
-              <h3 class="hp-h3">Remolques y cadena de frío</h3>
-              <p>Rastreo con batería propia para cajas secas y refrigeradas, incluso desenganchadas, con alertas de temperatura.</p>
-              <span class="hp-card__products">Motum Remolque · Sensores</span>
+            <div class="hp-risks__panel" role="tabpanel" id="riesgo-panel-remolques" aria-labelledby="riesgo-tab-remolques" hidden>
+              <img src="/imagenes/home/reto-remolques-foto.webp" alt="Caja refrigerada a -18 °C con carga paletizada" loading="lazy" />
+              <div class="hp-risks__caption">
+                <ul class="hp-risks__products" aria-label="Equipos recomendados"><li>Motum Remolque</li><li>Sensores</li></ul>
+                <a href="productos.html#card-remolque" class="hp-risks__link">Ver equipos <i data-lucide="arrow-right"></i></a>
+              </div>
             </div>
-          </a>
+          </div>
         </div>
       </section>
 

@@ -748,7 +748,7 @@
 .pd-tile {
   position: relative; display: flex; overflow: hidden; isolation: isolate;
   min-height: 420px; color: #FFFFFF; text-decoration: none;
-  background: var(--marino) var(--tile-img, none) center / cover no-repeat;
+  background-color: var(--marino); background-position: center; background-size: cover; background-repeat: no-repeat;
 }
 .pd-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 30, 67, 0.85) 0%, rgba(8, 30, 67, 0.35) 50%, rgba(8, 30, 67, 0) 100%); }
 .pd-tile__copy { padding: clamp(1.5rem, 3vw, 2.25rem); }
@@ -770,7 +770,9 @@
 .pd-tile--side::before { background: linear-gradient(90deg, rgba(8, 30, 67, 0.85) 0%, rgba(8, 30, 67, 0.35) 60%, rgba(8, 30, 67, 0.1) 100%); }
 
 /* Pares de mosaicos */
-.pd-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 0 var(--gutter-x) clamp(3rem, 5vw, 4rem); }
+.pd-tiles { --edge-x: clamp(0.5rem, 1vw, 1rem); display: grid; grid-template-columns: 1fr 1fr; gap: var(--edge-x); padding: 0 var(--edge-x) clamp(3rem, 5vw, 4rem); }
+.pd-tiles .pd-tile { min-height: clamp(420px, 34vw, 640px); }
+.pd-tiles .pd-tile__copy { padding-top: clamp(2rem, 4vw, 3.5rem); }
 
 /* Ania (colores de Ania) */
 .pd-tile--ania { background: var(--ania-degradado); color: var(--ania-medianoche); }
@@ -781,7 +783,9 @@
 .pd-tile__logo { height: 40px; width: auto; margin: 0 auto 0.5rem; }
 
 /* Banner de promoción */
-.pd-promo { display: grid; grid-template-columns: 0.85fr 1.15fr; margin: 0 var(--gutter-x) clamp(1rem, 2vw, 1rem); min-height: 460px; }
+/* Promoción y mosaicos: casi de orilla a orilla */
+.pd-promo { --edge-x: clamp(0.5rem, 1vw, 1rem); }
+.pd-promo { display: grid; grid-template-columns: 0.85fr 1.15fr; margin: 0 var(--edge-x) var(--edge-x); min-height: clamp(460px, 34vw, 640px); }
 .pd-promo__panel { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(2rem, 4vw, 3rem); background: var(--grad-cielo); }
 .pd-promo__eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--azul-motum); }
 .pd-promo__title { margin-top: 0.3rem; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; color: var(--tinta); }

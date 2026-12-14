@@ -16,7 +16,7 @@ export const ESTADOS = [
 
 // Industrias: las claves coinciden con productos.html?operacion= cuando existe la página
 export const INDUSTRIAS = [
-  { clave: 'largo-recorrido', nombre: 'Autotransporte federal de carga' },
+  { clave: 'autotransporte-federal', nombre: 'Autotransporte federal de carga' },
   { clave: 'reparto', nombre: 'Reparto y última milla' },
   { clave: 'refrigerado', nombre: 'Refrigerado y cadena de frío' },
   { clave: 'alto-valor', nombre: 'Carga de alto valor' },
@@ -27,11 +27,12 @@ export const INDUSTRIAS = [
   { clave: 'otra', nombre: 'Otra industria' }
 ];
 const nombreIndustria = (clave) => (INDUSTRIAS.find(i => i.clave === clave) || {}).nombre || '';
-const PAGINAS_OPERACION = ['largo-recorrido', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta'];
+const PAGINAS_OPERACION = ['autotransporte-federal', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta'];
 
 export function leerPerfil() {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (p && p.industria === 'largo-recorrido') p.industria = 'autotransporte-federal'; // perfiles guardados antes
     if (p && (p.tipo === 'nuevo' || p.tipo === 'cliente') && p.industria && p.estado) return p;
   } catch { /* sin datos */ }
   return null;

@@ -12,7 +12,7 @@ export const BLOG_POSTS = [
     ctaText: 'Configurar cámaras MaxCam IA en tu flota',
     ctaTarget: 'cotizador.html',
     content: [
-      'En el transporte de carga de largo recorrido, más del 80% de los incidentes viales están asociados a factores humanos como microsueños, distracción con dispositivos móviles o pérdida de distancia segura.',
+      'En el autotransporte federal de carga, más del 80% de los incidentes viales están asociados a factores humanos como microsueños, distracción con dispositivos móviles o pérdida de distancia segura.',
       'A diferencia de las cámaras tradicionales que solo sirven como evidencia forense después del accidente, la videotelemática con inteligencia artificial (ADAS + DMS) procesa cada cuadro en tiempo real dentro de la cabina.',
       'Con la integración de ANIA, el operador recibe alertas vocales inmediatas y contextuales antes de que ocurra el percance, mientras la torre de control recibe evidencia en la nube únicamente de los eventos críticos para evitar saturar a los monitoristas.',
       'Las flotas que combinan coaching preventivo con alertas en cabina logran disminuir drásticamente las primas de seguro, evitar tiempos muertos en taller y proteger la integridad de sus operadores.'

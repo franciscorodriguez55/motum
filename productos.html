@@ -21,8 +21,8 @@
     <section class="pd-banner" aria-roledescription="carrusel" aria-labelledby="pd-title">
       <h1 id="pd-title" class="visually-hidden">Productos Motum por tipo de operación</h1>
       <div class="pd-banner__track">
-        <article class="pd-bslide is-active" data-sector="largo-recorrido" role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Autotransporte federal de carga">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-largo-recorrido.webp" alt="" fetchpriority="high" />
+        <article class="pd-bslide is-active" data-sector="autotransporte-federal" role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Autotransporte federal de carga">
+          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-autotransporte-federal.webp" alt="" fetchpriority="high" />
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="truck"></i>Autotransporte federal de carga</p>
@@ -30,7 +30,7 @@
               <p class="pd-bslide__lead">Indicadores del motor, video con IA y cada remolque localizado, en una sola plataforma.</p>
               <ul class="pd-bslide__chips"><li>Motum Telematics</li><li>MaxCam Plus</li><li>Motum Remolque</li></ul>
               <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=largo-recorrido#por-operacion" data-go-sector="largo-recorrido">Ver la solución <i data-lucide="arrow-right"></i></a>
+                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=autotransporte-federal#por-operacion" data-go-sector="autotransporte-federal">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
               </div>
             </div>
@@ -133,7 +133,7 @@
       </div>
       <div class="pd-tablist" role="tablist" aria-label="Tipo de operación">
         <div class="pd-sectors" role="presentation">
-        <button type="button" class="pd-sector" role="tab" id="tab-largo-recorrido" aria-controls="sector-largo-recorrido" aria-selected="true">
+        <button type="button" class="pd-sector" role="tab" id="tab-autotransporte-federal" aria-controls="sector-autotransporte-federal" aria-selected="true">
           <i data-lucide="truck"></i><span><strong>Autotransporte federal de carga</strong><small>Tractocamiones, sencillos y fulles</small></span>
         </button>
         <button type="button" class="pd-sector" role="tab" id="tab-reparto" aria-controls="sector-reparto" aria-selected="false" tabindex="-1">
@@ -156,7 +156,7 @@
           <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-utilitarios" aria-controls="sector-utilitarios" aria-selected="false" tabindex="-1"><i data-lucide="car"></i>Utilitarios</button>
         </div>
       </div>
-      <div class="pd-panel" role="tabpanel" id="sector-largo-recorrido" aria-labelledby="tab-largo-recorrido">
+      <div class="pd-panel" role="tabpanel" id="sector-autotransporte-federal" aria-labelledby="tab-autotransporte-federal">
         <div class="pd-panel__intro">
           <h3 class="pd-panel__title">Cada kilómetro cuesta. Mídelo todo.</h3>
           <p class="pd-panel__desc">En carretera, el diésel, las horas de motor y la seguridad de cada caja definen tu margen.</p>
@@ -798,7 +798,8 @@
     }));
 
     // productos.html?operacion=reparto → muestra la portada con esa operación y deja lista su pestaña
-    const fromQuery = new URLSearchParams(location.search).get('operacion');
+    let fromQuery = new URLSearchParams(location.search).get('operacion');
+    if (fromQuery === 'largo-recorrido') fromQuery = 'autotransporte-federal'; // enlaces anteriores
     if (fromQuery && tabFor(fromQuery)) {
       selectSector(tabFor(fromQuery));
       const idx = slides.findIndex(s => s.dataset.sector === fromQuery);

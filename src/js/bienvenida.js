@@ -64,12 +64,12 @@ function construir() {
         <fieldset class="welcome__choice">
           <legend class="visually-hidden">¿Ya eres cliente Motum?</legend>
           <label class="welcome__option">
-            <input type="radio" name="tipo" value="cliente" required />
-            <span class="welcome__option-box"><i data-lucide="badge-check"></i><strong>Ya soy cliente</strong><small>Ir a mi plataforma y recursos</small></span>
+            <input type="radio" name="tipo" value="nuevo" required />
+            <span class="welcome__option-box"><i data-lucide="compass"></i><strong>Quiero conocer Motum</strong><small>Conocer quiénes somos</small></span>
           </label>
           <label class="welcome__option">
-            <input type="radio" name="tipo" value="nuevo" />
-            <span class="welcome__option-box"><i data-lucide="compass"></i><strong>Quiero conocer Motum</strong><small>Conocer quiénes somos</small></span>
+            <input type="radio" name="tipo" value="cliente" />
+            <span class="welcome__option-box"><i data-lucide="badge-check"></i><strong>Ya soy cliente</strong><small>Ir a mi plataforma y recursos</small></span>
           </label>
         </fieldset>
         <div class="welcome__fields">

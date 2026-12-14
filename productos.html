@@ -119,12 +119,218 @@
 
     <nav class="pd-subnav" aria-label="Secciones de productos">
       <div class="pd-subnav__inner">
+        <a href="#pilares">Por pilar</a>
         <a href="#por-operacion">Por tipo de operación</a>
-        <a href="#por-necesidad">Por necesidad</a>
         <a href="#equipos">Equipos y licencias</a>
         <a href="#respaldo">Respaldo</a>
       </div>
     </nav>
+
+    <section class="pd-section" id="pilares" aria-labelledby="pilares-title">
+      <div class="pd-section__head pd-section__head--center">
+        <h2 id="pilares-title" class="pd-h2">Encuentra lo que tu operación necesita</h2>
+      </div>
+      <div class="pd-pillar-tabs" role="tablist" aria-label="Pilares Motum">
+          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-rendimiento" aria-controls="pil-rendimiento" aria-selected="true"><i data-lucide="gauge"></i>Rendimiento</button>
+          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-seguridad" aria-controls="pil-seguridad" aria-selected="false" tabindex="-1"><i data-lucide="shield-check"></i>Seguridad</button>
+          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-monitoreo" aria-controls="pil-monitoreo" aria-selected="false" tabindex="-1"><i data-lucide="radar"></i>Monitoreo</button>
+          <button type="button" class="pd-pillar-tab" role="tab" id="pil-tab-mantenimiento" aria-controls="pil-mantenimiento" aria-selected="false" tabindex="-1"><i data-lucide="wrench"></i>Mantenimiento</button>
+      </div>
+      <div class="pd-pillar-panel" role="tabpanel" id="pil-rendimiento" aria-labelledby="pil-tab-rendimiento">
+        <div class="pd-tile pd-tile--intro" style="--tile-img:url('/imagenes/home/reto-combustible-foto.webp')">
+          <div class="pd-tile__copy">
+            <p class="pd-tile__eyebrow">Rendimiento</p>
+            <h3 class="pd-tile__title">Cada litro y cada hora cuentan.</h3>
+            <p class="pd-tile__text">Combustible, RPM, ralentí y desempeño por operador, viaje o unidad, con datos de la computadora del motor.</p>
+          </div>
+        </div>
+        <article class="pd-shop pd-shop--hl">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Telematics</h3>
+          <p class="pd-shop__sub">Telemetría de motor</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MotumCam" loading="lazy" /></div>
+          <h3 class="pd-shop__title">MotumCam</h3>
+          <p class="pd-shop__sub">Video con IA</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('motumcam')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Track</h3>
+          <p class="pd-shop__sub">Rastreo y rutas</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
+          </div>
+        </article>
+      </div>
+      <div class="pd-pillar-panel" role="tabpanel" id="pil-seguridad" aria-labelledby="pil-tab-seguridad" hidden>
+        <div class="pd-tile pd-tile--intro" style="--tile-img:url('/imagenes/home/reto-robo-foto.webp')">
+          <div class="pd-tile__copy">
+            <p class="pd-tile__eyebrow">Seguridad</p>
+            <h3 class="pd-tile__title">Protección en capas para la unidad, la carga y el operador.</h3>
+            <p class="pd-tile__text">Satélite donde no hay señal, rastreo de respaldo y video con IA que detecta fatiga y distracciones.</p>
+          </div>
+        </div>
+        <article class="pd-shop pd-shop--hl">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Híbrido" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Híbrido</h3>
+          <p class="pd-shop__sub">Celular + satélite</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('hibrido')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum BackUp" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum BackUp</h3>
+          <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('backup')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MaxCam Plus" loading="lazy" /></div>
+          <h3 class="pd-shop__title">MaxCam Plus</h3>
+          <p class="pd-shop__sub">Video con IA + telemetría</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('maxcam')">Ficha técnica</button>
+          </div>
+        </article>
+      </div>
+      <div class="pd-pillar-panel" role="tabpanel" id="pil-monitoreo" aria-labelledby="pil-tab-monitoreo" hidden>
+        <div class="pd-tile pd-tile--intro" style="--tile-img:url('/imagenes/home/reto-remolques-foto.webp')">
+          <div class="pd-tile__copy">
+            <p class="pd-tile__eyebrow">Monitoreo</p>
+            <h3 class="pd-tile__title">Toda tu flota a la vista, en tiempo real.</h3>
+            <p class="pd-tile__text">Ubicación, rutas, remolques, puertas y temperatura en una sola plataforma.</p>
+          </div>
+        </div>
+        <article class="pd-shop pd-shop--hl">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Track</h3>
+          <p class="pd-shop__sub">Rastreo y rutas</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Remolque" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Remolque</h3>
+          <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('remolque')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Sensores y accesorios</h3>
+          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
+          </div>
+        </article>
+      </div>
+      <div class="pd-pillar-panel pd-pillar-panel--wide" role="tabpanel" id="pil-mantenimiento" aria-labelledby="pil-tab-mantenimiento" hidden>
+        <div class="pd-tile pd-tile--intro" style="--tile-img:url('/imagenes/home/instalacion.webp')">
+          <div class="pd-tile__copy">
+            <p class="pd-tile__eyebrow">Mantenimiento</p>
+            <h3 class="pd-tile__title">Preventivo y correctivo, con datos reales.</h3>
+            <p class="pd-tile__text">Códigos de falla del motor, alertas de mantenimiento y programas por kilometraje o por tiempo.</p>
+          </div>
+        </div>
+        <article class="pd-shop pd-shop--hl">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Telematics</h3>
+          <p class="pd-shop__sub">Telemetría de motor</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Track</h3>
+          <p class="pd-shop__sub">Rastreo y rutas</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pd-promo" aria-labelledby="promo-title">
+      <!-- Precios y vigencia: src/data/tienda.js. PENDIENTE: confirmar si incluyen IVA y envío. -->
+      <div class="pd-promo__panel">
+        <p class="pd-promo__eyebrow">Compra en línea · Lanzamiento</p>
+        <h2 id="promo-title" class="pd-promo__title">Motum Tag</h2>
+        <div class="pd-promo__box">
+          <p class="pd-promo__box-label">Llévatelo hoy</p>
+          <p>Rastreador súper pequeño y ligero, sin cables ni SIM, por <strong>$1,150 MXN</strong> con 24 meses de servicio incluidos.</p>
+          <hr />
+          <p>Promoción de lanzamiento: <strong>$999 c/u</strong> desde 10 piezas.</p>
+          <button type="button" class="pd-shop__btn" data-add-to-cart="tag">Agregar al carrito</button>
+        </div>
+        <p class="pd-promo__legal">Válida hasta diciembre de 2026. Pago único.</p>
+      </div>
+      <div class="pd-promo__visual">
+        <img src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+        <p class="pd-promo__big"><span>pago único</span>24 meses<small>de servicio incluidos</small></p>
+      </div>
+    </section>
+
+    <section class="pd-tiles" aria-label="Destacados">
+      <a class="pd-tile pd-tile--top" href="#card-maxcam" style="--tile-img:url('/imagenes/home/reto-seguridad-foto.webp')">
+        <div class="pd-tile__copy">
+          <h3 class="pd-tile__title">Ve lo que pasa en el camino y en la cabina</h3>
+          <p class="pd-tile__text">Video Full HD con IA que detecta fatiga, distracciones y uso del celular.</p>
+          <span class="pd-tile__btn">Ver video con IA</span>
+        </div>
+      </a>
+      <a class="pd-tile pd-tile--top" href="#card-hibrido" style="--tile-img:url('/imagenes/productos/operaciones/banner-alto-valor.webp')">
+        <div class="pd-tile__copy">
+          <h3 class="pd-tile__title">Que tu carga nunca se pierda de vista</h3>
+          <p class="pd-tile__text">Satélite, equipo de respaldo y rastreo oculto para reaccionar a tiempo.</p>
+          <span class="pd-tile__btn">Ver antirrobo</span>
+        </div>
+      </a>
+    </section>
 
     <section class="pd-section" id="por-operacion" aria-labelledby="operacion-title">
       <div class="pd-section__head">
@@ -366,138 +572,192 @@
       </div>
     </section>
 
-    <section class="pd-section pd-section--soft" id="por-necesidad" aria-labelledby="necesidad-title">
-      <div class="pd-section__head">
-        <h2 id="necesidad-title" class="pd-h2">¿Buscas algo puntual?</h2>
-        <p class="pd-lead">Empieza por lo que quieres resolver.</p>
-      </div>
-      <div class="pd-needs">
-        <a class="pd-need" href="#card-core"><i data-lucide="gauge"></i><strong>Ver los indicadores de mis camiones</strong><span>Motum Telematics</span></a>
-        <a class="pd-need" href="#card-track"><i data-lucide="route"></i><strong>Saber dónde están y si cumplen su ruta</strong><span>Motum Track</span></a>
-        <a class="pd-need" href="#card-maxcam"><i data-lucide="eye"></i><strong>Cuidar a mis operadores en el camino</strong><span>MaxCam Plus · MotumCam</span></a>
-        <a class="pd-need" href="#card-hibrido"><i data-lucide="shield"></i><strong>Proteger la unidad y la carga del robo</strong><span>Motum Híbrido · BackUp · Motum Tag</span></a>
-        <a class="pd-need" href="#card-remolque"><i data-lucide="container"></i><strong>Controlar remolques y temperatura</strong><span>Motum Remolque · Sensores</span></a>
-        <a class="pd-need" href="#card-plug"><i data-lucide="layers"></i><strong>Unificar equipos de varios proveedores</strong><span>Motum Plug | Clon</span></a>
+    <section class="pd-section pd-section--soft pd-acc" id="accesorios" aria-label="Accesorios">
+      <div class="pd-acc__grid">
+        <a class="pd-tile pd-tile--side" href="#shelf-accesorios" style="--tile-img:url('/imagenes/productos/operaciones/banner-refrigerado.webp')">
+          <div class="pd-tile__copy">
+            <h3 class="pd-tile__title">Completa tu equipo</h3>
+            <p class="pd-tile__text">Sensores y accesorios que amplían lo que mide tu solución.</p>
+            <span class="pd-tile__btn pd-tile__btn--outline">Ver accesorios</span>
+          </div>
+        </a>
+        <article class="pd-shop pd-shop--hl">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Sensores y accesorios</h3>
+          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
+          </div>
+        </article>
+        <article class="pd-shop">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Portátil" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Portátil</h3>
+          <p class="pd-shop__sub">Con imanes y recargable</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('portatil')">Ficha técnica</button>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="pd-section" id="equipos" aria-labelledby="equipos-title">
       <div class="pd-section__head">
-        <h2 id="equipos-title" class="pd-h2">Equipos y licencias</h2>
+        <h2 id="equipos-title" class="pd-h2">Todos los equipos</h2>
         <p class="pd-lead">El detalle de cada pieza, para tu equipo de mantenimiento o compras. Compatibles con las principales marcas: Freightliner, Kenworth, International, Volvo, Scania, Mercedes-Benz, Isuzu y más.</p>
       </div>
-      <div class="pd-catalog">
-        <article class="pd-item pd-item--buy" id="card-tag">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Tag" loading="lazy" /></div>
-          <span class="pd-tag">Compra en línea</span>
-          <h3 class="pd-item__title">Motum Tag</h3><p class="pd-item__price">$1,150 <span>MXN · pago único</span></p>
-          <p class="pd-item__desc">Rastreador súper pequeño y ligero, sin cables ni SIM. Pago único con 24 meses de servicio.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('tag')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--primary pd-btn--sm" data-add-to-cart="tag">Agregar al carrito</button>
+      <div class="pd-shop-grid">
+        <article class="pd-shop pd-shop--hl" id="card-tag">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Compra en línea</span><span class="pd-chip">Lanzamiento</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Tag" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Tag</h3>
+          <p class="pd-shop__sub">Rastreador sin cables ni SIM</p>
+          <p class="pd-shop__price">$1,150 <span>MXN · 24 meses de servicio</span></p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" data-add-to-cart="tag">Agregar al carrito</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('tag')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-core">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
-          <span class="pd-tag">Telemetría de motor</span>
-          <h3 class="pd-item__title">Motum Telematics</h3>
-          <p class="pd-item__desc">Los indicadores del camión, directo de la computadora del motor.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('telematics')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-core">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Telematics</h3>
+          <p class="pd-shop__sub">Telemetría de motor</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('telematics')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-track">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
-          <span class="pd-tag">Rastreo</span>
-          <h3 class="pd-item__title">Motum Track</h3>
-          <p class="pd-item__desc">Ubicación en tiempo real, rutas y despachos para unidades utilitarias, ligeras y pesadas.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('track')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-track">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Track</h3>
+          <p class="pd-shop__sub">Rastreo y rutas</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('track')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-hibrido">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Híbrido" loading="lazy" /></div>
-          <span class="pd-tag">Celular + satélite</span>
-          <h3 class="pd-item__title">Motum Híbrido</h3>
-          <p class="pd-item__desc">Sigue reportando por satélite donde no hay cobertura celular.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('hibrido')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-hibrido">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Híbrido" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Híbrido</h3>
+          <p class="pd-shop__sub">Celular + satélite</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('hibrido')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-maxcam">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MaxCam Plus" loading="lazy" /></div>
-          <span class="pd-tag">Video con IA + telemetría</span>
-          <h3 class="pd-item__title">MaxCam Plus</h3>
-          <p class="pd-item__desc">Video Full HD y telemetría en un solo equipo, con detección de fatiga y celular.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('maxcam')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-maxcam">
+          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MaxCam Plus" loading="lazy" /></div>
+          <h3 class="pd-shop__title">MaxCam Plus</h3>
+          <p class="pd-shop__sub">Video con IA + telemetría</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('maxcam')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-motumcam">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MotumCam" loading="lazy" /></div>
-          <span class="pd-tag">Video con IA</span>
-          <h3 class="pd-item__title">MotumCam</h3>
-          <p class="pd-item__desc">Cámara Full HD con IA de carretera y cabina, con alertas en tiempo real.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('motumcam')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-motumcam">
+          <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MotumCam" loading="lazy" /></div>
+          <h3 class="pd-shop__title">MotumCam</h3>
+          <p class="pd-shop__sub">Video con IA</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('motumcam')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-backup">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum BackUp" loading="lazy" /></div>
-          <span class="pd-tag">Antirrobo</span>
-          <h3 class="pd-item__title">Motum BackUp</h3>
-          <p class="pd-item__desc">Segundo equipo de rastreo: tu segunda línea de defensa si desconectan el principal.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('backup')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-backup">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum BackUp" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum BackUp</h3>
+          <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('backup')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-remolque">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Remolque" loading="lazy" /></div>
-          <span class="pd-tag">Remolques</span>
-          <h3 class="pd-item__title">Motum Remolque</h3>
-          <p class="pd-item__desc">Rastreo de cualquier remolque, con batería de hasta 30 días.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('remolque')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-remolque">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Remolque" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Remolque</h3>
+          <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('remolque')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="shelf-accesorios">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Sensores y accesorios" loading="lazy" /></div>
-          <span class="pd-tag">Caja, frío y cabina</span>
-          <h3 class="pd-item__title">Sensores y accesorios</h3>
-          <p class="pd-item__desc">Puertas, temperatura, desenganche de quinta rueda y más.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('sensores')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="shelf-accesorios">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Sensores y accesorios</h3>
+          <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('sensores')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-portatil">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Portátil" loading="lazy" /></div>
-          <span class="pd-tag">Activos móviles</span>
-          <h3 class="pd-item__title">Motum Portátil</h3>
-          <p class="pd-item__desc">Rastreador con imanes y recargable, sin instalación fija.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('portatil')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-portatil">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Portátil" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Portátil</h3>
+          <p class="pd-shop__sub">Con imanes y recargable</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('portatil')">Ficha técnica</button>
           </div>
         </article>
-        <article class="pd-item" id="card-plug">
-          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Plug | Clon" loading="lazy" /></div>
-          <span class="pd-tag">Flotas mixtas</span>
-          <h3 class="pd-item__title">Motum Plug | Clon</h3>
-          <p class="pd-item__desc">Toda tu flota en una sola plataforma, sin importar la marca del equipo.</p>
-          <div class="pd-item__actions">
-            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('plug')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+        <article class="pd-shop" id="card-plug">
+          <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
+          <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Plug | Clon" loading="lazy" /></div>
+          <h3 class="pd-shop__title">Motum Plug | Clon</h3>
+          <p class="pd-shop__sub">Unifica equipos de otras marcas</p>
+          <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
+          <div class="pd-shop__actions">
+            <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+            <button type="button" class="pd-shop__link" onclick="openSpecModal('plug')">Ficha técnica</button>
           </div>
         </article>
+        <div class="pd-shop pd-shop--cta">
+          <i data-lucide="messages-square"></i>
+          <h3 class="pd-shop__title">¿No sabes cuál elegir?</h3>
+          <p class="pd-shop__sub">Cuéntanos de tu flota y armamos la combinación para cada unidad.</p>
+          <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar mi flota</button>
+        </div>
       </div>
+    </section>
+
+    <section class="pd-tiles" aria-label="Más de Motum">
+      <a class="pd-tile pd-tile--top pd-tile--ania" href="ania.html">
+        <div class="pd-tile__copy">
+          <img class="pd-tile__logo" src="/imagenes/logo-ania.png" alt="Ania" width="96" height="47" />
+          <h3 class="pd-tile__title">Todos tus equipos, conectados a un agente neuronal</h3>
+          <p class="pd-tile__text">La inteligencia artificial de Motum prioriza las alertas que sí requieren acción.</p>
+          <span class="pd-tile__btn">Conoce a Ania</span>
+        </div>
+      </a>
+      <a class="pd-tile pd-tile--top" href="#respaldo" style="--tile-img:url('/imagenes/home/instalacion.webp')">
+        <div class="pd-tile__copy">
+          <h3 class="pd-tile__title">Instalación certificada en todo el país</h3>
+          <p class="pd-tile__text">En tu patio y sin detener tu operación, con centro de reacción ante robos.</p>
+          <span class="pd-tile__btn">Conoce el respaldo</span>
+        </div>
+      </a>
     </section>
 
     <section class="pd-section" id="respaldo" aria-labelledby="respaldo-title">
@@ -812,6 +1072,30 @@
     }
     sectorFromHash();
     window.addEventListener('hashchange', sectorFromHash);
+  </script>
+  <script>
+    // Pestañas de pilares (Rendimiento, Seguridad, Monitoreo, Mantenimiento)
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.pd-pillar-tab'));
+      const activar = (tab, foco) => {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (foco) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => activar(t));
+        t.addEventListener('keydown', e => {
+          const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (n === undefined) return;
+          e.preventDefault();
+          activar(tabs[(n + tabs.length) % tabs.length], true);
+        });
+      });
+    })();
   </script>
 </body>
 </html>

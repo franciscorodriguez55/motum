@@ -214,8 +214,29 @@ function mostrarBienvenidaNosotros(p) {
     cta.firstChild.textContent = `Ver soluciones para ${nombreIndustria(p.industria).toLowerCase()} `;
   }
   if (p.estado && p.estado !== 'Fuera de México') strip.querySelector('.welcome-strip__from').textContent = ` desde ${p.estado}`;
+  strip.insertAdjacentHTML('beforeend', '<span class="welcome-strip__timer" aria-hidden="true"></span>');
   main.insertAdjacentElement('afterbegin', strip);
   if (window.refreshIcons) window.refreshIcons();
+
+  // Al recargar ya no se muestra: quitamos ?bienvenida=1 de la dirección
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch { /* */ }
+
+  // Desaparece sola a los 10 s; se pausa mientras el cursor o el foco están sobre ella
+  const DURACION = 10000;
+  let restante = DURACION, inicio = Date.now(), t;
+  const ocultar = () => {
+    strip.classList.add('is-leaving');
+    strip.addEventListener('transitionend', () => strip.remove(), { once: true });
+    setTimeout(() => strip.remove(), 800);
+  };
+  const correr = () => { inicio = Date.now(); strip.classList.remove('is-paused'); t = setTimeout(ocultar, restante); };
+  const pausar = () => { clearTimeout(t); restante -= Date.now() - inicio; strip.classList.add('is-paused'); };
+  strip.style.setProperty('--strip-duracion', DURACION + 'ms');
+  strip.addEventListener('mouseenter', pausar);
+  strip.addEventListener('mouseleave', correr);
+  strip.addEventListener('focusin', pausar);
+  strip.addEventListener('focusout', (e) => { if (!strip.contains(e.relatedTarget)) correr(); });
+  correr();
 }
 
 export function initBienvenida() {

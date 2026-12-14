@@ -14,10 +14,25 @@ export const ESTADOS = [
   'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas', 'Fuera de México'
 ];
 
+// Industrias: las claves coinciden con productos.html?operacion= cuando existe la página
+export const INDUSTRIAS = [
+  { clave: 'largo-recorrido', nombre: 'Carga de largo recorrido' },
+  { clave: 'reparto', nombre: 'Reparto y última milla' },
+  { clave: 'refrigerado', nombre: 'Refrigerado y cadena de frío' },
+  { clave: 'alto-valor', nombre: 'Carga de alto valor' },
+  { clave: 'flota-mixta', nombre: 'Flota mixta o subcontratada' },
+  { clave: 'pasajeros', nombre: 'Transporte de pasajeros' },
+  { clave: 'construccion', nombre: 'Construcción' },
+  { clave: 'utilitarios', nombre: 'Utilitarios y servicios' },
+  { clave: 'otra', nombre: 'Otra industria' }
+];
+const nombreIndustria = (clave) => (INDUSTRIAS.find(i => i.clave === clave) || {}).nombre || '';
+const PAGINAS_OPERACION = ['largo-recorrido', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta'];
+
 export function leerPerfil() {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (p && (p.tipo === 'nuevo' || p.tipo === 'cliente') && p.nombre) return p;
+    if (p && (p.tipo === 'nuevo' || p.tipo === 'cliente') && p.industria && p.estado) return p;
   } catch { /* sin datos */ }
   return null;
 }
@@ -28,7 +43,6 @@ function guardarPerfil(perfil) {
   window.dispatchEvent(new CustomEvent('motum:visitante', { detail: perfil }));
 }
 
-const primerNombre = (n) => n.trim().split(/\s+/)[0];
 
 let dialog, lastFocus;
 
@@ -45,7 +59,7 @@ function construir() {
         <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" />
       </div>
       <h2 id="welcome-title" class="welcome__title">Hola, soy Ania</h2>
-      <p id="welcome-desc" class="welcome__desc">La asistente virtual de Motum. Cuéntame un poco de ti para mostrarte lo que más te sirve.</p>
+      <p id="welcome-desc" class="welcome__desc">El agente neuronal de inteligencia artificial de Motum. Cuéntame de tu operación para mostrarte lo que más te sirve.</p>
       <form class="welcome__form" novalidate>
         <fieldset class="welcome__choice">
           <legend class="visually-hidden">¿Ya eres cliente Motum?</legend>
@@ -60,14 +74,13 @@ function construir() {
         </fieldset>
         <div class="welcome__fields">
           <label class="welcome__field">
-            <span>Nombre</span>
-            <input name="nombre" type="text" autocomplete="name" maxlength="60" required />
+            <span>Industria</span>
+            <select name="industria" required>
+              <option value="">Selecciona tu industria</option>
+              ${INDUSTRIAS.map(i => `<option value="${i.clave}">${i.nombre}</option>`).join('')}
+            </select>
           </label>
           <label class="welcome__field">
-            <span>Empresa</span>
-            <input name="empresa" type="text" autocomplete="organization" maxlength="80" required />
-          </label>
-          <label class="welcome__field welcome__field--full">
             <span>Estado</span>
             <select name="estado" required>
               <option value="">Selecciona tu estado</option>
@@ -100,20 +113,18 @@ function construir() {
     const data = new FormData(form);
     const perfil = {
       tipo: data.get('tipo'),
-      nombre: String(data.get('nombre') || '').trim(),
-      empresa: String(data.get('empresa') || '').trim(),
+      industria: String(data.get('industria') || ''),
       estado: String(data.get('estado') || ''),
       fecha: new Date().toISOString()
     };
     const falta = !perfil.tipo ? 'Elige si ya eres cliente o quieres conocer Motum.'
-      : !perfil.nombre ? 'Escribe tu nombre.'
-      : !perfil.empresa ? 'Escribe el nombre de tu empresa.'
+      : !nombreIndustria(perfil.industria) ? 'Selecciona tu industria.'
       : !ESTADOS.includes(perfil.estado) ? 'Selecciona tu estado.' : '';
     if (falta) {
       error.textContent = falta;
       error.hidden = false;
       const campo = !perfil.tipo ? form.querySelector('[name="tipo"]')
-        : form.querySelector(`[name="${!perfil.nombre ? 'nombre' : !perfil.empresa ? 'empresa' : 'estado'}"]`);
+        : form.querySelector(`[name="${!nombreIndustria(perfil.industria) ? 'industria' : 'estado'}"]`);
       campo && campo.focus();
       return;
     }
@@ -144,7 +155,7 @@ export function abrirBienvenida() {
   const p = leerPerfil();
   const form = dialog.querySelector('form');
   if (p) {
-    form.nombre.value = p.nombre; form.empresa.value = p.empresa; form.estado.value = p.estado;
+    form.industria.value = p.industria; form.estado.value = p.estado;
     const r = form.querySelector(`[name="tipo"][value="${p.tipo}"]`); if (r) r.checked = true;
   }
   dialog.querySelector('[data-welcome-close]').hidden = !p;
@@ -170,15 +181,14 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', 'Accesos para clientes');
   bar.innerHTML = `
-    <p class="client-bar__hi">${recienRegistrado ? 'Gracias' : 'Hola de nuevo'}, <strong></strong> <span class="client-bar__co"></span></p>
+    <p class="client-bar__hi">${recienRegistrado ? 'Gracias por ser cliente Motum' : 'Hola de nuevo'} <span class="client-bar__co"></span></p>
     <nav class="client-bar__links" aria-label="Accesos rápidos">
       <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Iniciar sesión</a>
       <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i>Academy</a>
       <a href="soporte.html"><i data-lucide="headset"></i>Soporte</a>
-      <button type="button" data-welcome-open class="client-bar__edit">No soy yo</button>
+      <button type="button" data-welcome-open class="client-bar__edit">Cambiar mis datos</button>
     </nav>`;
-  bar.querySelector('strong').textContent = primerNombre(p.nombre);
-  bar.querySelector('.client-bar__co').textContent = `· ${p.empresa}`;
+  bar.querySelector('.client-bar__co').textContent = `· ${nombreIndustria(p.industria)}`;
   hero.insertAdjacentElement('beforebegin', bar);
   if (window.refreshIcons) window.refreshIcons();
 }
@@ -193,11 +203,16 @@ function mostrarBienvenidaNosotros(p) {
   strip.innerHTML = `
     <span class="ania-orb ania-orb--sm" aria-hidden="true"></span>
     <div class="welcome-strip__text">
-      <p class="welcome-strip__hi">Hola, <strong></strong>. Gracias por visitarnos<span class="welcome-strip__from"></span>.</p>
+      <p class="welcome-strip__hi">Gracias por visitarnos<span class="welcome-strip__from"></span>.</p>
       <p class="welcome-strip__sub">Soy Ania. Antes de mostrarte nuestras soluciones, aquí te cuento quiénes somos y cómo trabajamos.</p>
     </div>
     <a class="welcome-strip__cta" href="index.html">Ir al inicio <i data-lucide="arrow-right"></i></a>`;
-  strip.querySelector('strong').textContent = primerNombre(p.nombre);
+  // Si su industria tiene página de operación, el botón lleva a sus soluciones
+  if (PAGINAS_OPERACION.includes(p.industria)) {
+    const cta = strip.querySelector('.welcome-strip__cta');
+    cta.href = `productos.html?operacion=${p.industria}`;
+    cta.firstChild.textContent = `Ver soluciones para ${nombreIndustria(p.industria).toLowerCase()} `;
+  }
   if (p.estado && p.estado !== 'Fuera de México') strip.querySelector('.welcome-strip__from').textContent = ` desde ${p.estado}`;
   main.insertAdjacentElement('afterbegin', strip);
   if (window.refreshIcons) window.refreshIcons();

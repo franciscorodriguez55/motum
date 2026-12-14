@@ -65,7 +65,7 @@ function render() {
         <i data-lucide="shopping-cart"></i>
         <p><strong>Tu carrito está vacío</strong></p>
         <p>Algunos equipos Motum se pueden comprar en línea.</p>
-        <a class="cart-link" href="index.html#tienda" data-cart-close>Ver productos en línea <i data-lucide="arrow-right"></i></a>
+        <a class="cart-link" href="productos.html#card-tag" data-cart-close>Ver productos en línea <i data-lucide="arrow-right"></i></a>
       </div>`;
   } else {
     list.innerHTML = ids.map(id => {

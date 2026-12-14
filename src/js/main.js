@@ -2,6 +2,7 @@ import { createIcons, icons } from 'lucide';
 import initAniaWidget from './ania-widget.js';
 import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
 import { initCart } from './cart.js';
+import { initParallax } from './parallax.js';
 
 export function refreshIcons() {
   createIcons({ icons });
@@ -172,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inicializa el widget de Ania con respuestas locales de prueba
   initCart();
+  initParallax();
 
   initAniaWidget({
     greeting:

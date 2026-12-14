@@ -23,6 +23,7 @@
       <video
         id="motumHeroVideo"
         class="hp-hero__media"
+        data-parallax="0.35" data-parallax-max="80" data-parallax-scale="1.14"
         src="/videos/motum-hero.mp4"
         poster="/imagenes/home/hero-poster.webp"
         autoplay
@@ -33,7 +34,7 @@
         aria-hidden="true"
       ></video>
       <div class="hp-hero__scrim"></div>
-      <div class="hp-hero__content">
+      <div class="hp-hero__content" data-parallax="-0.12" data-parallax-max="30">
         <p class="hp-eyebrow hp-eyebrow--light">Mide · Diagnostica · Decide</p>
         <h1 id="hp-hero-title" class="hp-hero__title">
           Telemática, video con IA y GPS para flotas de autotransporte
@@ -90,41 +91,6 @@
       </section>
 
       <!-- ============ PLATAFORMA: MIDE · DIAGNOSTICA · DECIDE ============ -->
-      <!-- COMPRA EN LÍNEA -->
-      <!-- PENDIENTE: foto real del Motum Tag; confirmar si el precio incluye IVA y el costo de envío -->
-      <section class="hp-shop" id="tienda" aria-labelledby="hp-shop-title">
-        <div class="hp-shop__media">
-          <span class="hp-shop__badge">Compra en línea</span>
-          <img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Tag" loading="lazy" />
-        </div>
-        <div class="hp-shop__copy">
-          <p class="hp-eyebrow">Nuevo · Compra en línea</p>
-          <h2 id="hp-shop-title" class="hp-h2">Motum Tag</h2>
-          <p class="hp-lead">Un rastreador súper pequeño y ligero, sin cables ni SIM. Escóndelo en la cabina, el remolque o la mercancía y tenlo como plan B contra robos.</p>
-          <ul class="hp-shop__feats">
-            <li><i data-lucide="badge-check"></i><span><strong>Sin renta mensual</strong>Pago único con 24 meses de servicio incluidos.</span></li>
-            <li><i data-lucide="plug-zap"></i><span><strong>Listo en segundos</strong>Sin taller, cableado ni cambios al vehículo.</span></li>
-            <li><i data-lucide="battery-full"></i><span><strong>Batería de larga duración</strong>De 30 a 45 meses según la frecuencia de reporte.</span></li>
-            <li><i data-lucide="shield"></i><span><strong>Hecho para el camino</strong>Certificación IP54 y operación de -20 °C a +60 °C.</span></li>
-          </ul>
-          <div class="hp-shop__buy">
-            <div class="hp-shop__price">
-              <strong>$1,150</strong><span>MXN · pago único</span>
-            </div>
-            <div class="qty" role="group" aria-label="Cantidad de Motum Tag">
-              <button type="button" class="qty__btn" data-step="-1" aria-label="Quitar una pieza"><i data-lucide="minus"></i></button>
-              <input class="qty__input" id="tag-qty" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="Cantidad" />
-              <button type="button" class="qty__btn" data-step="1" aria-label="Agregar una pieza"><i data-lucide="plus"></i></button>
-            </div>
-            <button type="button" class="hp-btn hp-btn--primary" data-add-to-cart="tag" data-qty-from="#tag-qty">
-              Agregar al carrito <i data-lucide="shopping-cart"></i>
-            </button>
-          </div>
-          <p class="hp-shop__promo"><i data-lucide="tag"></i><span>Promoción de lanzamiento: <strong>$999 c/u desde 10 piezas</strong>, válida hasta diciembre de 2026.</span></p>
-          <p class="hp-shop__note">Es un equipo complementario: funciona como respaldo de tu rastreo principal, no lo sustituye. <a href="productos.html#card-tag">Ver ficha técnica</a></p>
-        </div>
-      </section>
-
       <section class="hp-section" aria-labelledby="hp-platform-title">
         <div class="hp-section__head">
           <p class="hp-eyebrow">Cómo funciona</p>
@@ -167,39 +133,39 @@
         </div>
         <div class="hp-cards">
           <a class="hp-card" href="productos.html#card-hibrido">
-            <div class="hp-card__media"><img src="/imagenes/home/reto-robo.webp" alt="" loading="lazy" class="is-portrait" /></div>
+            <div class="hp-card__media"><img src="/imagenes/home/reto-robo.webp" alt="" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" class="is-portrait" /></div>
             <div class="hp-card__body">
               <span class="hp-tag">Seguridad patrimonial</span>
               <h3 class="hp-h3">Robo de unidad y carga</h3>
               <p>Comunicación celular + satélite que sigue reportando aun con inhibidores de señal, paro de motor remoto y equipo de respaldo oculto.</p>
-              <span class="hp-card__products">Satelital Híbrido · Motum BackUp · GPS Track</span>
+              <span class="hp-card__products">Motum Híbrido · Motum BackUp · Motum Tag</span>
             </div>
           </a>
           <a class="hp-card" href="productos.html#card-maxcam">
-            <div class="hp-card__media"><img src="/imagenes/home/reto-seguridad.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__media"><img src="/imagenes/home/reto-seguridad.webp" alt="" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
             <div class="hp-card__body">
               <span class="hp-tag">Seguridad vial</span>
               <h3 class="hp-h3">Accidentes y fatiga</h3>
               <p>Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión, y alerta al operador en el momento.</p>
-              <span class="hp-card__products">MaxCam Plus IA</span>
+              <span class="hp-card__products">MaxCam Plus · MotumCam</span>
             </div>
           </a>
           <a class="hp-card" href="productos.html#card-core">
-            <div class="hp-card__media"><img src="/imagenes/home/reto-combustible.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__media"><img src="/imagenes/home/reto-combustible.webp" alt="" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
             <div class="hp-card__body">
               <span class="hp-tag">Eficiencia</span>
               <h3 class="hp-h3">Combustible y ralentí</h3>
               <p>Lectura directa de la computadora del motor (J1939 / OBD-II) para medir consumo real, horas en ralentí y hábitos de manejo.</p>
-              <span class="hp-card__products">GPS Core ECM</span>
+              <span class="hp-card__products">Motum Telematics</span>
             </div>
           </a>
           <a class="hp-card" href="productos.html#card-remolque">
-            <div class="hp-card__media"><img src="/imagenes/home/reto-remolques.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__media"><img src="/imagenes/home/reto-remolques.webp" alt="" data-parallax="0.06" data-parallax-max="14" data-parallax-ref=".hp-card" loading="lazy" /></div>
             <div class="hp-card__body">
               <span class="hp-tag">Carga y arrastre</span>
               <h3 class="hp-h3">Remolques y cadena de frío</h3>
               <p>Rastreo con batería propia para cajas secas y refrigeradas, incluso desenganchadas, con alertas de temperatura.</p>
-              <span class="hp-card__products">GPS para remolques · Sensores</span>
+              <span class="hp-card__products">Motum Remolque · Sensores</span>
             </div>
           </a>
         </div>
@@ -213,7 +179,7 @@
         aria-labelledby="hp-map-title"
       >
         <div class="motum-flotas__contenedor">
-          <div class="hp-section__head hp-map__head">
+          <div class="hp-section__head hp-map__head" data-parallax="0.1" data-parallax-max="24" data-parallax-ref=".hp-map">
             <p class="hp-eyebrow">Por tipo de flota</p>
             <h2 id="hp-map-title" class="hp-h2">Cada flota enfrenta riesgos distintos en carretera</h2>
             <p class="hp-lead">Elige un tipo de unidad y conoce sus principales riesgos en ruta y cómo los controla Motum.</p>
@@ -269,7 +235,7 @@
       </section>
 
       <!-- ============ ANIA (paleta Ania) ============ -->
-      <section class="hp-ania" aria-labelledby="hp-ania-title">
+      <section class="hp-ania" aria-labelledby="hp-ania-title" data-parallax="0.18" data-parallax-max="60" data-parallax-var data-parallax-ref=".hp-ania">
         <div class="hp-ania__copy">
           <p class="hp-eyebrow hp-eyebrow--lavanda">Ania by Motum</p>
           <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Ve venir el riesgo y actúa antes.</h2>
@@ -351,7 +317,7 @@
       <section class="hp-section hp-section--soft" aria-labelledby="hp-support-title">
         <div class="hp-split">
           <div class="hp-split__media">
-            <img src="/imagenes/home/instalacion.webp" alt="Técnico de Motum instalando un equipo en la cabina de un tractocamión" loading="lazy" />
+            <img data-parallax="0.14" data-parallax-max="44" data-parallax-scale="1.16" src="/imagenes/home/instalacion.webp" alt="Técnico de Motum instalando un equipo en la cabina de un tractocamión" loading="lazy" />
           </div>
           <div class="hp-split__copy">
             <p class="hp-eyebrow">Respaldo completo</p>
@@ -627,11 +593,5 @@
         }
       })();
     </script>
-    <script>
-    document.querySelectorAll('.hp-shop [data-step]').forEach(b => b.addEventListener('click', () => {
-      const i = document.getElementById('tag-qty');
-      i.value = Math.max(1, Math.min(999, (parseInt(i.value, 10) || 1) + Number(b.dataset.step)));
-    }));
-  </script>
-</body>
+  </body>
 </html>

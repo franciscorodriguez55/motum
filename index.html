@@ -236,19 +236,13 @@
       <!-- ============ ANIA (paleta Ania) ============ -->
       <section class="hp-ania" aria-labelledby="hp-ania-title">
         <div class="hp-ania__copy">
-          <p class="hp-eyebrow hp-eyebrow--lavanda">Inteligencia artificial</p>
-          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Pregúntale a tu flota. Ania responde.</h2>
+          <p class="hp-eyebrow hp-eyebrow--lavanda">Ania by Motum</p>
+          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Ve venir el riesgo y actúa antes.</h2>
           <p class="hp-lead hp-lead--light">
-            Ania (Agente Neuronal de Inteligencia Artificial) es la IA de Motum. Escríbele como a
-            alguien de tu equipo y te dice dónde está una unidad, cuáles no reportan, si hay incidentes en la ruta o
-            envía un comando de recuperación, en español o en inglés.
+            Ania (Agente Neuronal de Inteligencia Artificial) es la IA de Motum. No es un chat más:
+            acompaña al operador en cabina, ayuda al centro de monitoreo a priorizar y responde a tu equipo
+            en la oficina.
           </p>
-          <ul class="hp-ania__list">
-            <li><i data-lucide="map-pin"></i> Ubicación de unidades al instante</li>
-            <li><i data-lucide="wifi-off"></i> Unidades sin posición o sin reporte</li>
-            <li><i data-lucide="triangle-alert"></i> Tráfico, accidentes y zonas de riesgo</li>
-            <li><i data-lucide="radio"></i> Comandos de recuperación con reintentos</li>
-          </ul>
           <div class="hp-hero__actions">
             <button type="button" class="hp-btn hp-btn--light" data-open-ania>
               Probar Ania <i data-lucide="message-circle"></i>
@@ -256,26 +250,32 @@
             <a href="ania.html" class="hp-btn hp-btn--glass">Conocer más</a>
           </div>
         </div>
-        <div class="hp-ania__chat" aria-hidden="true">
-          <div class="hp-chat__head">
-            <span class="hp-chat__avatar">A</span>
-            <div><strong>Ania</strong><small>by Motum</small></div>
-            <span class="hp-chat__status">En línea</span>
-          </div>
-          <div class="hp-chat__body">
-            <p class="hp-chat__msg hp-chat__msg--user">¿Dónde está la unidad XF5230?</p>
-            <p class="hp-chat__msg hp-chat__msg--bot">
-              Unidad XF5230 · Último reporte hace 18 seg<br />
-              • Autopista México–Puebla, km 74<br />
-              • 68 km/h · Motor encendido · En ruta autorizada
-            </p>
-            <p class="hp-chat__msg hp-chat__msg--user">Show me units without position.</p>
-            <p class="hp-chat__msg hp-chat__msg--bot">
-              3 unidades llevan más de 25 min sin reporte. ¿Quieres ver su último punto conocido?
-            </p>
-          </div>
-          <p class="hp-chat__note">Conversación de demostración</p>
-        </div>
+        <ol class="hp-ania__places">
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="truck"></i></span>
+            <div>
+              <h3>En cabina</h3>
+              <p>Copiloto de voz. Avisa al operador antes de que pase algo.</p>
+              <q class="hp-place__voice hp-place__voice--alerta">Riesgo de colisión adelante. Reduce la velocidad.</q>
+            </div>
+          </li>
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="monitor"></i></span>
+            <div>
+              <h3>Centro de monitoreo</h3>
+              <p>Ordena las alertas para que tu equipo atienda primero lo urgente.</p>
+              <q class="hp-place__voice">Listo, ya avisé a tráfico.</q>
+            </div>
+          </li>
+          <li class="hp-place">
+            <span class="hp-place__icon"><i data-lucide="building-2"></i></span>
+            <div>
+              <h3>Oficina</h3>
+              <p>Pregúntale por tu flota como a alguien de tu equipo.</p>
+              <q class="hp-place__voice">Hay tráfico adelante. ¿Cambio la ruta?</q>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <!-- ============ APPS E INTEGRACIONES ============ -->

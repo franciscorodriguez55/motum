@@ -341,90 +341,63 @@
   background: var(--ania-degradado);
   opacity: 0.9;
 }
-.hp-ania__list {
+/* Dónde trabaja Ania: tarjetas opacas sobre el degradado (nunca texto sobre el degradado) */
+.hp-ania__places {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.5rem;
-  margin-top: 1.75rem;
-}
-.hp-ania__list li {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.94rem;
-  color: var(--ania-niebla);
-}
-.hp-ania__list svg { width: 18px; height: 18px; color: var(--ania-lavanda); flex-shrink: 0; }
-
-.hp-ania__chat {
-  background: #FFFFFF;
-  border-radius: 22px;
-  box-shadow: 0 30px 60px rgba(11, 26, 74, 0.45);
-  position: relative;
-  overflow: hidden;
-  color: var(--ania-pizarra);
-}
-.hp-chat__head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  background: var(--ania-profundo);
-  color: #FFFFFF;
-}
-.hp-chat__head strong { display: block; font-size: 0.98rem; }
-.hp-chat__head small { font-size: 0.75rem; opacity: 0.75; }
-.hp-chat__avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  background: rgba(189, 186, 240, 0.35);
-}
-.hp-chat__status {
-  margin-left: auto;
-  font-size: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-.hp-chat__status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ania-lavanda); }
-.hp-chat__body {
-  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  background: var(--ania-niebla);
+  gap: 1rem;
 }
-.hp-chat__msg {
-  max-width: 88%;
-  padding: 0.7rem 0.95rem;
-  border-radius: 16px;
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-.hp-chat__msg--user {
-  align-self: flex-end;
-  background: var(--ania-profundo);
-  color: #FFFFFF;
-  border-bottom-right-radius: 5px;
-}
-.hp-chat__msg--bot {
-  align-self: flex-start;
+.hp-place {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.35rem 1.5rem;
   background: #FFFFFF;
-  border: 1px solid var(--ania-lavanda);
-  border-bottom-left-radius: 5px;
+  border-radius: 20px;
+  box-shadow: 0 22px 48px rgba(11, 26, 74, 0.35);
+  color: var(--ania-pizarra);
 }
-.hp-chat__note {
-  padding: 0.6rem 1.25rem;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  text-align: center;
-  border-top: 1px solid var(--border-light);
+.hp-place__icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--ania-niebla);
+  color: var(--ania-azul);
 }
+.hp-place__icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
+.hp-place h3 { font-size: 1.05rem; font-weight: 600; color: var(--ania-medianoche); }
+.hp-place p { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.5; }
+.hp-place__voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ania-niebla);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ania-profundo);
+  quotes: "“" "”";
+}
+.hp-place__voice::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ania-azul);
+  flex-shrink: 0;
+}
+.hp-place__voice::after { content: none; }
+/* Ámbar solo para alertas */
+.hp-place__voice--alerta { background: rgba(245, 165, 36, 0.14); color: var(--ania-medianoche); }
+.hp-place__voice--alerta::before { background: var(--ania-ambar, #F5A524); animation: hpLate 1.4s ease-in-out infinite; }
+@keyframes hpLate { 50% { box-shadow: 0 0 0 5px rgba(245, 165, 36, 0.25); } }
+@media (prefers-reduced-motion: reduce) { .hp-place__voice--alerta::before { animation: none; } }
 
 /* ============ APPS ============ */
 .hp-apps {
@@ -533,7 +506,7 @@
   .hp-metric:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
 }
 @media (max-width: 760px) {
-  .hp-steps, .hp-cards, .hp-apps, .hp-ania__list { grid-template-columns: 1fr; }
+  .hp-steps, .hp-cards, .hp-apps { grid-template-columns: 1fr; }
   .hp-hero__actions .hp-btn { flex: 1 1 100%; }
   .hp-partners { gap: 1rem; }
   .hp-partners__label { max-width: none; }

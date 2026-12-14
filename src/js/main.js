@@ -1,5 +1,6 @@
 import { createIcons, icons } from 'lucide';
-import './ania-widget.js';
+import initAniaWidget from './ania-widget.js';
+import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
 
 export function refreshIcons() {
   createIcons({ icons });
@@ -173,6 +174,13 @@ document.addEventListener('DOMContentLoaded', () => {
       returnBar.classList.add('visible');
     }
   }
+
+  // Inicializa el widget de ANIA con respuestas locales de prueba
+  initAniaWidget({
+    greeting:
+      'Hola, soy ANIA de Motum. Pruébame con preguntas como: "¿Dónde está la unidad XF5230?", "¿Hay robos en Celaya?" o "Show me units without position."',
+    onSendMessage: (text, api) => resolverRespuestaAnia(text, api)
+  });
 
   refreshIcons();
 });

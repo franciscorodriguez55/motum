@@ -154,12 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Espaciado inferior del footer en Home para el dock 3D flotante
-  const footerEl = document.getElementById('global-footer');
-  if (footerEl && currentPage === 'index.html') {
-    footerEl.style.paddingBottom = '5.75rem';
-  }
-
   // Barra contextual de retorno (?volver= & ?desde=)
   const params = new URLSearchParams(window.location.search);
   const returnUrl = params.get('volver');

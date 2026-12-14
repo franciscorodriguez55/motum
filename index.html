@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MOTUM | Ecosistema de Telemetría y Videotelemática para Flotas</title>
+    <title>MOTUM | Telemática, videotelemática con IA y GPS para flotas en México</title>
+    <meta name="description" content="Plataforma de telemática, video con inteligencia artificial y GPS para flotas de autotransporte en México. Reduce robos, siniestros y consumo de combustible." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,481 +13,355 @@
     />
     <link rel="stylesheet" href="/src/styles/motum-theme.css" />
     <link rel="stylesheet" href="/src/styles/home.css" />
-    <style>
-      html {
-        overflow-x: clip;
-      }
-
-      body {
-        overflow-x: clip;
-      }
-
-      .motum-video-hero {
-        position: relative;
-        width: 100%;
-        min-height: clamp(500px, 66vh, 690px);
-        height: clamp(500px, 66vh, 690px);
-        overflow: hidden;
-      }
-
-      .motum-video-hero__media {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transform: translate3d(0, 0px, 0) scale(1.14);
-        will-change: transform;
-      }
-
-      .motum-video-hero__scrim {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: flex-end;
-        justify-content: flex-start;
-        padding-left: var(--gutter-x);
-        padding-right: var(--gutter-x);
-        padding-bottom: clamp(2rem, 4.5vh, 3.25rem);
-        background: linear-gradient(
-          90deg,
-          rgba(0, 47, 95, 0.52) 0%,
-          rgba(0, 47, 95, 0.18) 42%,
-          rgba(0, 47, 95, 0.04) 100%
-        );
-      }
-
-      .motum-video-hero__copy {
-        width: 100%;
-        max-width: 360px;
-        margin: 0;
-        text-align: left;
-        will-change: transform;
-      }
-
-      .motum-video-hero .eyebrow-pill {
-        font-size: 0.64rem;
-        padding: 0.22rem 0.65rem;
-        margin-bottom: 0.55rem;
-      }
-
-      .motum-video-hero h1 {
-        font-size: clamp(1.25rem, 1.85vw, 1.7rem);
-        line-height: 1.16;
-        margin-bottom: 0.4rem;
-      }
-
-      .motum-video-hero p {
-        font-size: clamp(0.78rem, 0.92vw, 0.88rem);
-        line-height: 1.42;
-        max-width: 36ch;
-      }
-
-      .motum-flotas__cabecera,
-      .motum-flotas .fleet-metrics-row,
-      .motum-flotas__unidades,
-      .motum-flotas__escenario,
-      .motum-band__inner {
-        will-change: transform;
-      }
-
-      .motum-wide-media.parallax-frame {
-        overflow: hidden;
-      }
-
-      .motum-wide-media .parallax-img {
-        transform: translate3d(0, 0px, 0) scale(1.16);
-        will-change: transform;
-      }
-
-      .motum-wide-flow,
-      .motum-flotas,
-      .motum-flotas__contenedor {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-      }
-
-      .motum-flotas__cabecera {
-        padding-left: var(--gutter-x);
-        padding-right: var(--gutter-x);
-      }
-
-      .motum-flotas__escenario {
-        position: relative;
-        width: 100vw !important;
-        max-width: 100vw !important;
-        margin-left: calc(50% - 50vw) !important;
-        margin-right: calc(50% - 50vw) !important;
-        border-radius: 0 !important;
-        border-left: 0 !important;
-        border-right: 0 !important;
-        overflow: hidden;
-      }
-
-      .motum-flotas__lienzo {
-        display: block;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-
-      .motum-flotas .fleet-metrics-row {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(1.25rem, 2.5vw, 2.5rem);
-        width: 100%;
-        max-width: 100%;
-        align-items: start;
-        padding-left: var(--gutter-x);
-        padding-right: clamp(2.5rem, 8vw, 7.5rem);
-      }
-
-      @media (max-width: 900px) {
-        .motum-flotas .fleet-metrics-row {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          padding-right: var(--gutter-x);
-        }
-      }
-
-      @media (max-width: 520px) {
-        .motum-flotas .fleet-metrics-row {
-          grid-template-columns: 1fr;
-          padding-right: var(--gutter-x);
-        }
-      }
-
-      .motum-flotas .fleet-metric-item {
-        min-width: 0;
-        opacity: 0;
-        transform: translateY(10px);
-        transition: opacity 420ms ease-out, transform 420ms ease-out;
-      }
-
-      .motum-flotas .fleet-metric-item.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .motum-flotas .fleet-big-number {
-        font-variant-numeric: tabular-nums;
-        line-height: 1.08;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .motum-flotas .fleet-metric-item {
-          opacity: 1 !important;
-          transform: none !important;
-          transition: none !important;
-        }
-        .motum-video-hero__media,
-        .motum-video-hero__copy,
-        .motum-flotas__cabecera,
-        .motum-flotas .fleet-metrics-row,
-        .motum-flotas__unidades,
-        .motum-flotas__escenario,
-        .motum-band__inner,
-        .parallax-img {
-          transform: none !important;
-          will-change: auto !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/src/styles/home-pro.css" />
   </head>
-  <body>
+  <body class="home-pro">
     <load src="/src/partials/header.html" />
 
-    <section class="motum-video-hero" data-parallax-section="hero" aria-label="Presentación Motum">
+    <!-- ============ HERO ============ -->
+    <section class="hp-hero" aria-labelledby="hp-hero-title">
       <video
         id="motumHeroVideo"
-        class="motum-video-hero__media"
+        class="hp-hero__media"
         src="/videos/motum-hero.mp4"
-        poster="/imagenes/fondo-carretera-motum.jpg"
+        poster="/imagenes/home/hero-poster.webp"
         autoplay
         muted
         loop
         playsinline
         preload="metadata"
+        aria-hidden="true"
       ></video>
+      <div class="hp-hero__scrim"></div>
+      <div class="hp-hero__content">
+        <p class="hp-eyebrow hp-eyebrow--light">Mide · Diagnostica · Decide</p>
+        <h1 id="hp-hero-title" class="hp-hero__title">
+          Telemática, video con IA y GPS para flotas de autotransporte
+        </h1>
+        <p class="hp-hero__lead">
+          Una sola plataforma para reducir robos, siniestros y consumo de combustible
+          en cada unidad de tu flota, desde el tractocamión hasta el utilitario.
+        </p>
+        <div class="hp-hero__actions">
+          <a href="soluciones.html#solicitar-demo" class="hp-btn hp-btn--primary">
+            Solicitar demo <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="productos.html" class="hp-btn hp-btn--glass">Explorar productos</a>
+        </div>
+      </div>
 
-      <div class="motum-video-hero__scrim">
-        <div class="motum-video-hero__copy motum-video-hero__copy--compact">
-          <span class="eyebrow-pill">MIDE • DIAGNOSTICA • DECIDE</span>
-          <h1>Tu flota más segura, protegida y controlada</h1>
-          <p>
-            Ecosistema de conectividad para minimizar robos, maximizar ahorros y
-            minimizar accidentes en cada kilómetro.
-          </p>
+      <!-- PENDIENTE: confirmar que estas cifras son reales -->
+      <div class="hp-hero__metrics fleet-metrics-row" role="list">
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="+2,000">+2,000</span>
+          <span class="hp-metric__label">Flotas conectadas</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="+70,000">+70,000</span>
+          <span class="hp-metric__label">Equipos en operación</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="99.8%">99.8%</span>
+          <span class="hp-metric__label">Disponibilidad de plataforma</span>
+        </div>
+        <div class="hp-metric fleet-metric-item" role="listitem">
+          <span class="hp-metric__value" data-odometro="12+">12+</span>
+          <span class="hp-metric__label">Giros y sectores atendidos</span>
         </div>
       </div>
     </section>
 
-    <main class="motum-wide-flow">
-      <!-- MÉTRICAS + TIPOS DE UNIDAD + MAPA INTERACTIVO -->
+    <main class="hp-main">
+      <!-- ============ SOCIOS ============ -->
+      <!-- PENDIENTE: reemplazar nombres por logos oficiales (SVG/PNG) -->
+      <section class="hp-partners" aria-labelledby="hp-partners-title">
+        <p id="hp-partners-title" class="hp-partners__label">Tecnología integrada con líderes de la industria</p>
+        <ul class="hp-partners__list">
+          <li>Freightliner</li>
+          <li>Cummins</li>
+          <li>Lytx</li>
+          <li>Google Cloud</li>
+          <li>AT&amp;T</li>
+          <li>Telcel</li>
+          <li>ANTP</li>
+          <li>Nemodata</li>
+        </ul>
+        <a href="socios.html" class="hp-link">Conoce a nuestros socios <i data-lucide="arrow-right"></i></a>
+      </section>
+
+      <!-- ============ PLATAFORMA: MIDE · DIAGNOSTICA · DECIDE ============ -->
+      <section class="hp-section" aria-labelledby="hp-platform-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Cómo funciona</p>
+          <h2 id="hp-platform-title" class="hp-h2">Del dato en carretera a la decisión en tu oficina</h2>
+          <p class="hp-lead">
+            Motum conecta el equipo instalado en tus unidades con una plataforma que analiza
+            la información y la lleva a cada persona de tu operación.
+          </p>
+        </div>
+        <ol class="hp-steps">
+          <li class="hp-step">
+            <span class="hp-step__num">01</span>
+            <span class="hp-step__icon"><i data-lucide="cpu"></i></span>
+            <h3 class="hp-h3">Mide</h3>
+            <p>GPS, cámaras MaxCam y lectura de la computadora del motor capturan ubicación, video, combustible y forma de manejo de cada unidad.</p>
+            <a href="productos.html" class="hp-link">Ver equipos <i data-lucide="arrow-right"></i></a>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step__num">02</span>
+            <span class="hp-step__icon"><i data-lucide="sparkles"></i></span>
+            <h3 class="hp-h3">Diagnostica</h3>
+            <p>La plataforma y ANIA, nuestra inteligencia artificial, analizan los datos y priorizan los eventos que sí requieren atención.</p>
+            <a href="ania.html" class="hp-link">Conocer ANIA <i data-lucide="arrow-right"></i></a>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step__num">03</span>
+            <span class="hp-step__icon"><i data-lucide="layout-dashboard"></i></span>
+            <h3 class="hp-h3">Decide</h3>
+            <p>Motum Manager, Monitor y Driver llevan la información a dirección, monitoristas y operadores, o directo a tu ERP o TMS.</p>
+            <a href="soluciones.html" class="hp-link">Ver soluciones <i data-lucide="arrow-right"></i></a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ RETOS ============ -->
+      <section class="hp-section hp-section--soft" aria-labelledby="hp-challenges-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Lo que resolvemos</p>
+          <h2 id="hp-challenges-title" class="hp-h2">Un equipo para cada riesgo de tu operación</h2>
+        </div>
+        <div class="hp-cards">
+          <a class="hp-card" href="productos.html#card-hibrido">
+            <div class="hp-card__media"><img src="/imagenes/home/reto-robo.webp" alt="" loading="lazy" class="is-portrait" /></div>
+            <div class="hp-card__body">
+              <span class="hp-tag">Seguridad patrimonial</span>
+              <h3 class="hp-h3">Robo de unidad y carga</h3>
+              <p>Comunicación celular + satélite que sigue reportando aun con inhibidores de señal, paro de motor remoto y equipo de respaldo oculto.</p>
+              <span class="hp-card__products">Satelital Híbrido · Motum BackUp · GPS Track</span>
+            </div>
+          </a>
+          <a class="hp-card" href="productos.html#card-maxcam">
+            <div class="hp-card__media"><img src="/imagenes/home/reto-seguridad.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__body">
+              <span class="hp-tag">Seguridad vial</span>
+              <h3 class="hp-h3">Accidentes y fatiga</h3>
+              <p>Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión, y alerta al operador en el momento.</p>
+              <span class="hp-card__products">MaxCam Plus IA</span>
+            </div>
+          </a>
+          <a class="hp-card" href="productos.html#card-core">
+            <div class="hp-card__media"><img src="/imagenes/home/reto-combustible.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__body">
+              <span class="hp-tag">Eficiencia</span>
+              <h3 class="hp-h3">Combustible y ralentí</h3>
+              <p>Lectura directa de la computadora del motor (J1939 / OBD-II) para medir consumo real, horas en ralentí y hábitos de manejo.</p>
+              <span class="hp-card__products">GPS Core ECM</span>
+            </div>
+          </a>
+          <a class="hp-card" href="productos.html#card-remolque">
+            <div class="hp-card__media"><img src="/imagenes/home/reto-remolques.webp" alt="" loading="lazy" /></div>
+            <div class="hp-card__body">
+              <span class="hp-tag">Carga y arrastre</span>
+              <h3 class="hp-h3">Remolques y cadena de frío</h3>
+              <p>Rastreo con batería propia para cajas secas y refrigeradas, incluso desenganchadas, con alertas de temperatura.</p>
+              <span class="hp-card__products">GPS para remolques · Sensores</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ MAPA POR TIPO DE FLOTA ============ -->
       <section
-        class="motum-flotas"
+        class="motum-flotas hp-map"
         data-escena-mapa
         data-geojson="/data/mapa_mexico.geojson"
-        data-band="flotas-mapa"
-        data-parallax-section="flotas"
-        aria-label="Diversidad de flotas y mapa interactivo en México"
+        aria-labelledby="hp-map-title"
       >
         <div class="motum-flotas__contenedor">
-          <header class="motum-flotas__cabecera">
-            <div class="motum-flotas__encabezado-texto">
-              <h2 class="motum-flotas__titulo">
-                Diversidad de flotas conectadas en todo México
-              </h2>
-              <p class="fleet-map-subtitle">
-                Conectividad y telemetría para múltiples giros y tipos de unidades sobre
-                una misma plataforma.
-              </p>
-            </div>
-          </header>
-
-          <div class="fleet-metrics-row" role="list">
-            <div class="fleet-metric-item" role="listitem">
-              <div class="fleet-big-number" data-odometro="99.8%">99.8%</div>
-              <div class="fleet-metric-label">Disponibilidad operativa</div>
-            </div>
-            <div class="fleet-metric-item" role="listitem">
-              <div class="fleet-big-number" data-odometro="12+">12+</div>
-              <div class="fleet-metric-label">Giros y sectores</div>
-            </div>
-            <div class="fleet-metric-item" role="listitem">
-              <div class="fleet-big-number" data-odometro="+2,000">+2,000</div>
-              <div class="fleet-metric-label">Flotas conectadas</div>
-            </div>
-            <div class="fleet-metric-item" role="listitem">
-              <div class="fleet-big-number" data-odometro="+70,000">+70,000</div>
-              <div class="fleet-metric-label">Equipos conectados</div>
-            </div>
+          <div class="hp-section__head hp-map__head">
+            <p class="hp-eyebrow">Por tipo de flota</p>
+            <h2 id="hp-map-title" class="hp-h2">Cada flota enfrenta riesgos distintos en carretera</h2>
+            <p class="hp-lead">Elige un tipo de unidad y conoce sus principales riesgos en ruta y cómo los controla Motum.</p>
           </div>
 
-          <!-- FRANJA INDEPENDIENTE DE TIPOS DE UNIDAD (CONECTADA A data-filtro PARA ESCENA-MAPA.JS) -->
-          <div
-            class="motum-flotas__unidades"
-            role="group"
-            aria-label="Seleccionar tipo de unidad"
-          >
+          <div class="motum-flotas__unidades" role="group" aria-label="Seleccionar tipo de unidad">
             <button type="button" class="motum-unidad-btn" data-filtro="todas" aria-pressed="true">
-              <span class="motum-unidad-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="5" width="13" height="10" rx="1.5" />
-                  <path d="M15 8h4l3 3v4h-7V8z" />
-                  <circle cx="6.5" cy="17.5" r="2" />
-                  <circle cx="18.5" cy="17.5" r="2" />
-                </svg>
-              </span>
+              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="map"></i></span>
               <span class="motum-unidad-btn__label">Todas</span>
             </button>
-
             <button type="button" class="motum-unidad-btn" data-filtro="fulles" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M1 7h9v8H1z" />
-                  <path d="M10 11h2" />
-                  <path d="M12 7h7v8h-7z" />
-                  <path d="M19 10h2.5l1.5 2v3h-4v-5z" />
-                  <circle cx="4" cy="17" r="1.8" />
-                  <circle cx="8" cy="17" r="1.8" />
-                  <circle cx="15.5" cy="17" r="1.8" />
-                  <circle cx="21" cy="17" r="1.8" />
-                </svg>
-              </span>
+              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="truck"></i></span>
               <span class="motum-unidad-btn__label">Fulles</span>
             </button>
-
             <button type="button" class="motum-unidad-btn" data-filtro="pipas" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v7H3V8z" />
-                  <path d="M17 10h3l2 2.5V15h-5v-5z" />
-                  <circle cx="7" cy="17.5" r="2" />
-                  <circle cx="19" cy="17.5" r="2" />
-                </svg>
-              </span>
+              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="fuel"></i></span>
               <span class="motum-unidad-btn__label">Pipas</span>
             </button>
-
             <button type="button" class="motum-unidad-btn" data-filtro="reparto" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 6h12v10H2z" />
-                  <path d="M14 9h4l3 3v4h-7V9z" />
-                  <circle cx="6.5" cy="18" r="2" />
-                  <circle cx="18" cy="18" r="2" />
-                </svg>
-              </span>
+              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="package"></i></span>
               <span class="motum-unidad-btn__label">Reparto</span>
             </button>
-
             <button type="button" class="motum-unidad-btn" data-filtro="utilitarios" aria-pressed="false">
-              <span class="motum-unidad-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 13l2-5h9l3 3h4v4h-2" />
-                  <path d="M3 13h14" />
-                  <circle cx="7" cy="16.5" r="2" />
-                  <circle cx="17.5" cy="16.5" r="2" />
-                </svg>
-              </span>
+              <span class="motum-unidad-btn__icon" aria-hidden="true"><i data-lucide="car"></i></span>
               <span class="motum-unidad-btn__label">Utilitarios</span>
             </button>
           </div>
 
           <div class="motum-flotas__escenario">
-            <p class="motum-flotas__estado" data-mapa-estado>
-              Representación visual · Todas las flotas
-            </p>
-
-            <!-- PANEL OPERATIVO DINÁMICO POR TIPO DE UNIDAD DENTRO DEL MAPA -->
-            <aside
-              class="motum-flotas__ficha-operativa"
-              data-ficha-unidad
-              aria-live="polite"
-              aria-label="Contexto operativo de la unidad seleccionada"
-            >
+            <p class="motum-flotas__estado" data-mapa-estado>Representación visual · Todas las flotas</p>
+            <aside class="motum-flotas__ficha-operativa" data-ficha-unidad aria-live="polite" aria-label="Contexto operativo de la unidad seleccionada">
               <div class="motum-ficha-unidad__top">
                 <span class="motum-ficha-unidad__tag" data-ficha-tag>PANORAMA NACIONAL</span>
-                <button
-                  type="button"
-                  class="motum-ficha-unidad__close"
-                  data-ficha-close
-                  aria-label="Cerrar ficha operativa"
-                >
-                  ×
-                </button>
+                <button type="button" class="motum-ficha-unidad__close" data-ficha-close aria-label="Cerrar ficha operativa">×</button>
               </div>
-              <h3 class="motum-ficha-unidad__titulo" data-ficha-titulo>
-                Operación integral en corredores de México
-              </h3>
-              <p class="motum-ficha-unidad__resumen" data-ficha-resumen>
-                Selecciona un tipo de unidad para consultar riesgos de robo, siniestralidad y prioridades operativas en ruta.
-              </p>
+              <h3 class="motum-ficha-unidad__titulo" data-ficha-titulo>Operación integral en corredores de México</h3>
+              <p class="motum-ficha-unidad__resumen" data-ficha-resumen></p>
               <dl class="motum-ficha-unidad__datos">
-                <div>
-                  <dt>Robo y carga</dt>
-                  <dd data-ficha-robo>46.7% de robos en Edo. Méx., Puebla y Gto.; alimentos y bebidas lideran (31%).</dd>
-                </div>
-                <div>
-                  <dt>Accidentes y ruta</dt>
-                  <dd data-ficha-riesgo>Factor humano lidera en vías federales; neumáticos y fallas encabezan causas vehiculares.</dd>
-                </div>
-                <div>
-                  <dt>Control Motum</dt>
-                  <dd data-ficha-control>Geocercas, telemetría continua y respuesta preventiva en corredor.</dd>
-                </div>
+                <div><dt>Robo y carga</dt><dd data-ficha-robo></dd></div>
+                <div><dt>Accidentes y ruta</dt><dd data-ficha-riesgo></dd></div>
+                <div><dt>Control Motum</dt><dd data-ficha-control></dd></div>
               </dl>
+              <!-- PENDIENTE: citar la fuente real de las cifras (p. ej. AMIS, ANERPV, SESNSP) -->
             </aside>
-
-            <canvas
-              class="motum-flotas__lienzo"
-              data-mapa-lienzo
-              aria-label="Mapa animado de corredores en México"
-            ></canvas>
-
+            <canvas class="motum-flotas__lienzo" data-mapa-lienzo aria-label="Mapa animado de corredores en México"></canvas>
             <div class="motum-flotas__zoom" role="group" aria-label="Controles de zoom">
               <button type="button" data-zoom="in" aria-label="Acercar">+</button>
               <button type="button" data-zoom="out" aria-label="Alejar">−</button>
-              <button type="button" data-zoom="reset" aria-label="Restablecer zoom">
-                100%
-              </button>
+              <button type="button" data-zoom="reset" aria-label="Restablecer zoom">100%</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- FRANJAS HORIZONTALES DE ANCHO COMPLETO + PARALLAX -->
-      <section class="motum-band motum-band--soft" data-band="videovigilancia" data-parallax-section="band">
-        <div class="motum-container motum-band__inner">
-          <div class="motum-band__stat-block">
-            <span class="band-kicker">VIDEOVIGILANCIA · MOTUMCAM</span>
-            <div class="band-big-number">24/7</div>
-            <p class="band-big-label">
-              video y seguridad vial en cabina y ruta para proteger al operador y a
-              terceros.
-            </p>
-          </div>
-          <div class="motum-band__copy">
-            <h2>Más que una cámara: prevención activa en el camino</h2>
-            <p>
-              Combina telemática y videovigilancia para mejorar la conducción, revisar
-              eventos en tiempo real desde tus aplicaciones y reducir costos asociados a
-              siniestros viales.
-            </p>
-          </div>
-        </div>
-
-        <div class="motum-wide-media parallax-frame">
-          <img
-            src="/imagenes/accidente-pipa.png"
-            alt="Videovigilancia y prevención en ruta con MotumCam"
-            class="parallax-img"
-            data-speed="0.28"
-          />
-        </div>
-      </section>
-
-      <section class="motum-band motum-band--white" data-band="remolques" data-parallax-section="band">
-        <div class="motum-container motum-band__inner motum-band--reverse">
-          <div class="motum-band__stat-block">
-            <span class="band-kicker">REMOLQUES Y ARRASTRE · MOTUM TRACK</span>
-            <div class="band-big-number">IP67</div>
-            <p class="band-big-label">
-              resistencia al agua y al polvo, batería prolongada y alertas de
-              temperatura en unidades de arrastre.
-            </p>
-          </div>
-          <div class="motum-band__copy">
-            <h2>Control continuo en remolques y carga sensible</h2>
-            <p>
-              Seguimiento de unidades de arrastre con batería de respaldo al desconectar
-              la alimentación principal, alertas configurables de temperatura mínima o
-              máxima y sensores/accesorios que ayudan a frustrar robos.
-            </p>
+      <!-- ============ ANIA ============ -->
+      <section class="hp-ania" aria-labelledby="hp-ania-title">
+        <div class="hp-ania__copy">
+          <p class="hp-eyebrow hp-eyebrow--lavanda">Inteligencia artificial</p>
+          <h2 id="hp-ania-title" class="hp-h2 hp-h2--light">Pregúntale a tu flota. ANIA responde.</h2>
+          <p class="hp-lead hp-lead--light">
+            ANIA es la inteligencia artificial de Motum. Escríbele como a una persona de tu equipo
+            y te dice dónde está una unidad, cuáles no reportan, si hay incidentes en la ruta o
+            envía un comando de recuperación, en español o en inglés.
+          </p>
+          <ul class="hp-ania__list">
+            <li><i data-lucide="map-pin"></i> Ubicación de unidades al instante</li>
+            <li><i data-lucide="wifi-off"></i> Unidades sin posición o sin reporte</li>
+            <li><i data-lucide="triangle-alert"></i> Tráfico, accidentes y zonas de riesgo</li>
+            <li><i data-lucide="radio"></i> Comandos de recuperación con reintentos</li>
+          </ul>
+          <div class="hp-hero__actions">
+            <button type="button" class="hp-btn hp-btn--light" data-open-ania>
+              Probar ANIA <i data-lucide="message-circle"></i>
+            </button>
+            <a href="ania.html" class="hp-btn hp-btn--glass">Conocer más</a>
           </div>
         </div>
-
-        <div class="motum-wide-media parallax-frame">
-          <img
-            src="/imagenes/suv-interceptor.png"
-            alt="Seguimiento y protección de unidades y remolques en ruta"
-            class="parallax-img"
-            data-speed="0.28"
-          />
+        <div class="hp-ania__chat" aria-hidden="true">
+          <div class="hp-chat__head">
+            <span class="hp-chat__avatar">A</span>
+            <div><strong>ANIA</strong><small>by Motum</small></div>
+            <span class="hp-chat__status">En línea</span>
+          </div>
+          <div class="hp-chat__body">
+            <p class="hp-chat__msg hp-chat__msg--user">¿Dónde está la unidad XF5230?</p>
+            <p class="hp-chat__msg hp-chat__msg--bot">
+              Unidad XF5230 · Último reporte hace 18 seg<br />
+              • Autopista México–Puebla, km 74<br />
+              • 68 km/h · Motor encendido · En ruta autorizada
+            </p>
+            <p class="hp-chat__msg hp-chat__msg--user">Show me units without position.</p>
+            <p class="hp-chat__msg hp-chat__msg--bot">
+              3 unidades llevan más de 25 min sin reporte. ¿Quieres ver su último punto conocido?
+            </p>
+          </div>
+          <p class="hp-chat__note">Conversación de demostración</p>
         </div>
       </section>
 
-      <section class="motum-band motum-band--soft" data-band="ecosistema-socios" data-parallax-section="band">
-        <div class="motum-container motum-band__inner">
-          <div class="motum-band__stat-block">
-            <span class="band-kicker">CLOUD, TELEMATICS Y APPS</span>
-            <div class="band-big-number">4 APPS</div>
-            <p class="band-big-label">
-              según el perfil de tu operación, más nube para permisionarios sin instalar
-              equipo extra.
-            </p>
+      <!-- ============ APPS E INTEGRACIONES ============ -->
+      <section class="hp-section" aria-labelledby="hp-apps-title">
+        <div class="hp-section__head">
+          <p class="hp-eyebrow">Plataforma</p>
+          <h2 id="hp-apps-title" class="hp-h2">La información correcta para cada persona de tu operación</h2>
+        </div>
+        <div class="hp-apps">
+          <a class="hp-app" href="soluciones.html#card-app-manager">
+            <span class="hp-app__icon"><i data-lucide="layout-dashboard"></i></span>
+            <h3 class="hp-h3">Motum Manager</h3>
+            <p class="hp-app__who">Dirección y gerencia</p>
+            <p>Indicadores de disponibilidad, consumo de combustible y alertas prioritarias desde el celular.</p>
+          </a>
+          <a class="hp-app" href="soluciones.html#card-app-monitor">
+            <span class="hp-app__icon"><i data-lucide="monitor-dot"></i></span>
+            <h3 class="hp-h3">Motum Monitor</h3>
+            <p class="hp-app__who">Monitoristas y tráfico</p>
+            <p>Rastreo en mapa, atención de eventos de seguridad y control de rutas en tiempo real.</p>
+          </a>
+          <a class="hp-app" href="soluciones.html#card-app-driver">
+            <span class="hp-app__icon"><i data-lucide="smartphone"></i></span>
+            <h3 class="hp-h3">Motum Driver</h3>
+            <p class="hp-app__who">Operadores en ruta</p>
+            <p>Registro de jornada, rutas autorizadas y hábitos de conducción segura.</p>
+          </a>
+          <a class="hp-app hp-app--dark" href="soluciones.html#web-services">
+            <span class="hp-app__icon"><i data-lucide="code"></i></span>
+            <h3 class="hp-h3">API e integraciones</h3>
+            <p class="hp-app__who">Sistemas y TI</p>
+            <p>Web Services REST/JSON, conexión con SAP, Oracle, TMS y torres de control, e integración de fábrica Freightliner.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ INSTALACIÓN Y RESPALDO ============ -->
+      <section class="hp-section hp-section--soft" aria-labelledby="hp-support-title">
+        <div class="hp-split">
+          <div class="hp-split__media">
+            <img src="/imagenes/home/instalacion.webp" alt="Técnico de Motum instalando un equipo en la cabina de un tractocamión" loading="lazy" />
           </div>
-          <div class="motum-band__copy">
-            <h2>Un ecosistema respaldado por líderes de la industria</h2>
-            <p>
-              Consolida unidades de permisionarios mientras transportan tu carga
-              integrando sus dispositivos a la nube, con el respaldo de socios
-              comerciales como Lytx, Freightliner, Google, Cummins, ANTP y AT&amp;T.
-            </p>
+          <div class="hp-split__copy">
+            <p class="hp-eyebrow">Respaldo completo</p>
+            <h2 id="hp-support-title" class="hp-h2">No solo vendemos equipo: te acompañamos en cada kilómetro</h2>
+            <ul class="hp-checks">
+              <li>
+                <i data-lucide="wrench"></i>
+                <div><strong>Instalación certificada en tu patio</strong><span>Ingeniería de campo con cobertura nacional para equipar tu flota sin detener tu operación.</span></div>
+              </li>
+              <li>
+                <i data-lucide="shield-check"></i>
+                <div><strong>Centro de reacción y monitoreo</strong><span>Protocolos de paro de motor seguro y acompañamiento ante intentos de robo.</span></div>
+              </li>
+              <li>
+                <i data-lucide="credit-card"></i>
+                <div><strong>Esquemas a 24 y 36 meses</strong><span>Equipo de contado o con licenciamiento mensual adaptado a tu flujo.</span></div>
+              </li>
+              <li>
+                <i data-lucide="graduation-cap"></i>
+                <div><strong>Motum Academy</strong><span>Capacitación y certificación para que tu equipo aproveche la plataforma.</span></div>
+              </li>
+            </ul>
+            <div class="hp-hero__actions">
+              <a href="cotizador.html" class="hp-btn hp-btn--primary">Configura tu flota <i data-lucide="arrow-right"></i></a>
+              <a href="soporte.html" class="hp-btn hp-btn--outline">Centro de soporte</a>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="motum-wide-media parallax-frame">
-          <img
-            src="/imagenes/torre-ania.png"
-            alt="Centro de control y ecosistema Motum Telematics"
-            class="parallax-img"
-            data-speed="0.28"
-          />
+      <!-- ============ CASO DE ÉXITO (EJEMPLO) ============ -->
+      <!-- PENDIENTE: reemplazar por un caso real (cliente, problema y resultado medible) -->
+      <section class="hp-section" aria-labelledby="hp-case-title">
+        <div class="hp-case">
+          <div class="hp-case__copy">
+            <p class="hp-eyebrow">Caso de éxito <span class="hp-sample">Ejemplo</span></p>
+            <h2 id="hp-case-title" class="hp-h2">“Pasamos de reaccionar a los robos a prevenirlos.”</h2>
+            <p class="hp-case__who"><strong>Nombre Apellido</strong> · Director de Operaciones, Transportes Ejemplo</p>
+            <a href="casos-exito.html" class="hp-link">Ver casos de éxito <i data-lucide="arrow-right"></i></a>
+          </div>
+          <dl class="hp-case__stats">
+            <div><dt>00%</dt><dd>menos robos en ruta</dd></div>
+            <div><dt>00%</dt><dd>ahorro en combustible</dd></div>
+            <div><dt>000</dt><dd>unidades conectadas</dd></div>
+          </dl>
         </div>
       </section>
     </main>
@@ -501,6 +376,19 @@
         if (heroVideo) {
           heroVideo.play().catch(() => {});
         }
+
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // Botones que abren el chat de ANIA
+        document.querySelectorAll("[data-open-ania]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (window.__aniaWidget && typeof window.__aniaWidget.open === "function") {
+              window.__aniaWidget.open();
+            } else {
+              window.location.href = "ania.html";
+            }
+          });
+        });
 
         // Ficha operativa por tipo de unidad en el mapa (sin alterar escena-mapa.js)
         const UNIT_INFO = {
@@ -601,98 +489,6 @@
         }
 
         renderUnitFicha("todas", true);
-
-        const parallaxImgs = Array.from(document.querySelectorAll(".parallax-img"));
-        const heroSection = document.querySelector('[data-parallax-section="hero"]');
-        const heroMedia = document.querySelector(".motum-video-hero__media");
-        const heroCopy = document.querySelector(".motum-video-hero__copy");
-        const flotasSection = document.querySelector('[data-parallax-section="flotas"]');
-        const flotasHeader = document.querySelector(".motum-flotas__cabecera");
-        const flotasMetrics = document.querySelector(".motum-flotas .fleet-metrics-row");
-        const flotasUnits = document.querySelector(".motum-flotas__unidades");
-        const flotasScenario = document.querySelector(".motum-flotas__escenario");
-        const bandSections = Array.from(document.querySelectorAll('[data-parallax-section="band"]'));
-        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
-        let ticking = false;
-
-        const updateParallax = () => {
-          if (prefersReduced) {
-            ticking = false;
-            return;
-          }
-
-          const vh = window.innerHeight || 800;
-
-          if (heroSection) {
-            const rect = heroSection.getBoundingClientRect();
-            const progress = clamp(-rect.top / Math.max(1, rect.height), -0.4, 1.3);
-            if (heroMedia) {
-              const mediaY = clamp(progress * 54, -22, 58);
-              heroMedia.style.transform = `translate3d(0, ${mediaY.toFixed(1)}px, 0) scale(1.14)`;
-            }
-            if (heroCopy) {
-              const copyY = clamp(-progress * 32, -36, 14);
-              heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
-            }
-          }
-
-          if (flotasSection) {
-            const rect = flotasSection.getBoundingClientRect();
-            const centerOffset = rect.top + rect.height * 0.45 - vh * 0.5;
-            if (flotasHeader) {
-              const hy = clamp(-centerOffset * 0.12, -26, 26);
-              flotasHeader.style.transform = `translate3d(0, ${hy.toFixed(1)}px, 0)`;
-            }
-            if (flotasMetrics) {
-              const my = clamp(-centerOffset * 0.08, -18, 18);
-              flotasMetrics.style.transform = `translate3d(0, ${my.toFixed(1)}px, 0)`;
-            }
-            if (flotasUnits) {
-              const uy = clamp(-centerOffset * 0.08, -18, 18);
-              flotasUnits.style.transform = `translate3d(0, ${uy.toFixed(1)}px, 0)`;
-            }
-            if (flotasScenario) {
-              const sy = clamp(-centerOffset * 0.09, -22, 22);
-              flotasScenario.style.transform = `translate3d(0, ${sy.toFixed(1)}px, 0)`;
-            }
-          }
-
-          bandSections.forEach((sec) => {
-            const inner = sec.querySelector(".motum-band__inner");
-            if (!inner) return;
-            const rect = sec.getBoundingClientRect();
-            const offset = rect.top + rect.height * 0.4 - vh * 0.5;
-            const by = clamp(-offset * 0.14, -28, 28);
-            inner.style.transform = `translate3d(0, ${by.toFixed(1)}px, 0)`;
-          });
-
-          parallaxImgs.forEach((img) => {
-            const frame = img.parentElement;
-            if (!frame) return;
-            const rect = frame.getBoundingClientRect();
-            const speed = parseFloat(img.dataset.speed || "0.28");
-            const centerOffset = rect.top + rect.height * 0.5 - vh * 0.5;
-            const y = clamp(-centerOffset * speed, -48, 48);
-            img.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(1.16)`;
-          });
-
-          ticking = false;
-        };
-
-        window.addEventListener(
-          "scroll",
-          () => {
-            if (!ticking) {
-              window.requestAnimationFrame(updateParallax);
-              ticking = true;
-            }
-          },
-          { passive: true }
-        );
-        window.addEventListener("resize", updateParallax, { passive: true });
-        updateParallax();
 
         // Conteo limpio y sincronizado con entrada suave escalonada (sin rodillos que se encimen)
         const metricItems = Array.from(document.querySelectorAll(".fleet-metric-item"));

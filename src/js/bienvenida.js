@@ -39,31 +39,101 @@ function omitidoReciente() {
 
 const primerNombre = (n) => n.trim().split(/\s+/)[0];
 
-let dialog, lastFocus, sesion = 0;
-
-const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esperar = (ms) => new Promise(r => setTimeout(r, reduce() ? 0 : ms));
+let dialog, lastFocus;
 
 function construir() {
   dialog = document.createElement('div');
   dialog.className = 'welcome-layer';
   dialog.innerHTML = `
     <div class="welcome-scrim"></div>
-    <div class="welcome welcome--ania" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <header class="welcome__head">
+    <div class="welcome welcome--ania" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc">
+      <button type="button" class="welcome__skip" data-welcome-skip>Ahora no</button>
+      <div class="welcome__brand">
         <span class="ania-orb" aria-hidden="true"></span>
-        <div>
-          <h2 id="welcome-title" class="welcome__name">Ania</h2>
-          <p class="welcome__role">Asistente virtual de Motum</p>
+        <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" />
+      </div>
+      <h2 id="welcome-title" class="welcome__title">Hola, soy Ania</h2>
+      <p id="welcome-desc" class="welcome__desc">La asistente virtual de Motum. Cuéntame un poco de ti para mostrarte lo que más te sirve.</p>
+      <form class="welcome__form" novalidate>
+        <fieldset class="welcome__choice">
+          <legend class="visually-hidden">¿Ya eres cliente Motum?</legend>
+          <label class="welcome__option">
+            <input type="radio" name="tipo" value="cliente" required />
+            <span class="welcome__option-box"><i data-lucide="badge-check"></i><strong>Ya soy cliente</strong><small>Ir a mi plataforma y recursos</small></span>
+          </label>
+          <label class="welcome__option">
+            <input type="radio" name="tipo" value="nuevo" />
+            <span class="welcome__option-box"><i data-lucide="compass"></i><strong>Quiero conocer Motum</strong><small>Conocer quiénes somos</small></span>
+          </label>
+        </fieldset>
+        <div class="welcome__fields">
+          <label class="welcome__field">
+            <span>Nombre</span>
+            <input name="nombre" type="text" autocomplete="name" maxlength="60" required />
+          </label>
+          <label class="welcome__field">
+            <span>Empresa</span>
+            <input name="empresa" type="text" autocomplete="organization" maxlength="80" required />
+          </label>
+          <label class="welcome__field welcome__field--full">
+            <span>Estado</span>
+            <select name="estado" required>
+              <option value="">Selecciona tu estado</option>
+              ${ESTADOS.map(e => `<option>${e}</option>`).join('')}
+            </select>
+          </label>
         </div>
-        <button type="button" class="welcome__skip" data-welcome-skip>Ahora no</button>
-      </header>
-      <div class="welcome__log" role="log" aria-live="polite"></div>
-      <form class="welcome__composer" novalidate></form>
-      <!-- PENDIENTE: enlazar el aviso de privacidad -->
-      <p class="welcome__legal">Ania usa estos datos solo para personalizar tu visita.</p>
+        <p class="welcome__error" role="alert" hidden></p>
+        <button type="submit" class="welcome__submit">Continuar <i data-lucide="arrow-right"></i></button>
+        <!-- PENDIENTE: enlazar el aviso de privacidad -->
+        <p class="welcome__legal">Usamos estos datos solo para personalizar tu visita.</p>
+      </form>
     </div>`;
   document.body.appendChild(dialog);
+  if (window.refreshIcons) window.refreshIcons();
+
+  const form = dialog.querySelector('form');
+  const error = dialog.querySelector('.welcome__error');
+  const submit = dialog.querySelector('.welcome__submit');
+
+  form.addEventListener('input', () => { error.hidden = true; });
+  form.addEventListener('change', (e) => {
+    error.hidden = true;
+    if (e.target.name !== 'tipo') return;
+    submit.firstChild.textContent = e.target.value === 'nuevo' ? 'Conocer Motum ' : 'Continuar ';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const perfil = {
+      tipo: data.get('tipo'),
+      nombre: String(data.get('nombre') || '').trim(),
+      empresa: String(data.get('empresa') || '').trim(),
+      estado: String(data.get('estado') || ''),
+      fecha: new Date().toISOString()
+    };
+    const falta = !perfil.tipo ? 'Elige si ya eres cliente o quieres conocer Motum.'
+      : !perfil.nombre ? 'Escribe tu nombre.'
+      : !perfil.empresa ? 'Escribe el nombre de tu empresa.'
+      : !ESTADOS.includes(perfil.estado) ? 'Selecciona tu estado.' : '';
+    if (falta) {
+      error.textContent = falta;
+      error.hidden = false;
+      const campo = !perfil.tipo ? form.querySelector('[name="tipo"]')
+        : form.querySelector(`[name="${!perfil.nombre ? 'nombre' : !perfil.empresa ? 'empresa' : 'estado'}"]`);
+      campo && campo.focus();
+      return;
+    }
+    guardarPerfil(perfil);
+    cerrar();
+    if (perfil.tipo === 'nuevo') {
+      window.location.href = 'nosotros.html?bienvenida=1';
+    } else {
+      document.querySelector('.client-bar')?.remove();
+      mostrarBarraCliente(perfil, true);
+    }
+  });
 
   dialog.querySelector('[data-welcome-skip]').addEventListener('click', () => {
     try { localStorage.setItem(KEY_OMITIDO, String(Date.now())); } catch { /* */ }
@@ -73,142 +143,27 @@ function construir() {
     if (e.key === 'Escape') { dialog.querySelector('[data-welcome-skip]').click(); return; }
     if (e.key !== 'Tab') return;
     const f = Array.from(dialog.querySelectorAll('button, input, select')).filter(el => !el.disabled && el.offsetParent !== null);
-    if (!f.length) return;
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
     else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
   });
 }
 
-// --- Conversación -------------------------------------------------------
-function burbuja(texto, quien = 'ania') {
-  const log = dialog.querySelector('.welcome__log');
-  const b = document.createElement('p');
-  b.className = `chat-msg chat-msg--${quien}`;
-  b.textContent = texto;
-  log.appendChild(b);
-  log.scrollTop = log.scrollHeight;
-  return b;
-}
-
-async function aniaDice(texto, id) {
-  const log = dialog.querySelector('.welcome__log');
-  const t = document.createElement('p');
-  t.className = 'chat-msg chat-msg--ania chat-msg--typing';
-  t.setAttribute('aria-label', 'Ania está escribiendo');
-  t.innerHTML = '<span></span><span></span><span></span>';
-  log.appendChild(t);
-  log.scrollTop = log.scrollHeight;
-  await esperar(Math.min(1100, 450 + texto.length * 12));
-  t.remove();
-  if (id !== sesion) return false;
-  burbuja(texto, 'ania');
-  return true;
-}
-
-// Muestra un control en el compositor y espera la respuesta válida
-function preguntar(tipo, opciones = {}) {
-  const form = dialog.querySelector('.welcome__composer');
-  return new Promise((resolve) => {
-    form.onsubmit = null;
-    if (tipo === 'opciones') {
-      form.className = 'welcome__composer welcome__composer--chips';
-      form.innerHTML = opciones.items.map(o =>
-        `<button type="button" class="chat-chip" data-valor="${o.valor}"><i data-lucide="${o.icono}"></i>${o.texto}</button>`).join('');
-      form.querySelectorAll('.chat-chip').forEach(btn => btn.addEventListener('click', () => {
-        const o = opciones.items.find(i => i.valor === btn.dataset.valor);
-        resolve({ valor: o.valor, texto: o.texto });
-      }));
-    } else {
-      form.className = 'welcome__composer';
-      const campo = tipo === 'estado'
-        ? `<select name="r" aria-label="Estado"><option value="">Selecciona tu estado</option>${ESTADOS.map(e => `<option>${e}</option>`).join('')}</select>`
-        : `<input name="r" type="text" maxlength="${opciones.max || 60}" autocomplete="${opciones.auto || 'off'}" placeholder="${opciones.placeholder || ''}" aria-label="${opciones.label}" />`;
-      form.innerHTML = `${campo}<button type="submit" class="chat-send" aria-label="Enviar"><i data-lucide="arrow-up"></i></button>
-        <p class="welcome__error" role="alert" hidden></p>`;
-      const input = form.r;
-      const error = form.querySelector('.welcome__error');
-      input.addEventListener(tipo === 'estado' ? 'change' : 'input', () => { error.hidden = true; });
-      if (tipo === 'estado') input.addEventListener('change', () => { if (input.value) form.requestSubmit(); });
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        const v = String(input.value || '').trim();
-        const valido = tipo === 'estado' ? ESTADOS.includes(v) : v.length >= 2;
-        if (!valido) { error.textContent = opciones.error; error.hidden = false; input.focus(); return; }
-        resolve({ valor: v, texto: v });
-      };
-    }
-    if (window.refreshIcons) window.refreshIcons();
-    setTimeout(() => { const f = form.querySelector('input, select, button'); f && f.focus(); }, 30);
-  });
-}
-
-function limpiarCompositor() {
-  const form = dialog.querySelector('.welcome__composer');
-  form.className = 'welcome__composer is-empty';
-  form.innerHTML = '';
-  form.onsubmit = (e) => e.preventDefault();
-}
-
-async function conversar(previo) {
-  const id = ++sesion;
-  const log = dialog.querySelector('.welcome__log');
-  log.innerHTML = '';
-  limpiarCompositor();
-  const vigente = () => id === sesion && dialog.classList.contains('is-open');
-
-  const saludo = previo ? `Hola de nuevo. Actualicemos tus datos.` : 'Hola, soy Ania, la asistente virtual de Motum.';
-  if (!await aniaDice(saludo, id)) return;
-  if (!await aniaDice('Para mostrarte lo que más te sirve, cuéntame: ¿ya eres cliente de Motum?', id)) return;
-  const tipo = await preguntar('opciones', { items: [
-    { valor: 'cliente', texto: 'Sí, ya soy cliente', icono: 'badge-check' },
-    { valor: 'nuevo', texto: 'No, quiero conocer Motum', icono: 'compass' }
-  ] });
-  if (!vigente()) return;
-  limpiarCompositor(); burbuja(tipo.texto, 'yo');
-
-  if (!await aniaDice(tipo.valor === 'cliente' ? 'Qué gusto tenerte por aquí. ¿Cómo te llamas?' : 'Con gusto te presento Motum. ¿Cómo te llamas?', id)) return;
-  const nombre = await preguntar('texto', { label: 'Tu nombre', auto: 'name', placeholder: 'Escribe tu nombre', error: 'Escribe tu nombre para continuar.' });
-  if (!vigente()) return;
-  limpiarCompositor(); burbuja(nombre.texto, 'yo');
-
-  if (!await aniaDice(`Mucho gusto, ${primerNombre(nombre.valor)}. ¿En qué empresa trabajas?`, id)) return;
-  const empresa = await preguntar('texto', { label: 'Tu empresa', auto: 'organization', max: 80, placeholder: 'Nombre de tu empresa', error: 'Escribe el nombre de tu empresa.' });
-  if (!vigente()) return;
-  limpiarCompositor(); burbuja(empresa.texto, 'yo');
-
-  if (!await aniaDice('¿Desde qué estado de la República nos visitas?', id)) return;
-  const estado = await preguntar('estado', { error: 'Selecciona tu estado.' });
-  if (!vigente()) return;
-  limpiarCompositor(); burbuja(estado.texto, 'yo');
-
-  const perfil = { tipo: tipo.valor, nombre: nombre.valor, empresa: empresa.valor, estado: estado.valor, fecha: new Date().toISOString() };
-  guardarPerfil(perfil);
-
-  if (perfil.tipo === 'nuevo') {
-    if (!await aniaDice(`Listo, ${primerNombre(perfil.nombre)}. Te llevo a conocer nuestra historia y cómo trabajamos.`, id)) return;
-    await esperar(1300);
-    if (vigente()) window.location.href = 'nosotros.html?bienvenida=1';
-  } else {
-    if (!await aniaDice(`Listo, ${primerNombre(perfil.nombre)}. Te dejé arriba tus accesos a la plataforma, Academy y soporte.`, id)) return;
-    await esperar(1300);
-    if (!vigente()) return;
-    cerrar();
-    document.querySelector('.client-bar')?.remove();
-    mostrarBarraCliente(perfil, true);
-  }
-}
-
 export function abrirBienvenida() {
   if (!dialog) construir();
+  const p = leerPerfil();
+  const form = dialog.querySelector('form');
+  if (p) {
+    form.nombre.value = p.nombre; form.empresa.value = p.empresa; form.estado.value = p.estado;
+    const r = form.querySelector(`[name="tipo"][value="${p.tipo}"]`); if (r) r.checked = true;
+  }
   lastFocus = document.activeElement;
   dialog.classList.add('is-open');
   document.body.classList.add('welcome-locked');
-  conversar(leerPerfil());
+  setTimeout(() => dialog.querySelector('.welcome__option input').focus(), 50);
 }
 
 function cerrar() {
   if (!dialog) return;
-  sesion++;
   dialog.classList.remove('is-open');
   document.body.classList.remove('welcome-locked');
   if (lastFocus && lastFocus.focus) lastFocus.focus();

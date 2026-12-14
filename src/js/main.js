@@ -28,63 +28,130 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Encabezado inteligente: compacto al bajar en escritorio (> 1240px), completo al subir (sin afectar móvil)
+  // Grupo del menú activo según la página actual
+  document.querySelectorAll('[data-nav-group]').forEach((group) => {
+    const pages = group.getAttribute('data-nav-group').split(' ');
+    group.classList.toggle('is-current', pages.includes(currentPage));
+  });
+
+  // Destino del enlace "Saltar al contenido"
+  const mainEl = document.querySelector('main');
+  if (mainEl && !document.getElementById('contenido')) mainEl.id = 'contenido';
+
+  // Año dinámico en el footer
+  const yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   const headerEl = document.getElementById('global-header');
-  if (headerEl) {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
-    const updateHeaderState = () => {
-      const currentY = window.scrollY;
-      const isDesktop = window.innerWidth > 1240;
-
-      headerEl.classList.toggle('is-scrolled', currentY > 20);
-
-      if (!isDesktop) {
-        headerEl.classList.remove('is-compact');
-        lastScrollY = currentY;
-        ticking = false;
-        return;
-      }
-
-      const delta = currentY - lastScrollY;
-
-      if (currentY <= 60) {
-        headerEl.classList.remove('is-compact');
-      } else if (delta > 8 && currentY > 110) {
-        headerEl.classList.add('is-compact');
-      } else if (delta < -8) {
-        headerEl.classList.remove('is-compact');
-      }
-
-      lastScrollY = currentY;
-      ticking = false;
-    };
-
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(updateHeaderState);
-        ticking = true;
-      }
-    }, { passive: true });
-
-    window.addEventListener('resize', updateHeaderState, { passive: true });
-    updateHeaderState();
-  }
-
-  // Menú móvil
   const menuBtn = document.getElementById('mobile-menu-btn');
   const navDrawer = document.getElementById('nav-drawer');
-  if (menuBtn && navDrawer) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navDrawer.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      menuBtn.innerHTML = isOpen
-        ? '<i data-lucide="x" style="width:22px; height:22px;"></i>'
-        : '<i data-lucide="menu" style="width:22px; height:22px;"></i>';
-      refreshIcons();
-    });
+  const scrim = document.getElementById('nav-scrim');
+  const groups = Array.from(document.querySelectorAll('.nav-group'));
+  const desktopMQ = window.matchMedia('(min-width: 1181px)');
+
+  // Sombra del header al hacer scroll
+  if (headerEl) {
+    const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
+
+  const setGroup = (group, open) => {
+    const trigger = group.querySelector('.nav-trigger');
+    if (!trigger) return;
+    group.classList.toggle('open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+
+  const syncScrim = () => {
+    if (!scrim) return;
+    const anyOpen = groups.some((g) => g.classList.contains('open'));
+    scrim.classList.toggle('visible', desktopMQ.matches && anyOpen);
+  };
+
+  const closeAllGroups = (except) => {
+    groups.forEach((g) => { if (g !== except) setGroup(g, false); });
+    syncScrim();
+  };
+
+  const openGroup = (group) => {
+    closeAllGroups(group);
+    setGroup(group, true);
+    syncScrim();
+  };
+
+  // Mega menú: hover con retardo en escritorio, clic en todos los tamaños
+  groups.forEach((group) => {
+    const trigger = group.querySelector('.nav-trigger');
+    if (!trigger) return;
+    let hoverTimer;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = group.classList.contains('open');
+      if (isOpen) {
+        setGroup(group, false);
+        closeAllGroups();
+      } else {
+        openGroup(group);
+      }
+    });
+
+    group.addEventListener('mouseenter', () => {
+      if (!desktopMQ.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => openGroup(group), 90);
+    });
+    group.addEventListener('mouseleave', () => {
+      if (!desktopMQ.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => { setGroup(group, false); syncScrim(); }, 160);
+    });
+  });
+
+  // Cerrar con Escape o clic fuera
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openOne = groups.find((g) => g.classList.contains('open'));
+    if (openOne) {
+      setGroup(openOne, false);
+      closeAllGroups();
+      openOne.querySelector('.nav-trigger')?.focus();
+    } else if (navDrawer?.classList.contains('open')) {
+      toggleDrawer(false);
+      menuBtn?.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (desktopMQ.matches && !e.target.closest('.nav-group')) closeAllGroups();
+  });
+  scrim?.addEventListener('click', () => closeAllGroups());
+
+  // Menú móvil (cajón)
+  function toggleDrawer(force) {
+    if (!navDrawer || !menuBtn) return;
+    const isOpen = typeof force === 'boolean' ? force : !navDrawer.classList.contains('open');
+    navDrawer.classList.toggle('open', isOpen);
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    document.body.classList.toggle('nav-locked', isOpen);
+    if (!isOpen) closeAllGroups();
+  }
+  menuBtn?.addEventListener('click', () => toggleDrawer());
+
+  // Al pasar a escritorio, limpiar estado del cajón
+  desktopMQ.addEventListener('change', () => {
+    toggleDrawer(false);
+    closeAllGroups();
+    scrim?.classList.remove('visible');
+  });
+
+  // Cerrar menús al seguir un enlace a la misma página (anclas)
+  navDrawer?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      toggleDrawer(false);
+      closeAllGroups();
+    });
+  });
 
   // Espaciado inferior del footer en Home para el dock 3D flotante
   const footerEl = document.getElementById('global-footer');

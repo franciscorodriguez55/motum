@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Productos | MOTUM · GPS, videotelemática con IA y seguridad para flotas</title>
-  <meta name="description" content="Equipos Motum para flotas: GPS Core ECM, GPS Track, Satelital Híbrido, MaxCam Plus IA, Motum BackUp, GPS para remolques y sensores." />
+  <meta name="description" content="Soluciones Motum por tipo de operación: carga de largo recorrido, reparto y última milla, refrigerado y carga de alto valor. Telemetría, rastreo, video con IA y seguridad." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,166 +15,314 @@
   <load src="src/partials/header.html" />
 
   <main>
+    <!-- Contenido basado en el Catálogo de productos Telematics 2026 (DC-03-PRD v6). Sin precios ni números de parte. -->
     <!-- PENDIENTE: reemplazar equipo-temporal.webp por la foto real de cada producto -->
     <section class="pd-hero" aria-labelledby="pd-title">
       <div class="pd-hero__copy">
         <p class="pd-eyebrow">Productos</p>
-        <h1 id="pd-title" class="pd-hero__title">Un equipo para cada unidad y cada riesgo de tu flota</h1>
-        <p class="pd-hero__lead">GPS, lectura de motor, video con inteligencia artificial y seguridad patrimonial. Todo conectado a la misma plataforma Motum.</p>
+        <h1 id="pd-title" class="pd-hero__title">Tecnología pensada para tu tipo de operación</h1>
+        <p class="pd-hero__lead">Cada flota tiene un reto distinto. Algunas necesitan los indicadores del camión, otras cumplir sus rutas, otras proteger la carga o cuidar al operador. Dinos cómo trabajas y te mostramos qué necesitas.</p>
         <div class="pd-hero__actions">
-          <a href="cotizador.html" class="pd-btn pd-btn--primary pd-btn--lg">Configura tu flota <i data-lucide="arrow-right"></i></a>
+          <a href="#por-operacion" class="pd-btn pd-btn--primary pd-btn--lg">Elegir mi operación <i data-lucide="arrow-down"></i></a>
           <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--outline pd-btn--lg">Hablar con un especialista</a>
         </div>
       </div>
-      <div class="pd-hero__media" aria-hidden="true">
-        <img src="/imagenes/productos/equipo-temporal.webp" alt="" />
-      </div>
     </section>
 
-    <nav class="pd-subnav" aria-label="Categorías de productos">
+    <nav class="pd-subnav" aria-label="Secciones de productos">
       <div class="pd-subnav__inner">
-        <a href="#rastreo">Rastreo y telemática</a>
-        <a href="#video-seguridad">Video y seguridad</a>
-        <a href="#remolques">Remolques y carga</a>
-        <a href="#integraciones">Integraciones</a>
+        <a href="#por-operacion">Por tipo de operación</a>
+        <a href="#por-necesidad">Por necesidad</a>
+        <a href="#equipos">Equipos y licencias</a>
         <a href="#respaldo">Respaldo</a>
       </div>
     </nav>
 
-    <section class="pd-section" id="rastreo" aria-labelledby="rastreo-title">
+    <section class="pd-section" id="por-operacion" aria-labelledby="operacion-title">
       <div class="pd-section__head">
-        <h2 id="rastreo-title" class="pd-h2">Rastreo y telemática</h2>
-        <p class="pd-lead">Ubicación en tiempo real y datos del motor para controlar consumo, ralentí y robo.</p>
+        <h2 id="operacion-title" class="pd-h2">¿Qué tipo de operación tienes?</h2>
+        <p class="pd-lead">Elige la que más se parece a la tuya. Si combinas varias, armamos la solución a la medida.</p>
       </div>
-      <div class="pd-grid">
-          <article class="pd-card" id="card-core">
-            <div class="pd-card__media"><span class="pd-badge">Más vendido</span><img src="/imagenes/productos/equipo-temporal.webp" alt="GPS Core ECM" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Telemetría de motor</span>
-              <h3 class="pd-card__title">GPS Core ECM</h3>
-              <p class="pd-card__desc">Lee la computadora del motor para controlar diésel, ralentí y prevenir robos.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Lectura J1939 / J1708 / OBD-II</li><li><i data-lucide="check"></i>Litros consumidos, ralentí, RPM y odómetro</li><li><i data-lucide="check"></i>Detección de inhibidores de señal (jammer)</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('core')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
-          <article class="pd-card" id="card-track">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="GPS Track" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Rastreo y última milla</span>
-              <h3 class="pd-card__title">GPS Track</h3>
-              <p class="pd-card__desc">Ubicación en tiempo real, geocercas y paro remoto para flotas ligeras y pesadas.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Ubicación, velocidad e ignición</li><li><i data-lucide="check"></i>Paro de motor remoto y antitamper</li><li><i data-lucide="check"></i>Versión cableada o Plug &amp; Play</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('track')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
-          <article class="pd-card" id="card-hibrido">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Satelital Híbrido" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Celular + satélite</span>
-              <h3 class="pd-card__title">Satelital Híbrido</h3>
-              <p class="pd-card__desc">Sigue reportando sin señal celular o bajo ataque con inhibidores.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Red celular LTE + satélite Iridium</li><li><i data-lucide="check"></i>Cambio automático a satélite</li><li><i data-lucide="check"></i>Alerta de pánico y paro vía satélite</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('hibrido')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
+      <div class="pd-sectors" role="tablist" aria-label="Tipo de operación">
+        <button type="button" class="pd-sector" role="tab" id="tab-largo-recorrido" aria-controls="sector-largo-recorrido" aria-selected="true">
+          <i data-lucide="truck"></i><span><strong>Carga de largo recorrido</strong><small>Tractocamiones, sencillos y fulles</small></span>
+        </button>
+        <button type="button" class="pd-sector" role="tab" id="tab-reparto" aria-controls="sector-reparto" aria-selected="false" tabindex="-1">
+          <i data-lucide="package"></i><span><strong>Reparto y última milla</strong><small>Rutas, entregas y visitas</small></span>
+        </button>
+        <button type="button" class="pd-sector" role="tab" id="tab-refrigerado" aria-controls="sector-refrigerado" aria-selected="false" tabindex="-1">
+          <i data-lucide="snowflake"></i><span><strong>Refrigerado</strong><small>Cadena de frío y perecederos</small></span>
+        </button>
+        <button type="button" class="pd-sector" role="tab" id="tab-alto-valor" aria-controls="sector-alto-valor" aria-selected="false" tabindex="-1">
+          <i data-lucide="shield"></i><span><strong>Carga de alto valor</strong><small>Rutas y mercancía de riesgo</small></span>
+        </button>
+        <button type="button" class="pd-sector" role="tab" id="tab-flota-mixta" aria-controls="sector-flota-mixta" aria-selected="false" tabindex="-1">
+          <i data-lucide="layers"></i><span><strong>Flota mixta o subcontratada</strong><small>Varios proveedores y viajes spot</small></span>
+        </button>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-largo-recorrido" aria-labelledby="tab-largo-recorrido">
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Cada kilómetro cuesta. Mídelo todo.</h3>
+          <p class="pd-panel__desc">En carretera, el diésel, las horas de motor y la seguridad de cada caja definen tu margen.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Consumo de diésel y ralentí que no cuadran</li>
+            <li>Fallas de motor que te detienen en ruta</li>
+            <li>Fatiga y distracción en jornadas largas</li>
+            <li>No saber dónde quedó cada caja de un full</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Indicadores del camión</strong><p>Combustible, RPM, horas de motor, temperaturas y códigos de falla, directo del ECM.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('telematics')">Motum Telematics <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye"></i></span><div><strong>Video con IA en cabina y carretera</strong><p>Detecta fatiga, distracciones y uso de celular, y alerta al operador.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('maxcam')">MaxCam Plus <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="container"></i></span><div><strong>Cada remolque localizado</strong><p>Rastreo de cada caja, con batería de hasta 30 días y sensor de desenganche.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('remolque')">Motum Remolque <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="satellite"></i></span><div><strong>Sin puntos ciegos en la ruta</strong><p>Cambia a satélite en tramos sin cobertura celular.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('hibrido')">Motum Híbrido <i data-lucide="arrow-right"></i></button></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-reparto" aria-labelledby="tab-reparto" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Que cada entrega llegue, y que lo sepas.</h3>
+          <p class="pd-panel__desc">En reparto lo que importa es la ruta: dónde está cada unidad, cuánto tarda con cada cliente y si se desvía.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Confirmar que se visitó a cada cliente</li>
+            <li>Desvíos y paradas no autorizadas</li>
+            <li>Tiempos muertos en carga y descarga</li>
+            <li>Golpes y manejo brusco en ciudad</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="route"></i></span><div><strong>Rutas y despacho de viajes</strong><p>Geocercas por cliente, despachos y cortes de viaje automáticos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="timer"></i></span><div><strong>Tiempos en cada parada</strong><p>Control de estancias y tiempos de carga y descarga.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="smartphone"></i></span><div><strong>App para el operador</strong><p>Rutas y despachos en el celular de tu equipo con Motum Driver.</p><a class="pd-kit__more" href="soluciones.html#card-app-driver">Motum Driver <i data-lucide="arrow-right"></i></a></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="video"></i></span><div><strong>Evidencia en video</strong><p>Cámara con IA para golpes, reclamos y seguros.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-refrigerado" aria-labelledby="tab-refrigerado" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">La temperatura correcta, de origen a destino.</h3>
+          <p class="pd-panel__desc">En refrigerado una puerta abierta o un grado de más puede costar toda la carga.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Cambios de temperatura en el trayecto</li>
+            <li>Puertas abiertas fuera de lugar</li>
+            <li>Cajas desenganchadas sin aviso</li>
+            <li>Demostrar a tu cliente que la carga viajó bien</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="thermometer"></i></span><div><strong>Temperatura y puertas</strong><p>Sensores de temperatura y de apertura de puertas.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('sensores')">Sensores y accesorios <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="container"></i></span><div><strong>Remolque refrigerado localizado</strong><p>Con batería propia, aunque la caja esté desenganchada.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('remolque')">Motum Remolque <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Indicadores del tractocamión</strong><p>Combustible, horas de motor y fallas.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('telematics')">Motum Telematics <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="share-2"></i></span><div><strong>Datos para tu cliente</strong><p>Comparte la información con tus sistemas o los de tu cliente.</p><a class="pd-kit__more" href="soluciones.html#web-services">Web Services y API <i data-lucide="arrow-right"></i></a></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-alto-valor" aria-labelledby="tab-alto-valor" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Varias capas de protección para tu carga.</h3>
+          <p class="pd-panel__desc">Cuando la mercancía es atractiva, un solo GPS no basta: hace falta respaldo de comunicación y alguien que reaccione.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Inhibidores de señal (jammers)</li>
+            <li>Tramos sin cobertura celular</li>
+            <li>Sabotaje del equipo principal</li>
+            <li>Reaccionar a tiempo ante un intento de robo</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="satellite"></i></span><div><strong>Celular + satélite</strong><p>Pánico y paro de motor que funcionan incluso sin señal celular.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('hibrido')">Motum Híbrido <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="shield-check"></i></span><div><strong>Segunda línea de defensa</strong><p>Un segundo equipo que sigue localizando la unidad si desconectan el principal.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('backup')">Motum BackUp <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye-off"></i></span><div><strong>Rastreador oculto sin cables</strong><p>Plan B dentro de la cabina, el remolque o la mercancía.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('spot')">Motum Spot Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item pd-kit__item--ania"><span class="pd-kit__icon"><i data-lucide="sparkles"></i></span><div><strong>Alertas priorizadas por Ania</strong><p>Ania separa lo urgente para que tu equipo actúe primero.</p><a class="pd-kit__more" href="ania.html">Conocer a Ania <i data-lucide="arrow-right"></i></a></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-flota-mixta" aria-labelledby="tab-flota-mixta" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Toda tu operación en una sola pantalla.</h3>
+          <p class="pd-panel__desc">Si trabajas con equipos de distintos proveedores o con unidades de terceros, no necesitas varios sistemas.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Varias plataformas para ver una sola flota</li>
+            <li>Unidades subcontratadas sin rastreo</li>
+            <li>Activos que cambian de unidad</li>
+            <li>Información que se pierde entre sistemas</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="layers"></i></span><div><strong>Una sola plataforma</strong><p>Integra equipos de terceros y Enlace Freightliner.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('plug')">Motum Plug | Clon <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="radar"></i></span><div><strong>Viajes spot</strong><p>Rastreador sin cables ni SIM que se coloca en segundos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('spot')">Motum Spot Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Activos móviles</strong><p>Equipo portátil con imanes y recargable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="share-2"></i></span><div><strong>Conecta tus sistemas</strong><p>Lleva los datos a tu ERP, TMS o torre de control.</p><a class="pd-kit__more" href="soluciones.html#web-services">Web Services y API <i data-lucide="arrow-right"></i></a></div></li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="pd-section pd-section--soft" id="video-seguridad" aria-labelledby="video-title">
+    <section class="pd-section pd-section--soft" id="por-necesidad" aria-labelledby="necesidad-title">
       <div class="pd-section__head">
-        <h2 id="video-title" class="pd-h2">Video y seguridad</h2>
-        <p class="pd-lead">Prevención de accidentes con visión artificial y una segunda línea de defensa contra el robo.</p>
+        <h2 id="necesidad-title" class="pd-h2">¿Buscas algo puntual?</h2>
+        <p class="pd-lead">Empieza por lo que quieres resolver.</p>
       </div>
-      <div class="pd-grid pd-grid--2">
-          <article class="pd-card" id="card-maxcam">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MaxCam Plus IA" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Videotelemática con IA</span>
-              <h3 class="pd-card__title">MaxCam Plus IA</h3>
-              <p class="pd-card__desc">Cámara dual de carretera y cabina que detecta fatiga, distracción y riesgo de colisión.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>ADAS: colisión frontal y salida de carril</li><li><i data-lucide="check"></i>DMS: fatiga, microsueño, distracción y celular</li><li><i data-lucide="check"></i>Alertas de voz en cabina con Ania</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('maxcam')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
-          <article class="pd-card" id="card-backup">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum BackUp" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Segunda línea de defensa</span>
-              <h3 class="pd-card__title">Motum BackUp</h3>
-              <p class="pd-card__desc">Equipo oculto con batería propia para recuperar la unidad aunque saboteen el equipo principal.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Instalación encubierta</li><li><i data-lucide="check"></i>Batería y paro de motor independientes</li><li><i data-lucide="check"></i>Activación desde el centro de reacción</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('backup')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
+      <div class="pd-needs">
+        <a class="pd-need" href="#card-core"><i data-lucide="gauge"></i><strong>Ver los indicadores de mis camiones</strong><span>Motum Telematics</span></a>
+        <a class="pd-need" href="#card-track"><i data-lucide="route"></i><strong>Saber dónde están y si cumplen su ruta</strong><span>Motum Track</span></a>
+        <a class="pd-need" href="#card-maxcam"><i data-lucide="eye"></i><strong>Cuidar a mis operadores en el camino</strong><span>MaxCam Plus · MotumCam</span></a>
+        <a class="pd-need" href="#card-hibrido"><i data-lucide="shield"></i><strong>Proteger la unidad y la carga del robo</strong><span>Motum Híbrido · BackUp · Spot Track</span></a>
+        <a class="pd-need" href="#card-remolque"><i data-lucide="container"></i><strong>Controlar remolques y temperatura</strong><span>Motum Remolque · Sensores</span></a>
+        <a class="pd-need" href="#card-plug"><i data-lucide="layers"></i><strong>Unificar equipos de varios proveedores</strong><span>Motum Plug | Clon</span></a>
       </div>
     </section>
 
-    <section class="pd-section" id="remolques" aria-labelledby="remolques-title">
+    <section class="pd-section" id="equipos" aria-labelledby="equipos-title">
       <div class="pd-section__head">
-        <h2 id="remolques-title" class="pd-h2">Remolques y carga</h2>
-        <p class="pd-lead">Control de cajas secas, refrigeradas y plataformas, incluso desenganchadas del tractocamión.</p>
+        <h2 id="equipos-title" class="pd-h2">Equipos y licencias</h2>
+        <p class="pd-lead">El detalle de cada pieza, para tu equipo de mantenimiento o compras. Compatibles con las principales marcas: Freightliner, Kenworth, International, Volvo, Scania, Mercedes-Benz, Isuzu y más.</p>
       </div>
-      <div class="pd-grid pd-grid--2">
-          <article class="pd-card" id="card-remolque">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="GPS para remolques" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Rastreo autónomo</span>
-              <h3 class="pd-card__title">GPS para remolques</h3>
-              <p class="pd-card__desc">Rastreo de larga duración para cajas desacopladas y carga refrigerada.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Batería interna recargable</li><li><i data-lucide="check"></i>Sensor de desenganche en quinta rueda</li><li><i data-lucide="check"></i>Puertas y temperatura para cadena de frío</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('remolque')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
-          <article class="pd-card" id="shelf-accesorios">
-            <div class="pd-card__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Kit de sensores de caja y frío" loading="lazy" /></div>
-            <div class="pd-card__body">
-              <span class="pd-tag">Complementos</span>
-              <h3 class="pd-card__title">Kit de sensores de caja y frío</h3>
-              <p class="pd-card__desc">Sensores inalámbricos que avisan si se abre la caja, se desengancha o cambia la temperatura.</p>
-              <ul class="pd-feats"><li><i data-lucide="check"></i>Apertura de puertas</li><li><i data-lucide="check"></i>Desenganche en quinta rueda</li><li><i data-lucide="check"></i>Temperatura multipunto</li></ul>
-              <div class="pd-card__actions">
-                <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
-                <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('sensores')">Ficha técnica <i data-lucide="arrow-right"></i></button>
-              </div>
-            </div>
-          </article>
-      </div>
-    </section>
-
-    <section class="pd-section pd-section--soft" id="integraciones" aria-labelledby="integraciones-title">
-      <div class="pd-section__head">
-        <h2 id="integraciones-title" class="pd-h2">Integraciones</h2>
-        <p class="pd-lead">Lleva los datos de tus equipos a tus sistemas, o conecta unidades desde fábrica.</p>
-      </div>
-      <div class="pd-links">
-        <a class="pd-link-card" href="soluciones.html#oem-freightliner">
-          <span class="pd-link-card__icon"><i data-lucide="truck"></i></span>
-          <span><strong>Enlace Freightliner OEM</strong><small>Telemetría de fábrica en Cascadia y M2, sin intervenir arneses.</small></span>
-          <i data-lucide="arrow-right" class="pd-link-card__arrow"></i>
-        </a>
-        <a class="pd-link-card" href="soluciones.html#web-services">
-          <span class="pd-link-card__icon"><i data-lucide="code"></i></span>
-          <span><strong>Web Services y API</strong><small>Conecta tus equipos con tu ERP, TMS o torre de control.</small></span>
-          <i data-lucide="arrow-right" class="pd-link-card__arrow"></i>
-        </a>
+      <div class="pd-catalog">
+        <article class="pd-item" id="card-core">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <span class="pd-tag">Telemetría de motor · Core</span>
+          <h3 class="pd-item__title">Motum Telematics</h3>
+          <p class="pd-item__desc">Los indicadores del camión, directo de la computadora del motor.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('telematics')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-track">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Track" loading="lazy" /></div>
+          <span class="pd-tag">Rastreo</span>
+          <h3 class="pd-item__title">Motum Track</h3>
+          <p class="pd-item__desc">Ubicación en tiempo real, rutas y despachos para unidades utilitarias, ligeras y pesadas.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('track')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-hibrido">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Híbrido" loading="lazy" /></div>
+          <span class="pd-tag">Celular + satélite</span>
+          <h3 class="pd-item__title">Motum Híbrido</h3>
+          <p class="pd-item__desc">Sigue reportando por satélite donde no hay cobertura celular.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('hibrido')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-maxcam">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MaxCam Plus" loading="lazy" /></div>
+          <span class="pd-tag">Video con IA + telemetría</span>
+          <h3 class="pd-item__title">MaxCam Plus</h3>
+          <p class="pd-item__desc">Video Full HD y telemetría en un solo equipo, con detección de fatiga y celular.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('maxcam')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-motumcam">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="MotumCam" loading="lazy" /></div>
+          <span class="pd-tag">Video con IA</span>
+          <h3 class="pd-item__title">MotumCam</h3>
+          <p class="pd-item__desc">Cámara Full HD con IA de carretera y cabina, con alertas en tiempo real.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('motumcam')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-backup">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum BackUp" loading="lazy" /></div>
+          <span class="pd-tag">Antirrobo</span>
+          <h3 class="pd-item__title">Motum BackUp</h3>
+          <p class="pd-item__desc">Segundo equipo de rastreo: tu segunda línea de defensa si desconectan el principal.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('backup')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html?producto=backup', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-remolque">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Remolque" loading="lazy" /></div>
+          <span class="pd-tag">Remolques</span>
+          <h3 class="pd-item__title">Motum Remolque</h3>
+          <p class="pd-item__desc">Rastreo de cualquier remolque, con batería de hasta 30 días.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('remolque')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="shelf-accesorios">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <span class="pd-tag">Caja, frío y cabina</span>
+          <h3 class="pd-item__title">Sensores y accesorios</h3>
+          <p class="pd-item__desc">Puertas, temperatura, desenganche de quinta rueda y más.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('sensores')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-spot">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Spot Track" loading="lazy" /></div>
+          <span class="pd-tag">Rastreo sin SIM</span>
+          <h3 class="pd-item__title">Motum Spot Track</h3>
+          <p class="pd-item__desc">Rastreador oculto, sin cables ni SIM, para viajes spot y unidades subcontratadas.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('spot')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-portatil">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Portátil" loading="lazy" /></div>
+          <span class="pd-tag">Activos móviles</span>
+          <h3 class="pd-item__title">Motum Portátil</h3>
+          <p class="pd-item__desc">Rastreador con imanes y recargable, sin instalación fija.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('portatil')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+          </div>
+        </article>
+        <article class="pd-item" id="card-plug">
+          <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Plug | Clon" loading="lazy" /></div>
+          <span class="pd-tag">Flotas mixtas</span>
+          <h3 class="pd-item__title">Motum Plug | Clon</h3>
+          <p class="pd-item__desc">Toda tu flota en una sola plataforma, sin importar la marca del equipo.</p>
+          <div class="pd-item__actions">
+            <button type="button" class="pd-btn pd-btn--link" onclick="openSpecModal('plug')">Ficha técnica <i data-lucide="arrow-right"></i></button>
+            <button type="button" class="pd-btn pd-btn--ghost" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -210,98 +358,161 @@
   <script type="module" src="/src/js/main.js"></script>
   <script>
     const specsData = {
-      core: {
-        tag: 'Telemetría de Motor ECM',
-        title: 'GPS Core (Motum Telematics)',
-        desc: 'Extrae variables críticas directamente de la computadora del tractocamión para maximizar rendimiento de combustible y proteger el motor.',
-        specs: [
-          'Lectura directa de bus de datos J1939 / J1708 / OBD-II',
-          'Medición real de litros consumidos, horas de ralentí, RPM y odómetro',
-          'Detección inmediata de inhibidores de señal (Jammer)',
-          'Diagnóstico preventivo de códigos de falla DTC en tiempo real',
-          'Compatible con Web Service Genérico y Web Service a la Medida'
-        ],
-        cotUrl: 'cotizador.html?producto=telematics',
-        solUrl: 'soluciones.html#ws-medida'
-      },
-      hibrido: {
-        tag: 'Conectividad Dual Celular + Satélite',
-        title: 'Satelital / Motum Híbrido',
-        desc: 'Blindaje de comunicación continuo mediante red celular LTE y constelación satelital Iridium de órbita baja.',
-        specs: [
-          'Conmutación automática a satélite al perder cobertura celular o detectar jammer',
-          'Envío de alerta de pánico y comando de paro de motor seguro vía satélite',
-          'Antena satelital de alta sensibilidad diseñada para cabina pesada',
-          'Integración directa con Torres de Control 24/7 y ERP logísticos'
-        ],
-        cotUrl: 'cotizador.html?producto=hibrido',
-        solUrl: 'soluciones.html#integraciones-erp'
-      },
-      maxcam: {
-        tag: 'Videotelemática con Inteligencia Artificial',
-        title: 'MaxCam Plus IA',
-        desc: 'Sistema de visión artificial dual que analiza simultáneamente el camino y al operador para prevenir siniestros viales.',
-        specs: [
-          'Cámara frontal ADAS: alerta de colisión frontal y salida de carril',
-          'Cámara en cabina DMS: detección de fatiga, microsueños, distracción y celular',
-          'Soporte para cámaras auxiliares en caja de carga o puntos ciegos',
-          'Alertas vocales preventivas en cabina mediante Ania by Motum'
-        ],
-        cotUrl: 'cotizador.html?producto=maxcam',
-        solUrl: 'ania.html'
-      },
-      track: {
-        tag: 'Rastreo Satelital & Última Milla',
-        title: 'GPS Track / Fast Installation',
-        desc: 'Localización precisa segundo a segundo con geocercas inteligentes y control remoto para flotas ligeras y pesadas.',
-        specs: [
-          'Reporte continuo de ubicación, velocidad, rumbo y estado de ignición',
-          'Paro de motor remoto seguro y alerta de desconexión (Antitamper)',
-          'Disponible en versión cableada o autoinstalable Plug & Play',
-          'Consumo inmediato vía Web Service Genérico'
-        ],
-        cotUrl: 'cotizador.html?producto=track',
-        solUrl: 'soluciones.html#ws-generico'
-      },
-      remolque: {
-        tag: 'Rastreo Autónomo de Activos',
-        title: 'GPS para Remolques (Spot Track)',
-        desc: 'Control total de cajas secas, plataformas y cajas refrigeradas incluso cuando están desacopladas del tractocamión.',
-        specs: [
-          'Batería interna recargable de alta autonomía',
-          'Sensor magnético de desenganche en quinta rueda',
-          'Monitoreo de apertura de puertas y sensores de temperatura para cadena de frío',
-          'Trazabilidad para operadores 3PL y generadores de carga'
-        ],
-        cotUrl: 'cotizador.html',
-        solUrl: 'soluciones.html#integraciones-erp'
-      },
-      backup: {
-        tag: 'Segunda Línea de Defensa',
-        title: 'Motum BackUp',
-        desc: 'Dispositivo secundario instalado de forma encubierta para garantizar la recuperación patrimonial ante sabotaje.',
-        specs: [
-          'Instalación oculta de alta complejidad',
-          'Batería de respaldo propia y circuito de paro de motor independiente',
-          'Activación remota desde Centro de Reacción y Monitoreo 24/7'
-        ],
-        cotUrl: 'cotizador.html?producto=backup',
-        solUrl: 'soporte.html'
-      },
-      sensores: {
-        tag: 'Complementos de carga',
-        title: 'Kit de sensores de caja y frío',
-        desc: 'Sensores inalámbricos que complementan el rastreo de remolques y unidades de carga.',
-        specs: [
-          'Sensor de apertura de puertas',
-          'Detección de desenganche en quinta rueda',
-          'Temperatura multipunto para cadena de frío',
-          'Alertas en tiempo real en la plataforma Motum'
-        ],
-        cotUrl: 'cotizador.html',
-        solUrl: 'soluciones.html#integraciones-erp'
-      }
-    };
+  "telematics": {
+    "tag": "Telemetría de motor · Core",
+    "title": "Motum Telematics",
+    "desc": "Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.",
+    "specs": [
+      "Lectura del ECM: odómetro, nivel de combustible, RPM, horas de motor, temperaturas y códigos de falla",
+      "Para tractocamiones desde 2007 con protocolos J1939 y J1708",
+      "Botón de pánico, detección de inhibidores (jammer) y paro de motor remoto",
+      "Alertas de mantenimiento preventivo y correctivo con datos reales del vehículo",
+      "Desempeño por operador, viaje o unidad",
+      "Incluye equipo Core, arnés automotriz, botón de pánico y de asistencia, e instalación"
+    ],
+    "cotUrl": "cotizador.html?producto=telematics",
+    "solUrl": "soluciones.html#web-services"
+  },
+  "track": {
+    "tag": "Rastreo",
+    "title": "Motum Track",
+    "desc": "Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).",
+    "specs": [
+      "Localización en tiempo real y reportes automáticos",
+      "Geocercas, rutas y despacho de viajes, con cortes de viaje automáticos",
+      "Control de estancias y tiempos de carga y descarga",
+      "Alertas por movimientos no autorizados, entrada o salida de zonas, exceso de velocidad y desconexión",
+      "Mantenimiento por kilometraje virtual o por tiempo",
+      "Estándar y Especializado: botón de pánico y paro de motor en unidades compatibles"
+    ],
+    "cotUrl": "cotizador.html?producto=track",
+    "solUrl": "soluciones.html#card-app-manager"
+  },
+  "hibrido": {
+    "tag": "Celular + satélite",
+    "title": "Motum Híbrido",
+    "desc": "Posicionamiento satelital cuando no hay cobertura celular y reconexión automática a la red celular al volver la señal.",
+    "specs": [
+      "Módulo satelital que se activa con baja o nula cobertura celular",
+      "Botón de pánico y paro de motor remoto que funcionan incluso sin señal celular",
+      "Alertas de seguridad vial: exceso de velocidad, frenadas y giros bruscos",
+      "Si pierde conexión, guarda los datos y los envía al recuperar la señal",
+      "Para transporte y logística con rutas de poca o nula cobertura (no aplica a utilitarios)"
+    ],
+    "cotUrl": "cotizador.html?producto=hibrido",
+    "solUrl": "soluciones.html#integraciones-erp"
+  },
+  "motumcam": {
+    "tag": "Video con IA",
+    "title": "MotumCam",
+    "desc": "Videotelemática con inteligencia artificial para medir y mejorar los hábitos de conducción.",
+    "specs": [
+      "Video Full HD del camino y del interior de la cabina",
+      "Alertas sonoras y visuales que corrigen conductas de riesgo antes de un accidente",
+      "Detección de distracciones y conducción riesgosa",
+      "Transmisión en vivo y evidencia en video para reclamos, seguros o auditorías",
+      "Disponible como complemento o como equipo independiente (Stand Alone)"
+    ],
+    "cotUrl": "cotizador.html?producto=maxcam",
+    "solUrl": "ania.html"
+  },
+  "maxcam": {
+    "tag": "Video con IA + telemetría",
+    "title": "MaxCam Plus",
+    "desc": "Monitoreo integral: video Full HD de carretera y cabina con telemetría en un solo dispositivo.",
+    "specs": [
+      "Detección de fatiga, distracciones y uso de celular",
+      "Alertas en tiempo real ante comportamientos de riesgo",
+      "Transmisión en vivo para acompañar al operador en toda la ruta",
+      "Evidencia en video para casos de robo o incidentes",
+      "Reportes y analítica en la nube por operador"
+    ],
+    "cotUrl": "cotizador.html?producto=maxcam",
+    "solUrl": "ania.html"
+  },
+  "backup": {
+    "tag": "Antirrobo",
+    "title": "Motum BackUp",
+    "desc": "Equipo de rastreo adicional que mantiene la unidad localizable y te da más tiempo de reacción ante un intento de robo.",
+    "specs": [
+      "Respaldo de ubicación si el equipo principal es desconectado",
+      "Botón de pánico en cabina",
+      "Detección de jammer con paro de motor inmediato o por ciclos",
+      "Opción de un segundo paro de motor",
+      "Pensado para cargas de alto valor y zonas de alto índice de robo"
+    ],
+    "cotUrl": "cotizador.html?producto=backup",
+    "solUrl": "soporte.html"
+  },
+  "remolque": {
+    "tag": "Remolques",
+    "title": "Motum Remolque",
+    "desc": "Seguimiento de remolques con diseño robusto a prueba de intemperie: ubicación, movimiento y evidencia de entrega.",
+    "specs": [
+      "Para cajas secas, jaulas, tolvas, planas, encortinados y refrigerados",
+      "Batería de hasta 30 días y carga rápida en 2.5 horas",
+      "Compatible con sensores de puertas y de temperatura",
+      "Alertas de fuera de ruta, detenido en puntos de riesgo y desconexión de alimentación",
+      "Evidencia de entregas y descargas para tus clientes"
+    ],
+    "cotUrl": "cotizador.html",
+    "solUrl": "soluciones.html#integraciones-erp"
+  },
+  "sensores": {
+    "tag": "Caja, frío y cabina",
+    "title": "Sensores y accesorios",
+    "desc": "Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.",
+    "specs": [
+      "Sensores de temperatura para cadena de frío",
+      "Sensores magnéticos de puertas traseras, laterales y de cabina",
+      "Sensor de desenganche de remolque en quinta rueda",
+      "Inhibidor de acelerador y sensor de molduras para modelos compatibles",
+      "Panel solar para remolque, keypad y kit de exceso de velocidad"
+    ],
+    "cotUrl": "cotizador.html",
+    "solUrl": "soluciones.html#integraciones-erp"
+  },
+  "portatil": {
+    "tag": "Activos móviles",
+    "title": "Motum Portátil",
+    "desc": "Seguimiento rápido de activos: se coloca y retira con imanes, y se recarga para uso continuo.",
+    "specs": [
+      "Sin instalación fija: se intercambia entre unidades, contenedores o maquinaria",
+      "Históricos de posiciones y recorridos",
+      "Alertas de exceso de velocidad",
+      "Ideal para operaciones temporales o traslados sensibles"
+    ],
+    "cotUrl": "cotizador.html",
+    "solUrl": "soporte.html"
+  },
+  "spot": {
+    "tag": "Rastreo sin SIM",
+    "title": "Motum Spot Track",
+    "desc": "Rastreador ultracompacto y sin cables, localizado mediante la red Motum Network sin tarjeta SIM.",
+    "specs": [
+      "Plug & Play: sin taller, cableado ni modificaciones al vehículo",
+      "Ideal para unidades subcontratadas o viajes spot",
+      "Fácil de ocultar en cabina, remolque o mercancía: plan B contra robos",
+      "Certificación IP54 y operación de -20 °C a +60 °C",
+      "Equipo complementario: respaldo, no sustituto del rastreo principal"
+    ],
+    "cotUrl": "cotizador.html",
+    "solUrl": "soporte.html"
+  },
+  "plug": {
+    "tag": "Flotas mixtas",
+    "title": "Motum Plug | Clon",
+    "desc": "Centraliza el monitoreo de unidades con equipos de distintos proveedores.",
+    "specs": [
+      "Plug: unidades con equipo de terceros que reportan en Enlace o Telematics",
+      "Clon: equipo Motum que reporta en Enlace Freightliner, o equipo Enlace que reporta en Telematics",
+      "Un solo lugar para ver el estatus de cada unidad",
+      "Evita duplicar sistemas y perder información entre ellos"
+    ],
+    "cotUrl": "cotizador.html",
+    "solUrl": "soluciones.html#oem-freightliner"
+  }
+};
 
     let lastFocus = null;
     function openSpecModal(key) {
@@ -344,6 +555,31 @@
       }, { rootMargin: '-45% 0px -50% 0px' });
       sections.forEach(sec => io.observe(sec));
     }
+    // Pestañas por tipo de operación
+    const tabs = Array.from(document.querySelectorAll('.pd-sector'));
+    function selectSector(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => selectSector(t));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); selectSector(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    // Enlace directo: productos.html#sector-reparto
+    function sectorFromHash() {
+      const t = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+      if (t) { selectSector(t); document.getElementById('por-operacion').scrollIntoView(); }
+    }
+    sectorFromHash();
+    window.addEventListener('hashchange', sectorFromHash);
   </script>
 </body>
 </html>

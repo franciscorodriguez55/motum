@@ -297,6 +297,15 @@
   object-fit: contain;
   filter: drop-shadow(0 22px 26px rgba(8, 30, 67, 0.16));
 }
+/* Fotografía completa: llena el recuadro (con margen para el parallax) */
+.hp-card__media--foto { padding: 0; background: var(--marino); }
+.hp-card__media--foto img {
+  top: -16px; left: 0;
+  width: 100%; height: calc(100% + 32px);
+  object-fit: cover;
+  object-position: 50% 22%;
+  filter: none;
+}
 .hp-card__body { padding: 1.75rem 2rem 2rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
 .hp-card__body p { font-size: 0.98rem; line-height: 1.6; color: var(--text-body); flex: 1; }
 .hp-tag {

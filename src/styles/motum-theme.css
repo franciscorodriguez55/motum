@@ -40,7 +40,8 @@
   --shadow-card: 0 4px 20px rgba(8, 30, 67, 0.05);
   --font-titulos: 'Poppins', sans-serif;
   --font-texto: 'Inter', sans-serif;
-  --gutter-x: clamp(1.75rem, 5vw, 5.5rem);
+  /* Margen lateral: mínimo fluido y, en pantallas anchas, el contenido se limita a 1280px centrado */
+  --gutter-x: max(clamp(1.75rem, 5vw, 5.5rem), calc((100vw - 1280px) / 2));
   --header-row-h: 72px;
 }
 

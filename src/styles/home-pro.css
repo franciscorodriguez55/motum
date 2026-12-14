@@ -136,7 +136,7 @@
 }
 .hp-hero__content {
   padding: clamp(4rem, 10vh, 7rem) var(--gutter-x) clamp(2.5rem, 5vh, 3.5rem);
-  max-width: calc(760px + var(--gutter-x));
+  max-width: calc(760px + 2 * var(--gutter-x));
 }
 .hp-hero__title {
   font-size: clamp(2.2rem, 4.6vw, 3.9rem);
@@ -273,7 +273,7 @@
 }
 .hp-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(8, 30, 67, 0.1); }
 .hp-card__media {
-  height: clamp(260px, 26vw, 360px);
+  height: clamp(230px, 21vw, 300px);
   display: grid;
   place-items: center;
   padding: 1.75rem 2rem;

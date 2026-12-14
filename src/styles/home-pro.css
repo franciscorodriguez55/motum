@@ -182,24 +182,31 @@
 
 /* ============ SOCIOS ============ */
 .hp-partners {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label link" "list list";
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1.25rem 2.5rem;
-  padding: 2rem var(--gutter-x);
+  gap: 1.25rem 2rem;
+  padding: 2rem var(--gutter-x) 2.25rem;
   border-bottom: 1px solid var(--border-light);
 }
-.hp-partners__label { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); max-width: 18ch; line-height: 1.4; }
+.hp-partners__label {
+  grid-area: label;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted); line-height: 1.4;
+}
+.hp-partners > .hp-link { grid-area: link; }
 .hp-partners__list {
+  grid-area: list;
   list-style: none;
-  flex: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem 2.25rem;
 }
 .hp-partners__list li {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   font-family: var(--font-titulos);
@@ -521,9 +528,8 @@
 @media (max-width: 760px) {
   .hp-steps, .hp-cards, .hp-apps { grid-template-columns: 1fr; }
   .hp-hero__actions .hp-btn { flex: 1 1 100%; }
-  .hp-partners { gap: 1rem; }
-  .hp-partners__label { max-width: none; }
-  .hp-partners__list { gap: 0.5rem 1.5rem; }
+  .hp-partners { gap: 1rem; grid-template-columns: 1fr; grid-template-areas: "label" "list" "link"; }
+  .hp-partners__list { gap: 0.5rem 1.5rem; justify-content: flex-start; }
   .hp-partners__list li { font-size: 1rem; }
   .hp-metric { padding: 1.1rem 1rem 1.2rem 0; }
   .hp-metric + .hp-metric { padding-left: 1rem; }

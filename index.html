@@ -43,8 +43,8 @@
           en cada unidad de tu flota, desde el tractocamión hasta el utilitario.
         </p>
         <div class="hp-hero__actions">
-          <a href="soluciones.html#solicitar-demo" class="hp-btn hp-btn--primary">
-            Solicitar demo <i data-lucide="arrow-right"></i>
+          <a href="cotizador.html" class="hp-btn hp-btn--primary">
+            Cotizar mi flota <i data-lucide="arrow-right"></i>
           </a>
           <a href="productos.html" class="hp-btn hp-btn--glass">Explorar productos</a>
         </div>
@@ -90,6 +90,41 @@
       </section>
 
       <!-- ============ PLATAFORMA: MIDE · DIAGNOSTICA · DECIDE ============ -->
+      <!-- COMPRA EN LÍNEA -->
+      <!-- PENDIENTE: foto real del Motum Tag; confirmar si el precio incluye IVA y el costo de envío -->
+      <section class="hp-shop" id="tienda" aria-labelledby="hp-shop-title">
+        <div class="hp-shop__media">
+          <span class="hp-shop__badge">Compra en línea</span>
+          <img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Tag" loading="lazy" />
+        </div>
+        <div class="hp-shop__copy">
+          <p class="hp-eyebrow">Nuevo · Compra en línea</p>
+          <h2 id="hp-shop-title" class="hp-h2">Motum Tag</h2>
+          <p class="hp-lead">Un rastreador súper pequeño y ligero, sin cables ni SIM. Escóndelo en la cabina, el remolque o la mercancía y tenlo como plan B contra robos.</p>
+          <ul class="hp-shop__feats">
+            <li><i data-lucide="badge-check"></i><span><strong>Sin renta mensual</strong>Pago único con 24 meses de servicio incluidos.</span></li>
+            <li><i data-lucide="plug-zap"></i><span><strong>Listo en segundos</strong>Sin taller, cableado ni cambios al vehículo.</span></li>
+            <li><i data-lucide="battery-full"></i><span><strong>Batería de larga duración</strong>De 30 a 45 meses según la frecuencia de reporte.</span></li>
+            <li><i data-lucide="shield"></i><span><strong>Hecho para el camino</strong>Certificación IP54 y operación de -20 °C a +60 °C.</span></li>
+          </ul>
+          <div class="hp-shop__buy">
+            <div class="hp-shop__price">
+              <strong>$1,150</strong><span>MXN · pago único</span>
+            </div>
+            <div class="qty" role="group" aria-label="Cantidad de Motum Tag">
+              <button type="button" class="qty__btn" data-step="-1" aria-label="Quitar una pieza"><i data-lucide="minus"></i></button>
+              <input class="qty__input" id="tag-qty" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="Cantidad" />
+              <button type="button" class="qty__btn" data-step="1" aria-label="Agregar una pieza"><i data-lucide="plus"></i></button>
+            </div>
+            <button type="button" class="hp-btn hp-btn--primary" data-add-to-cart="tag" data-qty-from="#tag-qty">
+              Agregar al carrito <i data-lucide="shopping-cart"></i>
+            </button>
+          </div>
+          <p class="hp-shop__promo"><i data-lucide="tag"></i><span>Promoción de lanzamiento: <strong>$999 c/u desde 10 piezas</strong>, válida hasta diciembre de 2026.</span></p>
+          <p class="hp-shop__note">Es un equipo complementario: funciona como respaldo de tu rastreo principal, no lo sustituye. <a href="productos.html#card-tag">Ver ficha técnica</a></p>
+        </div>
+      </section>
+
       <section class="hp-section" aria-labelledby="hp-platform-title">
         <div class="hp-section__head">
           <p class="hp-eyebrow">Cómo funciona</p>
@@ -592,5 +627,11 @@
         }
       })();
     </script>
-  </body>
+    <script>
+    document.querySelectorAll('.hp-shop [data-step]').forEach(b => b.addEventListener('click', () => {
+      const i = document.getElementById('tag-qty');
+      i.value = Math.max(1, Math.min(999, (parseInt(i.value, 10) || 1) + Number(b.dataset.step)));
+    }));
+  </script>
+</body>
 </html>

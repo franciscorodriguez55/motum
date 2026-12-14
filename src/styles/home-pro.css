@@ -495,6 +495,86 @@
   letter-spacing: 0.04em;
 }
 
+
+/* ============ COMPRA EN LÍNEA ============ */
+.hp-shop {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(4rem, 7vw, 6rem) var(--gutter-x);
+  background: #FFFFFF;
+}
+.hp-shop__media {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 520px;
+  width: 100%;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--grad-cielo);
+}
+.hp-shop__media img { width: 62%; height: auto; filter: drop-shadow(0 28px 36px rgba(8, 30, 67, 0.2)); }
+.hp-shop__badge {
+  position: absolute;
+  top: 10%;
+  left: 4%;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--azul-motum);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.hp-shop__feats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.hp-shop__feats li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.9rem; line-height: 1.45; color: var(--pizarra-motum); }
+.hp-shop__feats strong { display: block; color: var(--tinta); font-weight: 600; }
+.hp-shop__feats svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--azul-motum); stroke-width: 1.5; }
+.hp-shop__buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+.hp-shop__price { display: flex; flex-direction: column; margin-right: auto; }
+.hp-shop__price strong { font-family: var(--font-titulos); font-size: 2.1rem; font-weight: 700; line-height: 1; color: var(--tinta); }
+.hp-shop__price span { margin-top: 0.3rem; font-size: 0.82rem; color: var(--pizarra-motum); }
+.hp-shop .qty { height: 48px; }
+.hp-shop .qty__btn, .hp-shop .qty__input { height: 46px; }
+.hp-shop__promo {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--niebla-motum);
+  font-size: 0.88rem;
+  color: var(--tinta);
+}
+.hp-shop__promo svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 0.1rem; color: var(--azul-motum); }
+.hp-shop__note { margin-top: 0.9rem; font-size: 0.82rem; color: var(--pizarra-motum); }
+.hp-shop__note a { color: var(--azul-motum); font-weight: 600; }
+@media (max-width: 900px) {
+  .hp-shop { grid-template-columns: 1fr; }
+  .hp-shop__media { max-width: 340px; }
+}
+@media (max-width: 560px) {
+  .hp-shop__feats { grid-template-columns: 1fr; }
+  .hp-shop__buy .hp-btn { flex: 1 1 100%; justify-content: center; }
+}
+
 /* ============ RESPONSIVO ============ */
 @media (max-width: 1100px) {
   .hp-hero::after { display: none; }

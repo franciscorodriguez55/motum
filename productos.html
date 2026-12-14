@@ -611,7 +611,8 @@
         <h2 id="equipos-title" class="pd-h2">Todos los equipos</h2>
         <p class="pd-lead">El detalle de cada pieza, para tu equipo de mantenimiento o compras. Compatibles con las principales marcas: Freightliner, Kenworth, International, Volvo, Scania, Mercedes-Benz, Isuzu y más.</p>
       </div>
-      <div class="pd-shop-grid">
+      <div class="pd-shop-carousel" data-shop-carousel>
+      <div class="pd-shop-track" tabindex="0" aria-label="Todos los equipos, desplázate para ver más">
         <article class="pd-shop pd-shop--hl" id="card-tag">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Compra en línea</span><span class="pd-chip">Lanzamiento</span></div>
           <div class="pd-shop__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Tag" loading="lazy" /></div>
@@ -739,6 +740,12 @@
           <p class="pd-shop__sub">Cuéntanos de tu flota y armamos la combinación para cada unidad.</p>
           <button type="button" class="pd-shop__btn" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar mi flota</button>
         </div>
+      </div>
+      <div class="pd-shop-controls">
+        <button type="button" class="pd-shop-arrow" data-dir="-1" aria-label="Equipos anteriores"><i data-lucide="chevron-left"></i></button>
+        <div class="pd-shop-dots" aria-hidden="true"></div>
+        <button type="button" class="pd-shop-arrow" data-dir="1" aria-label="Más equipos"><i data-lucide="chevron-right"></i></button>
+      </div>
       </div>
     </section>
 
@@ -1074,6 +1081,33 @@
     window.addEventListener('hashchange', sectorFromHash);
   </script>
   <script>
+    // Carrusel de "Todos los equipos": flechas y puntitos por página
+    document.querySelectorAll('[data-shop-carousel]').forEach(box => {
+      const track = box.querySelector('.pd-shop-track');
+      const dots = box.querySelector('.pd-shop-dots');
+      const [prev, next] = box.querySelectorAll('.pd-shop-arrow');
+      const paso = () => {
+        const card = track.querySelector('.pd-shop');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const porVista = Math.max(1, Math.round((track.clientWidth + gap) / (card.offsetWidth + gap)));
+        return { ancho: (card.offsetWidth + gap) * porVista, paginas: Math.ceil(track.children.length / porVista) };
+      };
+      const pintar = () => {
+        const { ancho, paginas } = paso();
+        if (dots.children.length !== paginas) dots.innerHTML = '<span></span>'.repeat(paginas);
+        const actual = Math.min(paginas - 1, Math.round(track.scrollLeft / ancho));
+        Array.from(dots.children).forEach((d, i) => d.classList.toggle('is-active', i === actual));
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      };
+      [prev, next].forEach(b => b.addEventListener('click', () => {
+        track.scrollBy({ left: paso().ancho * Number(b.dataset.dir), behavior: 'smooth' });
+      }));
+      track.addEventListener('scroll', () => requestAnimationFrame(pintar), { passive: true });
+      window.addEventListener('resize', pintar);
+      pintar();
+    });
+
     // Pestañas de pilares (Rendimiento, Seguridad, Monitoreo, Mantenimiento)
     (() => {
       const tabs = Array.from(document.querySelectorAll('.pd-pillar-tab'));

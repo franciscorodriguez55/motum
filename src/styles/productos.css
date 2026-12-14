@@ -658,6 +658,7 @@
   .pd-bslide__bg { height: 250px; object-position: 75% 60%; }
   .pd-bslide::before { background: linear-gradient(180deg, rgba(8, 30, 67, 0) 0, rgba(8, 30, 67, 0) 150px, var(--marino) 250px); }
   .pd-bslide__inner { align-items: flex-start; padding-top: 230px; padding-bottom: 5.5rem; }
+  .pd-banner--single .pd-bslide__inner { padding-bottom: 2.5rem; }
   .pd-bslide__product { display: none; }
   .pd-bslide__actions .pd-btn { flex: 1 1 100%; }
   .pd-bslide__chips { display: none; }

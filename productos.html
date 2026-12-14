@@ -18,102 +18,25 @@
     <!-- Contenido basado en el Catálogo de productos Telematics 2026 (DC-03-PRD v6). Sin precios ni números de parte. -->
     <!-- PENDIENTE: reemplazar equipo-temporal.webp por la foto real de cada producto -->
     <!-- PENDIENTE: imágenes temporales; reemplazar por fotos reales de cada operación y de cada producto -->
-    <section class="pd-banner" aria-roledescription="carrusel" aria-labelledby="pd-title">
-      <h1 id="pd-title" class="visually-hidden">Productos Motum por tipo de operación</h1>
+    <section class="pd-banner pd-banner--single" aria-labelledby="pd-title">
+      <h1 id="pd-title" class="visually-hidden">Productos Motum</h1>
       <div class="pd-banner__track">
-        <article class="pd-bslide is-active" data-sector="autotransporte-federal" role="group" aria-roledescription="diapositiva" aria-label="1 de 5: Autotransporte federal de carga">
+        <article class="pd-bslide is-active">
           <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-autotransporte-federal.webp" alt="" fetchpriority="high" />
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="truck"></i>Autotransporte federal de carga</p>
-              <h2 class="pd-bslide__title">Cada kilómetro cuesta. Mídelo todo.</h2>
-              <p class="pd-bslide__lead">Indicadores del motor, video con IA y cada remolque localizado, en una sola plataforma.</p>
-              <ul class="pd-bslide__chips"><li>Motum Telematics</li><li>MaxCam Plus</li><li>Motum Remolque</li></ul>
+              <p class="pd-bslide__eyebrow"><i data-lucide="star"></i>Nuestro producto estrella</p>
+              <h2 class="pd-bslide__title">Motum Telematics</h2>
+              <p class="pd-bslide__lead">Los indicadores del camión, directo de la computadora del motor: combustible, RPM, horas de motor, temperaturas y códigos de falla, para reducir costos y prevenir fallas.</p>
+              <ul class="pd-bslide__chips"><li>Rendimiento</li><li>Seguridad</li><li>Monitoreo</li><li>Mantenimiento</li></ul>
               <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=autotransporte-federal#por-operacion" data-go-sector="autotransporte-federal">Ver la solución <i data-lucide="arrow-right"></i></a>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
+                <button type="button" class="pd-btn pd-btn--light pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar <i data-lucide="arrow-right"></i></button>
+                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="openSpecModal('telematics')">Ficha técnica</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
+            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" />
           </div>
         </article>
-        <article class="pd-bslide" data-sector="reparto" role="group" aria-roledescription="diapositiva" aria-label="2 de 5: Reparto y última milla" aria-hidden="true">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-reparto.webp" alt="" loading="lazy" />
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="package"></i>Reparto y última milla</p>
-              <h2 class="pd-bslide__title">Que cada entrega llegue, y que lo sepas.</h2>
-              <p class="pd-bslide__lead">Rutas, despachos y tiempos en cada parada para que ninguna entrega se quede en el camino.</p>
-              <ul class="pd-bslide__chips"><li>Motum Track</li><li>MotumCam</li></ul>
-              <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=reparto#por-operacion" data-go-sector="reparto" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')" tabindex="-1">Cotizar</button>
-              </div>
-            </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
-          </div>
-        </article>
-        <article class="pd-bslide" data-sector="refrigerado" role="group" aria-roledescription="diapositiva" aria-label="3 de 5: Refrigerado" aria-hidden="true">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-refrigerado.webp" alt="" loading="lazy" />
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="snowflake"></i>Refrigerado</p>
-              <h2 class="pd-bslide__title">La temperatura correcta, de origen a destino.</h2>
-              <p class="pd-bslide__lead">Temperatura, puertas y remolques siempre a la vista, de origen a destino.</p>
-              <ul class="pd-bslide__chips"><li>Sensores y accesorios</li><li>Motum Remolque</li><li>Motum Telematics</li></ul>
-              <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=refrigerado#por-operacion" data-go-sector="refrigerado" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')" tabindex="-1">Cotizar</button>
-              </div>
-            </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
-          </div>
-        </article>
-        <article class="pd-bslide" data-sector="alto-valor" role="group" aria-roledescription="diapositiva" aria-label="4 de 5: Carga de alto valor" aria-hidden="true">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-alto-valor.webp" alt="" loading="lazy" />
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="shield"></i>Carga de alto valor</p>
-              <h2 class="pd-bslide__title">Varias capas de protección para tu carga.</h2>
-              <p class="pd-bslide__lead">Satélite, equipo de respaldo y rastreo oculto para reaccionar a tiempo.</p>
-              <ul class="pd-bslide__chips"><li>Motum Híbrido</li><li>Motum BackUp</li><li>Motum Tag</li></ul>
-              <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=alto-valor#por-operacion" data-go-sector="alto-valor" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')" tabindex="-1">Cotizar</button>
-              </div>
-            </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
-          </div>
-        </article>
-        <article class="pd-bslide" data-sector="flota-mixta" role="group" aria-roledescription="diapositiva" aria-label="5 de 5: Flota mixta o subcontratada" aria-hidden="true">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-flota-mixta.webp" alt="" loading="lazy" />
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="layers"></i>Flota mixta o subcontratada</p>
-              <h2 class="pd-bslide__title">Toda tu operación en una sola pantalla.</h2>
-              <p class="pd-bslide__lead">Equipos de distintos proveedores y unidades de terceros en una sola pantalla.</p>
-              <ul class="pd-bslide__chips"><li>Motum Plug | Clon</li><li>Motum Tag</li><li>Motum Portátil</li></ul>
-              <div class="pd-bslide__actions">
-                <a class="pd-btn pd-btn--light pd-btn--lg" href="?operacion=flota-mixta#por-operacion" data-go-sector="flota-mixta" tabindex="-1">Ver la solución <i data-lucide="arrow-right"></i></a>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')" tabindex="-1">Cotizar</button>
-              </div>
-            </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipo-temporal.webp" alt="" loading="lazy" />
-          </div>
-        </article>
-      </div>
-      <div class="pd-banner__controls">
-        <div class="pd-banner__dots">
-          <button type="button" class="pd-banner__dot is-active" data-slide="0" aria-label="Autotransporte federal de carga" aria-current="true"><span>Autotransporte federal de carga</span></button>
-          <button type="button" class="pd-banner__dot" data-slide="1" aria-label="Reparto y última milla"><span>Reparto y última milla</span></button>
-          <button type="button" class="pd-banner__dot" data-slide="2" aria-label="Refrigerado"><span>Refrigerado</span></button>
-          <button type="button" class="pd-banner__dot" data-slide="3" aria-label="Carga de alto valor"><span>Carga de alto valor</span></button>
-          <button type="button" class="pd-banner__dot" data-slide="4" aria-label="Flota mixta o subcontratada"><span>Flota mixta o subcontratada</span></button>
-        </div>
-        <div class="pd-banner__arrows">
-          <button type="button" class="pd-banner__arrow" data-dir="-1" aria-label="Anterior"><i data-lucide="chevron-left"></i></button>
-          <button type="button" class="pd-banner__arrow" data-dir="1" aria-label="Siguiente"><i data-lucide="chevron-right"></i></button>
-        </div>
       </div>
     </section>
 
@@ -1045,7 +968,7 @@
         if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
     }
-    function play() { if (reduceMotion) { carousel && carousel.classList.add('is-paused'); return; } carousel && carousel.classList.remove('is-paused'); if (!timer) timer = setInterval(() => showSlide(current + 1), 6500); }
+    function play() { if (slides.length < 2) return; if (reduceMotion) { carousel && carousel.classList.add('is-paused'); return; } carousel && carousel.classList.remove('is-paused'); if (!timer) timer = setInterval(() => showSlide(current + 1), 6500); }
     function pause() { clearInterval(timer); timer = null; carousel && carousel.classList.add('is-paused'); }
     if (carousel) {
       dots.forEach(d => d.addEventListener('click', () => { showSlide(+d.dataset.slide); pause(); }));
@@ -1071,6 +994,7 @@
       selectSector(tabFor(fromQuery));
       const idx = slides.findIndex(s => s.dataset.sector === fromQuery);
       if (idx >= 0) showSlide(idx);
+      else requestAnimationFrame(() => document.getElementById('por-operacion').scrollIntoView());
     }
     // Enlaces antiguos con #sector-…
     function sectorFromHash() {

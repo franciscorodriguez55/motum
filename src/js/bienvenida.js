@@ -55,10 +55,7 @@ function construir() {
     <div class="welcome welcome--ania" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc">
       <!-- Obligatoria la primera vez: "Cerrar" solo aparece al actualizar datos ya guardados -->
       <button type="button" class="welcome__skip" data-welcome-close hidden>Cerrar</button>
-      <div class="welcome__brand">
-        <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" />
-      </div>
-      <h2 id="welcome-title" class="welcome__title">Hola, soy Ania</h2>
+      <h2 id="welcome-title" class="welcome__title">Hola, soy <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" /></h2>
       <p id="welcome-desc" class="welcome__desc">El agente neuronal de inteligencia artificial de Motum. Cuéntame de tu operación para mostrarte lo que más te sirve.</p>
       <form class="welcome__form" novalidate>
         <fieldset class="welcome__choice">

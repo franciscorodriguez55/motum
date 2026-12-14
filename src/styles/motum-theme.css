@@ -1006,7 +1006,7 @@ body.welcome-locked .ania-widget { display: none !important; }
 }
 .welcome__skip:hover { color: var(--ania-azul); background: var(--ania-niebla); }
 .welcome__brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
-.welcome__ania-logo { width: 96px; height: auto; }
+.welcome__ania-logo { display: inline-block; height: 1.25em; width: auto; margin-left: 0.12em; vertical-align: -0.2em; }
 .ania-orb {
   position: relative; flex: none;
   width: 46px; height: 46px; border-radius: 50%;
@@ -1015,7 +1015,7 @@ body.welcome-locked .ania-widget { display: none !important; }
   animation: aniaOrb 3.2s ease-in-out infinite;
 }
 @keyframes aniaOrb { 50% { box-shadow: 0 0 0 7px rgba(189, 186, 240, 0.18), 0 0 30px rgba(97, 112, 208, 0.85); } }
-.welcome__title { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ania-medianoche); }
+.welcome__title { margin-top: 0.4rem; font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; color: var(--ania-medianoche); }
 .welcome__desc { margin-top: 0.4rem; font-size: 0.98rem; line-height: 1.55; color: var(--ania-pizarra); }
 .welcome__form { margin-top: 1.5rem; }
 .welcome__choice { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }

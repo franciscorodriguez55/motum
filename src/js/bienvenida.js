@@ -16,7 +16,7 @@ export const ESTADOS = [
 
 // Industrias: las claves coinciden con productos.html?operacion= cuando existe la página
 export const INDUSTRIAS = [
-  { clave: 'largo-recorrido', nombre: 'Carga de largo recorrido' },
+  { clave: 'largo-recorrido', nombre: 'Autotransporte federal de carga' },
   { clave: 'reparto', nombre: 'Reparto y última milla' },
   { clave: 'refrigerado', nombre: 'Refrigerado y cadena de frío' },
   { clave: 'alto-valor', nombre: 'Carga de alto valor' },

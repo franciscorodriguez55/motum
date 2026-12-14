@@ -56,7 +56,6 @@ function construir() {
       <!-- Obligatoria la primera vez: "Cerrar" solo aparece al actualizar datos ya guardados -->
       <button type="button" class="welcome__skip" data-welcome-close hidden>Cerrar</button>
       <div class="welcome__brand">
-        <span class="ania-orb" aria-hidden="true"></span>
         <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" />
       </div>
       <h2 id="welcome-title" class="welcome__title">Hola, soy Ania</h2>

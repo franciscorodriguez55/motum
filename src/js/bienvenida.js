@@ -5,8 +5,6 @@
 // PENDIENTE: enviar el registro al CRM (en guardarPerfil) y enlazar el aviso de privacidad.
 
 const KEY = 'motum-visitante';
-const KEY_OMITIDO = 'motum-bienvenida-omitida';
-const DIAS_PARA_VOLVER_A_PREGUNTAR = 30;
 
 export const ESTADOS = [
   'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua',
@@ -25,16 +23,9 @@ export function leerPerfil() {
 }
 
 function guardarPerfil(perfil) {
-  try { localStorage.setItem(KEY, JSON.stringify(perfil)); localStorage.removeItem(KEY_OMITIDO); } catch { /* sin almacenamiento */ }
+  try { localStorage.setItem(KEY, JSON.stringify(perfil)); } catch { /* sin almacenamiento */ }
   // Punto de integración con el CRM / analítica
   window.dispatchEvent(new CustomEvent('motum:visitante', { detail: perfil }));
-}
-
-function omitidoReciente() {
-  try {
-    const t = Number(localStorage.getItem(KEY_OMITIDO) || 0);
-    return t && Date.now() - t < DIAS_PARA_VOLVER_A_PREGUNTAR * 864e5;
-  } catch { return false; }
 }
 
 const primerNombre = (n) => n.trim().split(/\s+/)[0];
@@ -47,7 +38,8 @@ function construir() {
   dialog.innerHTML = `
     <div class="welcome-scrim"></div>
     <div class="welcome welcome--ania" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-desc">
-      <button type="button" class="welcome__skip" data-welcome-skip>Ahora no</button>
+      <!-- Obligatoria la primera vez: "Cerrar" solo aparece al actualizar datos ya guardados -->
+      <button type="button" class="welcome__skip" data-welcome-close hidden>Cerrar</button>
       <div class="welcome__brand">
         <span class="ania-orb" aria-hidden="true"></span>
         <img class="welcome__ania-logo" src="imagenes/logo-ania.png" alt="Ania" width="84" height="42" />
@@ -135,12 +127,11 @@ function construir() {
     }
   });
 
-  dialog.querySelector('[data-welcome-skip]').addEventListener('click', () => {
-    try { localStorage.setItem(KEY_OMITIDO, String(Date.now())); } catch { /* */ }
-    cerrar();
+  dialog.querySelector('[data-welcome-close]').addEventListener('click', () => {
+    if (leerPerfil()) cerrar();
   });
   dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { dialog.querySelector('[data-welcome-skip]').click(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); if (leerPerfil()) cerrar(); return; }
     if (e.key !== 'Tab') return;
     const f = Array.from(dialog.querySelectorAll('button, input, select')).filter(el => !el.disabled && el.offsetParent !== null);
     if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -156,6 +147,7 @@ export function abrirBienvenida() {
     form.nombre.value = p.nombre; form.empresa.value = p.empresa; form.estado.value = p.estado;
     const r = form.querySelector(`[name="tipo"][value="${p.tipo}"]`); if (r) r.checked = true;
   }
+  dialog.querySelector('[data-welcome-close]').hidden = !p;
   lastFocus = document.activeElement;
   dialog.classList.add('is-open');
   document.body.classList.add('welcome-locked');
@@ -220,7 +212,7 @@ export function initBienvenida() {
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 
   if (esInicio) {
-    if (!perfil && !omitidoReciente()) setTimeout(abrirBienvenida, 700);
+    if (!perfil) setTimeout(abrirBienvenida, 700);
     else if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
   }
   if (esNosotros && perfil && perfil.tipo === 'nuevo' && new URLSearchParams(location.search).has('bienvenida')) {

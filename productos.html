@@ -43,7 +43,8 @@
         <h2 id="operacion-title" class="pd-h2">¿Qué tipo de operación tienes?</h2>
         <p class="pd-lead">Elige la que más se parece a la tuya. Si combinas varias, armamos la solución a la medida.</p>
       </div>
-      <div class="pd-sectors" role="tablist" aria-label="Tipo de operación">
+      <div class="pd-tablist" role="tablist" aria-label="Tipo de operación">
+        <div class="pd-sectors" role="presentation">
         <button type="button" class="pd-sector" role="tab" id="tab-largo-recorrido" aria-controls="sector-largo-recorrido" aria-selected="true">
           <i data-lucide="truck"></i><span><strong>Carga de largo recorrido</strong><small>Tractocamiones, sencillos y fulles</small></span>
         </button>
@@ -59,6 +60,13 @@
         <button type="button" class="pd-sector" role="tab" id="tab-flota-mixta" aria-controls="sector-flota-mixta" aria-selected="false" tabindex="-1">
           <i data-lucide="layers"></i><span><strong>Flota mixta o subcontratada</strong><small>Varios proveedores y viajes spot</small></span>
         </button>
+        </div>
+        <div class="pd-sectors-more" role="presentation">
+          <span class="pd-sectors-more__label">También para</span>
+          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-pasajeros" aria-controls="sector-pasajeros" aria-selected="false" tabindex="-1"><i data-lucide="bus"></i>Pasajeros</button>
+          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-construccion" aria-controls="sector-construccion" aria-selected="false" tabindex="-1"><i data-lucide="hard-hat"></i>Construcción</button>
+          <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-utilitarios" aria-controls="sector-utilitarios" aria-selected="false" tabindex="-1"><i data-lucide="car"></i>Utilitarios</button>
+        </div>
       </div>
       <div class="pd-panel" role="tabpanel" id="sector-largo-recorrido" aria-labelledby="tab-largo-recorrido">
         <div class="pd-panel__intro">
@@ -190,6 +198,84 @@
           </ul>
         </div>
       </div>
+      <div class="pd-panel" role="tabpanel" id="sector-pasajeros" aria-labelledby="tab-pasajeros" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Pasajeros seguros, operadores atentos.</h3>
+          <p class="pd-panel__desc">En transporte de pasajeros, la conducción del operador es tu reputación: cada viaje tiene que llegar bien.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Fatiga y distracción al volante</li>
+            <li>Uso del celular mientras maneja</li>
+            <li>Exceso de velocidad</li>
+            <li>Evidencia ante reclamos y aseguradoras</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=maxcam', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye"></i></span><div><strong>Video con IA en cabina y camino</strong><p>Detecta fatiga, distracciones y uso de celular, y alerta al operador.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('maxcam')">MaxCam Plus <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="radio"></i></span><div><strong>Transmisión en vivo</strong><p>Acompaña al operador durante toda la ruta desde tu centro de monitoreo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="siren"></i></span><div><strong>Botón de pánico</strong><p>Para actuar de inmediato ante una emergencia en cabina.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="gauge"></i></span><div><strong>Velocidad y frenadas bruscas</strong><p>Alertas en tiempo real para corregir hábitos de manejo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-construccion" aria-labelledby="tab-construccion" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Unidades y maquinaria bajo control, en cada obra.</h3>
+          <p class="pd-panel__desc">Entre obras, patios y caminos de terracería, tus unidades y equipos cambian de lugar todo el tiempo.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Maquinaria y equipos que cambian de obra</li>
+            <li>Robo de activos en obra o en patio</li>
+            <li>Uso de unidades fuera de horario</li>
+            <li>Mantenimiento que se pasa de fecha</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo de unidades</strong><p>Ubicación en tiempo real de camiones ligeros y pesados.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Maquinaria y activos sin instalación</strong><p>Equipo portátil con imanes, recargable e intercambiable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye-off"></i></span><div><strong>Rastreador oculto</strong><p>Plan B contra robo, sin cables ni SIM.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('spot')">Motum Spot Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento a tiempo</strong><p>Por kilometraje virtual o por tiempo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pd-panel" role="tabpanel" id="sector-utilitarios" aria-labelledby="tab-utilitarios" hidden>
+        <div class="pd-panel__intro">
+          <h3 class="pd-panel__title">Control simple para tus vehículos de servicio.</h3>
+          <p class="pd-panel__desc">Para camionetas y vehículos utilitarios: saber dónde están, que se usen bien y que estén al día.</p>
+          <p class="pd-panel__label">Lo que te preocupa</p>
+          <ul class="pd-pains">
+            <li>Uso del vehículo fuera de horario o de zona</li>
+            <li>Recorridos innecesarios que gastan gasolina</li>
+            <li>Mantenimiento olvidado</li>
+            <li>Manejo riesgoso del conductor</li>
+          </ul>
+          <div class="pd-panel__actions">
+            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar esta solución</button>
+            <a href="soluciones.html#solicitar-demo" class="pd-btn pd-btn--link">Hablar con un especialista <i data-lucide="arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="pd-panel__kit">
+          <p class="pd-panel__label">Tu solución incluye</p>
+          <ul class="pd-kit">
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo simple y confiable</strong><p>Ubicación en tiempo real y reportes automáticos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="bell"></i></span><div><strong>Movimientos no autorizados</strong><p>Alertas al entrar o salir de zonas, exceso de velocidad o desconexión.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento por kilometraje</strong><p>Kilometraje virtual o por tiempo para no olvidar ningún servicio.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
+            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="video"></i></span><div><strong>Cámara con IA</strong><p>Video de camino y cabina, con conexión OBD-II para utilitarios.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="pd-section pd-section--soft" id="por-necesidad" aria-labelledby="necesidad-title">
@@ -215,7 +301,7 @@
       <div class="pd-catalog">
         <article class="pd-item" id="card-core">
           <div class="pd-item__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="Motum Telematics" loading="lazy" /></div>
-          <span class="pd-tag">Telemetría de motor · Core</span>
+          <span class="pd-tag">Telemetría de motor</span>
           <h3 class="pd-item__title">Motum Telematics</h3>
           <p class="pd-item__desc">Los indicadores del camión, directo de la computadora del motor.</p>
           <div class="pd-item__actions">
@@ -344,7 +430,7 @@
       <button class="modal-close-btn" onclick="closeSpecModal()" aria-label="Cerrar"><i data-lucide="x"></i></button>
       <div class="spec-modal__media"><img src="/imagenes/productos/equipo-temporal.webp" alt="" /></div>
       <span class="pd-tag" id="modal-tag">Especificaciones</span>
-      <h3 id="modal-title" class="spec-modal__title">GPS Core</h3>
+      <h3 id="modal-title" class="spec-modal__title">Motum Telematics</h3>
       <p id="modal-desc" class="spec-modal__desc"></p>
       <ul class="spec-list-modal" id="modal-specs"></ul>
       <div class="spec-modal__actions">
@@ -359,7 +445,7 @@
   <script>
     const specsData = {
   "telematics": {
-    "tag": "Telemetría de motor · Core",
+    "tag": "Telemetría de motor",
     "title": "Motum Telematics",
     "desc": "Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.",
     "specs": [

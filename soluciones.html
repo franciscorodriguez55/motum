@@ -82,7 +82,7 @@
 
     .apps-track {
       display: flex;
-      gap: 1.25rem;
+      gap: 1rem;
       overflow-x: auto;
       scroll-behavior: smooth;
       scrollbar-width: none;
@@ -92,9 +92,9 @@
     .apps-track::-webkit-scrollbar { display: none; }
 
     .play-app-card {
-      flex: 0 0 min(385px, 85vw);
+      flex: 1 0 min(290px, 80vw);
       background: #FFFFFF;
-      border-radius: 24px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
       display: flex;
@@ -104,27 +104,28 @@
     }
     .play-app-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 47, 95, 0.12); }
 
-    .play-banner { height: 175px; padding: 1.35rem; display: flex; align-items: center; justify-content: center; gap: 0.95rem; position: relative; }
-    .play-banner-tile { width: 64px; height: 64px; border-radius: 16px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; font-weight: 800; font-style: italic; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); flex-shrink: 0; }
-    .play-banner-wordmark { color: #FFFFFF; font-size: clamp(1.15rem, 2vw, 1.35rem); font-weight: 800; font-style: italic; line-height: 1.08; text-transform: uppercase; letter-spacing: 0.01em; }
+    .play-banner { height: 120px; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.95rem; position: relative; }
+    .play-banner-tile { width: 50px; height: 50px; border-radius: 13px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; font-style: italic; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); flex-shrink: 0; }
+    .play-banner-wordmark { color: #FFFFFF; font-size: 1.05rem; font-weight: 800; font-style: italic; line-height: 1.08; text-transform: uppercase; letter-spacing: 0.01em; }
 
-    .play-card-body { padding: 1.35rem 1.45rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-    .play-meta-row { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
-    .play-mini-tile { width: 48px; height: 48px; border-radius: 13px; background: #F4F5F7; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800; font-style: italic; flex-shrink: 0; }
-    .play-app-name { font-size: 1.12rem; font-weight: 700; color: #1D1D1F; margin: 0; line-height: 1.2; }
-    .play-dev-sub { font-size: 0.75rem; color: #64748B; display: block; margin-top: 0.15rem; }
-    .play-app-desc { font-size: 0.85rem; color: #34405C; line-height: 1.52; margin-bottom: 1.1rem; }
+    .play-card-body { padding: 1.1rem 1.15rem 1.15rem; display: flex; flex-direction: column; flex: 1; }
+    .play-meta-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.75rem; }
+    .play-mini-tile { width: 40px; height: 40px; border-radius: 11px; background: #F4F5F7; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; font-style: italic; flex-shrink: 0; }
+    .play-app-name { font-size: 1rem; font-weight: 700; color: #1D1D1F; margin: 0; line-height: 1.2; }
+    .play-dev-sub { font-size: 0.72rem; color: #64748B; display: block; margin-top: 0.15rem; }
+    .play-app-desc { font-size: 0.82rem; color: #34405C; line-height: 1.5; margin-bottom: 0.85rem; }
 
-    .play-features { list-style: none; padding: 0; margin: 0 0 1.35rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.81rem; color: #1E293B; }
+    .play-features { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.78rem; color: #1E293B; }
     .play-features li { display: flex; align-items: flex-start; gap: 0.5rem; }
     .play-features i { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; }
 
-    .play-actions { margin-top: auto; padding-top: 1rem; border-top: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; }
-    .btn-playstore { background: #1D1D1F; color: #FFFFFF; text-decoration: none; padding: 0.55rem 1rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; transition: background 0.2s ease, transform 0.15s ease; }
+    .play-actions { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .btn-playstore { flex-shrink: 0; white-space: nowrap; background: #1D1D1F; color: #FFFFFF; text-decoration: none; padding: 0.5rem 0.85rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; transition: background 0.2s ease, transform 0.15s ease; }
     .btn-playstore:hover { background: #000000; transform: translateY(-1px); }
-    .btn-demo-text { background: transparent; border: none; color: var(--azul-motum); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0.4rem 0.5rem; }
+    .btn-demo-text { background: transparent; border: none; color: var(--azul-motum); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0.4rem 0.2rem; white-space: nowrap; }
     .btn-demo-text:hover { text-decoration: underline; }
 
+    .shelf-bottom-controls[hidden] { display: none; }
     .shelf-bottom-controls { margin-top: 0.4rem; display: flex; justify-content: flex-end; align-items: center; gap: 0.85rem; }
     .shelf-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: #D9D9DE; border: none; color: #515154; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease; }
     .shelf-circle-btn:hover:not(:disabled) { background: #C7C7CC; color: #1D1D1F; transform: scale(1.04); }
@@ -269,6 +270,33 @@
             </div>
           </div>
         </article>
+
+        <article class="play-app-card" id="card-app-supervisor">
+          <!-- PENDIENTE: confirmar descripción y funciones de Motum Supervisor -->
+          <div class="play-banner" style="background: linear-gradient(145deg, #FF5252 0%, #D9434F 100%);">
+            <div class="play-banner-tile" style="color:#E53946;">Sv</div>
+            <div class="play-banner-wordmark">MOTUM<br>SUPERVISOR</div>
+          </div>
+          <div class="play-card-body">
+            <div class="play-meta-row">
+              <div class="play-mini-tile" style="color:#E53946;">Sv</div>
+              <div>
+                <h3 class="play-app-name">Motum Supervisor</h3>
+                <span class="play-dev-sub">Tecnomotum • Supervisión en Campo</span>
+              </div>
+            </div>
+            <p class="play-app-desc">La operación de tu zona en el celular del supervisor: unidades, operadores y eventos para actuar en campo sin depender del escritorio.</p>
+            <ul class="play-features">
+              <li><i data-lucide="check-circle-2" style="color:#E53946;"></i> Estatus de las unidades y operadores a tu cargo</li>
+              <li><i data-lucide="check-circle-2" style="color:#E53946;"></i> Alertas y eventos relevantes de tu operación</li>
+              <li><i data-lucide="check-circle-2" style="color:#E53946;"></i> Seguimiento de incidencias desde campo</li>
+            </ul>
+            <div class="play-actions">
+              <a href="https://play.google.com/store/search?q=Motum%20Supervisor%20Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
+              <button class="btn-demo-text" style="color:#D9434F;" onclick="selectSolutionOption('Demo App Motum Supervisor')">Solicitar acceso →</button>
+            </div>
+          </div>
+        </article>
       </div>
 
       <div class="motum-container shelf-bottom-controls">
@@ -320,6 +348,7 @@
             <option value="Demo App Motum Manager">App: Motum Manager (Mn)</option>
             <option value="Demo App Motum Monitor">App: Motum Monitor (Mt)</option>
             <option value="Demo App Motum Driver">App: Motum Driver (Dv)</option>
+            <option value="Demo App Motum Supervisor">App: Motum Supervisor (Sv)</option>
             <option value="Web Service Genérico">Integración: Web Service Genérico</option>
             <option value="Diseño de Web Service a la Medida">Integración: Diseño de Web Service a la Medida</option>
             <option value="Integración ERP / TMS / 3PL">Integración: ERP / TMS / Torre 3PL</option>
@@ -348,6 +377,8 @@
       if (!track || !prevBtn || !nextBtn) return;
       prevBtn.disabled = track.scrollLeft <= 5;
       nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
+      // Sin nada que desplazar, las flechas no se muestran
+      prevBtn.parentElement.hidden = track.scrollWidth <= track.clientWidth + 5;
     }
     function scrollToApp(cardId) {
       const card = document.getElementById(cardId);

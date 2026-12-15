@@ -17,6 +17,7 @@ export default defineConfig({
         socios: resolve(__dirname, 'socios.html'),
         productos: resolve(__dirname, 'productos.html'),
         soluciones: resolve(__dirname, 'soluciones.html'),
+        enlaceFreightliner: resolve(__dirname, 'enlace-freightliner.html'),
         casosExito: resolve(__dirname, 'casos-exito.html'),
         blog: resolve(__dirname, 'blog.html'),
         articulo: resolve(__dirname, 'articulo.html'),

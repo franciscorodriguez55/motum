@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Enlace Freightliner</title>
+  <meta name="description" content="Enlace Freightliner nace de la alianza entre Freightliner y Motum: plataforma de conectividad para flotas, con integración de fábrica y su propio Academy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <style>
+    body { background: #F5F5F7; }
+
+    /* Portada */
+    .efl-hero {
+      background: var(--grad-profundo);
+      color: #FFFFFF;
+      border-radius: 28px;
+      margin-top: clamp(1.25rem, 3vw, 2rem);
+      padding: clamp(1.75rem, 4.5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+    .efl-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--celeste);
+      margin-bottom: 1rem;
+    }
+    .efl-title {
+      font-family: var(--font-titulos);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+    .efl-title span { color: var(--celeste); }
+    .efl-lead { font-size: clamp(0.95rem, 1.3vw, 1.08rem); line-height: 1.6; color: rgba(242, 246, 251, 0.88); max-width: 60ch; margin: 0 0 1.5rem; }
+    .efl-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .efl-btn-light {
+      background: #FFFFFF; color: var(--marino); border: none;
+      padding: 0.75rem 1.45rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .efl-btn-light:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25); }
+    .efl-btn-ghost {
+      background: transparent; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.75rem 1.35rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .efl-btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #FFFFFF; }
+    .efl-btn-light i, .efl-btn-ghost i { width: 16px; height: 16px; }
+
+    .efl-hero-aside {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: grid; gap: 1.1rem;
+    }
+    .efl-lockup { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-titulos); font-weight: 700; font-size: 1.15rem; }
+    .efl-lockup .efl-x { color: var(--celeste); font-weight: 400; }
+    .efl-kpi strong { display: block; font-family: var(--font-titulos); font-size: 2rem; line-height: 1; margin-bottom: 0.25rem; }
+    .efl-kpi span { font-size: 0.82rem; color: rgba(242, 246, 251, 0.8); line-height: 1.4; }
+    .efl-kpi + .efl-kpi { padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+    /* Secciones */
+    .efl-section { padding-block: clamp(2rem, 4vw, 3.25rem) 0; }
+    .efl-h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--deep-blue-motum); margin: 0 0 0.6rem; }
+    .efl-h2 span { color: #6E6E73; font-weight: 600; }
+    .efl-sub { max-width: 68ch; font-size: 0.98rem; line-height: 1.6; color: var(--text-muted); margin: 0 0 1.6rem; }
+
+    .efl-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+    @media (max-width: 960px) { .efl-hero { grid-template-columns: 1fr; } .efl-grid-3 { grid-template-columns: 1fr; } }
+
+    .efl-card { background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .efl-card-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 86, 184, 0.09); color: var(--azul-motum); display: inline-flex; align-items: center; justify-content: center; }
+    .efl-card-icon i { width: 22px; height: 22px; }
+    .efl-card h3 { font-size: 1.05rem; color: var(--deep-blue-motum); margin: 0.35rem 0 0; }
+    .efl-card p { font-size: 0.88rem; line-height: 1.55; color: var(--text-body); margin: 0; }
+    .efl-tag { align-self: flex-start; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--azul-motum); background: rgba(0, 86, 184, 0.08); padding: 0.25rem 0.65rem; border-radius: 999px; }
+
+    /* Academy */
+    .efl-academy {
+      background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 24px;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center;
+    }
+    @media (max-width: 880px) { .efl-academy { grid-template-columns: 1fr; } }
+    .efl-academy ul { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: 0.6rem; }
+    .efl-academy li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; color: var(--text-body); }
+    .efl-academy li i { width: 18px; height: 18px; color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
+    .efl-access { background: var(--niebla-motum); border: 1px solid var(--border-light); border-radius: 18px; padding: 1.35rem; display: grid; gap: 0.75rem; }
+    .efl-access h3 { margin: 0; font-size: 0.95rem; color: var(--deep-blue-motum); }
+    .efl-access p { margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    .efl-access a { justify-content: center; }
+    .efl-note { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; margin: 1rem 0 0; }
+
+    /* Cierre */
+    .efl-cta { background: var(--marino); color: #FFFFFF; border-radius: 24px; padding: clamp(1.5rem, 3.5vw, 2.5rem); display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-block: clamp(2rem, 4vw, 3rem) 3.5rem; }
+    .efl-cta h2 { margin: 0 0 0.4rem; font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
+    .efl-cta p { margin: 0; max-width: 56ch; font-size: 0.92rem; line-height: 1.55; color: rgba(242, 246, 251, 0.85); }
+  </style>
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main id="contenido">
+    <section class="motum-container">
+      <div class="efl-hero">
+        <div>
+          <p class="efl-eyebrow"><i data-lucide="handshake" style="width:16px; height:16px;"></i> Alianza Freightliner × Motum</p>
+          <h1 class="efl-title">Enlace Freightliner. <span>La plataforma que nace de la alianza entre Freightliner y Motum.</span></h1>
+          <p class="efl-lead">Conectividad para flotas Freightliner, desde la fábrica y con la tecnología de Motum. Una plataforma con su propio acceso y su propio Academy para que tu equipo la use desde el primer día.</p>
+          <div class="efl-actions">
+            <a class="efl-btn-light" href="https://www.enlacefl.com/#/login" target="_blank" rel="noopener noreferrer">Ingresar a Enlace Freightliner <i data-lucide="arrow-up-right"></i></a>
+            <a class="efl-btn-ghost" href="https://academy.enlacefl.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i> Academy Enlace</a>
+            <a class="efl-btn-ghost" href="soluciones.html#solicitar-demo">Hablar con un ejecutivo</a>
+          </div>
+        </div>
+        <aside class="efl-hero-aside" aria-label="Datos de la alianza">
+          <div class="efl-lockup"><span>Freightliner</span><span class="efl-x">×</span><span>Motum</span></div>
+          <div class="efl-kpi"><strong>Desde 2015</strong><span>Aliados estratégicos en conectividad para el portafolio de Daimler Trucks®.</span></div>
+          <div class="efl-kpi"><strong>3 años</strong><span>de conectividad TecnoMotum® incluida en cada Cascadia® producido para México.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="motum-container efl-section" id="como-se-conecta">
+      <h2 class="efl-h2">Cómo se conecta tu flota. <span>Tres caminos, una sola vista.</span></h2>
+      <p class="efl-sub">Si tus unidades son Freightliner, la conectividad ya viene de planta. Si combinas marcas o equipos de distintos proveedores, Enlace y Motum Telematics se conectan entre sí para que veas todo en un solo lugar.</p>
+      <div class="efl-grid-3">
+        <article class="efl-card" id="integracion-fabrica">
+          <span class="efl-card-icon"><i data-lucide="truck"></i></span>
+          <span class="efl-tag">De fábrica</span>
+          <h3>Integración de fábrica</h3>
+          <p>Conectividad nativa en unidades Cascadia® y M2, sin intervenir arneses. Visibilidad desde la entrega de la unidad nueva.</p>
+        </article>
+        <article class="efl-card" id="plug">
+          <span class="efl-card-icon"><i data-lucide="plug"></i></span>
+          <span class="efl-tag">Flotas mixtas</span>
+          <h3>Motum Plug</h3>
+          <p>Unidades con equipo de terceros que reportan en Enlace o en Telematics, para no duplicar sistemas ni perder información.</p>
+        </article>
+        <article class="efl-card" id="clon">
+          <span class="efl-card-icon"><i data-lucide="copy"></i></span>
+          <span class="efl-tag">Flotas mixtas</span>
+          <h3>Motum Clon</h3>
+          <p>Equipo Motum que reporta en Enlace Freightliner, o equipo Enlace que reporta en Telematics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="motum-container efl-section" id="academy">
+      <div class="efl-academy">
+        <div>
+          <div class="eyebrow-pill"><i data-lucide="graduation-cap" style="width:14px; height:14px;"></i> Academy Enlace</div>
+          <h2 class="efl-h2">Su propio Academy. <span>Para que tu equipo domine la plataforma.</span></h2>
+          <p class="efl-sub">Enlace Freightliner tiene su propio Academy, separado del Motum Academy de Telematics, con la capacitación de esta plataforma.</p>
+          <ul>
+            <li><i data-lucide="check-circle-2"></i> Capacitación dedicada a Enlace Freightliner.</li>
+            <li><i data-lucide="check-circle-2"></i> Pensado para operadores, monitoristas y administradores de flota.</li>
+            <li><i data-lucide="check-circle-2"></i> Aparte del Academy de Motum Telematics.</li>
+          </ul>
+          <div class="efl-actions">
+            <a class="btn-primary" href="https://academy.enlacefl.com/" target="_blank" rel="noopener noreferrer">Ir al Academy Enlace <i data-lucide="arrow-up-right" style="width:16px; height:16px;"></i></a>
+          </div>
+        </div>
+        <div class="efl-access">
+          <h3>Accesos</h3>
+          <p>Cada plataforma tiene su propio ingreso.</p>
+          <a class="btn-primary" href="https://www.enlacefl.com/#/login" target="_blank" rel="noopener noreferrer">Plataforma Enlace Freightliner <i data-lucide="arrow-up-right" style="width:16px; height:16px;"></i></a>
+          <a class="btn-secondary" href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer">Motum Telematics <i data-lucide="arrow-up-right" style="width:16px; height:16px;"></i></a>
+          <a class="btn-secondary" href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer">Motum Academy <i data-lucide="arrow-up-right" style="width:16px; height:16px;"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="motum-container">
+      <div class="efl-cta">
+        <div>
+          <h2>¿Tu flota es Freightliner, o mezclas marcas?</h2>
+          <p>Cuéntanos tus unidades y tu ejecutivo comercial te propone la mejor forma de conectarlas.</p>
+        </div>
+        <div class="efl-actions">
+          <a class="efl-btn-light" href="soluciones.html#solicitar-demo">Hablar con un ejecutivo <i data-lucide="arrow-right"></i></a>
+          <a class="efl-btn-ghost" href="productos.html#equipos">Ver equipos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

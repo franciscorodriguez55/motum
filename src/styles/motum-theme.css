@@ -482,6 +482,10 @@ img, svg, video, canvas {
   text-transform: uppercase;
   color: var(--celeste);
 }
+.mega-feature--enlace {
+  background: linear-gradient(160deg, #0056B8 0%, #003C82 55%, #081E43 100%);
+  border: 1px solid rgba(166, 219, 255, 0.3);
+}
 .mega-feature--ania .mega-feature__eyebrow { color: var(--ania-lavanda); }
 .mega-feature--ania .mega-feature__cta { color: var(--ania-lavanda); }
 .mega-feature__title { font-family: var(--font-titulos); font-size: 1.2rem; font-weight: 700; line-height: 1.25; }

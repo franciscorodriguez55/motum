@@ -180,6 +180,23 @@
 }
 .hp-metric__label { font-size: 0.86rem; color: rgba(242, 246, 251, 0.75); }
 
+/* ============ ENLACE FREIGHTLINER (franja) ============ */
+.hp-enlace { padding: clamp(2rem, 4vw, 3rem) var(--gutter-x) 0; }
+.hp-enlace__in {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center;
+  background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 24px;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem); box-shadow: var(--shadow-card);
+}
+.hp-enlace__eyebrow { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--azul-motum); }
+.hp-enlace__title { font-family: var(--font-titulos); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); margin: 0.5rem 0 0.75rem; }
+.hp-enlace__text { font-size: 0.98rem; line-height: 1.6; color: var(--text-muted); max-width: 56ch; margin: 0 0 1.4rem; }
+.hp-enlace__actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.hp-enlace__kpis { display: grid; gap: 1rem; background: var(--bg-soft); border-radius: 18px; padding: 1.4rem; }
+.hp-enlace__kpi strong { display: block; font-family: var(--font-titulos); font-size: 2.2rem; line-height: 1; color: var(--azul-motum); }
+.hp-enlace__kpi span { display: block; margin-top: 0.3rem; font-size: 0.84rem; line-height: 1.4; color: var(--text-muted); }
+.hp-enlace__kpi + .hp-enlace__kpi { padding-top: 1rem; border-top: 1px solid var(--border-light); }
+@media (max-width: 860px) { .hp-enlace__in { grid-template-columns: 1fr; } }
+
 /* ============ SOCIOS ============ */
 .hp-partners {
   display: grid;

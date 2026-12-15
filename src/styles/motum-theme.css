@@ -452,6 +452,7 @@ img, svg, video, canvas {
   place-items: center;
 }
 .mega-icon svg { width: 18px; height: 18px; }
+.mega-icon img { width: 27px; height: 27px; object-fit: contain; display: block; }
 .ext-icon { width: 13px !important; height: 13px !important; color: var(--text-muted); }
 .mega-link--all {
   margin-top: 0.5rem;

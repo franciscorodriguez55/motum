@@ -1,6 +1,6 @@
 import { createIcons, icons } from 'lucide';
 import initAniaWidget from './ania-widget.js';
-import { resolverRespuestaAnia } from '../data/ania-preguntas.js';
+import { enviarAAnia, SALUDO_ANIA } from './ania-client.js';
 import { initCart } from './cart.js';
 import { initParallax } from './parallax.js';
 import { initBienvenida } from './bienvenida.js';
@@ -192,16 +192,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Inicializa el widget de Ania con respuestas locales de prueba
   initCart();
   initParallax();
   initRiesgos();
   initBienvenida();
 
+  // ANIA comercial: conversa con el servicio de ANIA (Gemini) y canaliza prospectos al ejecutivo
   initAniaWidget({
-    greeting:
-      'Hola, soy Ania de Motum. Pruébame con preguntas como: "¿Dónde está la unidad XF5230?", "¿Hay robos en Celaya?" o "Show me units without position."',
-    onSendMessage: (text, api) => resolverRespuestaAnia(text, api)
+    greeting: SALUDO_ANIA,
+    onSendMessage: (text) => enviarAAnia(text)
   });
 
   refreshIcons();

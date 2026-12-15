@@ -21,7 +21,6 @@ export const INDUSTRIAS = [
   { clave: 'refrigerado', nombre: 'Refrigerado y cadena de frío' },
   { clave: 'alto-valor', nombre: 'Carga de alto valor' },
   { clave: 'flota-mixta', nombre: 'Flota mixta o subcontratada' },
-  { clave: 'pasajeros', nombre: 'Transporte de pasajeros' },
   { clave: 'construccion', nombre: 'Construcción' },
   { clave: 'utilitarios', nombre: 'Utilitarios y servicios' },
   { clave: 'otra', nombre: 'Otra industria' }
@@ -33,6 +32,7 @@ export function leerPerfil() {
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (p && p.industria === 'largo-recorrido') p.industria = 'autotransporte-federal'; // perfiles guardados antes
+    if (p && p.industria === 'pasajeros') p.industria = 'otra'; // opción retirada; perfiles guardados antes
     if (p && (p.tipo === 'nuevo' || p.tipo === 'cliente') && p.industria && p.estado) return p;
   } catch { /* sin datos */ }
   return null;

@@ -30,6 +30,15 @@
     }
     .apps-hero-title span { color: #6E6E73; font-weight: 600; }
 
+    .efl-banner-wrap { padding-block: 0 0.75rem; }
+    .efl-banner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; text-decoration: none; color: #FFFFFF; border-radius: 22px; padding: clamp(1.1rem, 2.6vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem); background: linear-gradient(160deg, #0056B8 0%, #003C82 55%, #081E43 100%); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .efl-banner:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(8, 30, 67, 0.22); }
+    .efl-banner__text { display: grid; gap: 0.3rem; max-width: 62ch; }
+    .efl-banner__eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--celeste); }
+    .efl-banner__title { font-family: var(--font-titulos); font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.2; }
+    .efl-banner__desc { font-size: 0.9rem; line-height: 1.5; color: rgba(242, 246, 251, 0.88); }
+    .efl-banner__cta { display: inline-flex; align-items: center; gap: 0.4rem; background: #FFFFFF; color: var(--marino); padding: 0.7rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: 0.86rem; white-space: nowrap; }
+
     .apps-dock-wrapper { padding-block: 0.5rem 2rem; }
     .apps-menu-strip { display: flex; align-items: center; gap: 1.15rem; overflow-x: auto; scrollbar-width: none; padding: 0.5rem 0; }
     .apps-menu-strip::-webkit-scrollbar { display: none; }
@@ -158,9 +167,20 @@
         Soluciones MOTUM. <span>Ecosistema de aplicaciones móviles para cada área de tu flota.</span>
       </h1>
 
-      <a href="https://play.google.com/store/search?q=Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+      <a href="https://play.google.com/store/search?q=Motum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-secondary">
         <i data-lucide="smartphone" style="width:16px; height:16px; color:var(--azul-motum);"></i>
         Ver catálogo en Google Play →
+      </a>
+    </section>
+
+    <section class="motum-container efl-banner-wrap" aria-label="Enlace Freightliner">
+      <a class="efl-banner" href="enlace-freightliner.html">
+        <div class="efl-banner__text">
+          <span class="efl-banner__eyebrow">Alianza Freightliner × Motum</span>
+          <strong class="efl-banner__title">Enlace Freightliner</strong>
+          <span class="efl-banner__desc">La plataforma que nace de la alianza entre Freightliner y Motum, con integración de fábrica y su propio Academy.</span>
+        </div>
+        <span class="efl-banner__cta">Conocer Enlace <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></span>
       </a>
     </section>
 
@@ -203,7 +223,7 @@
               <div class="play-mini-tile" style="color:#0057E7;">Mn</div>
               <div>
                 <h3 class="play-app-name">Motum Manager</h3>
-                <span class="play-dev-sub">Tecnomotum • Dirección y Gerencia</span>
+                <span class="play-dev-sub">Motum • Dirección y Gerencia</span>
               </div>
             </div>
             <p class="play-app-desc">Visibilidad ejecutiva de toda tu flota desde tu dispositivo móvil: indicadores de disponibilidad, consumo de combustible y alertas prioritarias filtradas por Ania.</p>
@@ -213,7 +233,7 @@
               <li><i data-lucide="check-circle-2" style="color:#0057E7;"></i> Notificaciones críticas en tiempo real sin ruido operativo</li>
             </ul>
             <div class="play-actions">
-              <a href="https://play.google.com/store/search?q=Motum%20Manager%20Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
+              <a href="https://play.google.com/store/search?q=Motum%20Manager&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
               <button class="btn-demo-text" onclick="selectSolutionOption('Demo App Motum Manager')">Solicitar acceso →</button>
             </div>
           </div>
@@ -229,7 +249,7 @@
               <div class="play-mini-tile" style="color:#149B7E;">Mt</div>
               <div>
                 <h3 class="play-app-name">Motum Monitor</h3>
-                <span class="play-dev-sub">Tecnomotum • Monitoreo y Supervisión</span>
+                <span class="play-dev-sub">Motum • Monitoreo y Supervisión</span>
               </div>
             </div>
             <p class="play-app-desc">Seguimiento operativo continuo para monitoristas y supervisores de tráfico: rastreo en mapa, atención de eventos de seguridad y control de rutas en campo.</p>
@@ -239,7 +259,7 @@
               <li><i data-lucide="check-circle-2" style="color:#149B7E;"></i> Bitácora operativa y seguimiento de incidencias 24/7</li>
             </ul>
             <div class="play-actions">
-              <a href="https://play.google.com/store/search?q=Motum%20Monitor%20Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
+              <a href="https://play.google.com/store/search?q=Motum%20Monitor&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
               <button class="btn-demo-text" style="color:#149B7E;" onclick="selectSolutionOption('Demo App Motum Monitor')">Solicitar acceso →</button>
             </div>
           </div>
@@ -255,7 +275,7 @@
               <div class="play-mini-tile" style="color:#14B82A;">Dv</div>
               <div>
                 <h3 class="play-app-name">Motum Driver</h3>
-                <span class="play-dev-sub">Tecnomotum • Operadores en Ruta</span>
+                <span class="play-dev-sub">Motum • Operadores en Ruta</span>
               </div>
             </div>
             <p class="play-app-desc">El copiloto móvil del operador en carretera: simplifica el registro de su jornada, guía sus rutas autorizadas y fortalece hábitos de conducción segura.</p>
@@ -265,7 +285,7 @@
               <li><i data-lucide="check-circle-2" style="color:#14B82A;"></i> Retroalimentación de hábitos de manejo y ahorro</li>
             </ul>
             <div class="play-actions">
-              <a href="https://play.google.com/store/search?q=Motum%20Driver%20Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
+              <a href="https://play.google.com/store/search?q=Motum%20Driver&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
               <button class="btn-demo-text" style="color:#109E24;" onclick="selectSolutionOption('Demo App Motum Driver')">Solicitar acceso →</button>
             </div>
           </div>
@@ -282,7 +302,7 @@
               <div class="play-mini-tile" style="color:#E53946;">Sv</div>
               <div>
                 <h3 class="play-app-name">Motum Supervisor</h3>
-                <span class="play-dev-sub">Tecnomotum • Supervisión en Campo</span>
+                <span class="play-dev-sub">Motum • Supervisión en Campo</span>
               </div>
             </div>
             <p class="play-app-desc">La operación de tu zona en el celular del supervisor: unidades, operadores y eventos para actuar en campo sin depender del escritorio.</p>
@@ -292,7 +312,7 @@
               <li><i data-lucide="check-circle-2" style="color:#E53946;"></i> Seguimiento de incidencias desde campo</li>
             </ul>
             <div class="play-actions">
-              <a href="https://play.google.com/store/search?q=Motum%20Supervisor%20Tecnomotum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
+              <a href="https://play.google.com/store/search?q=Motum%20Supervisor&c=apps" target="_blank" rel="noopener noreferrer" class="btn-playstore"><i data-lucide="download" style="width:14px; height:14px;"></i> Google Play</a>
               <button class="btn-demo-text" style="color:#D9434F;" onclick="selectSolutionOption('Demo App Motum Supervisor')">Solicitar acceso →</button>
             </div>
           </div>
@@ -330,7 +350,7 @@
           </div>
           <div class="compact-tech-card" id="oem-freightliner">
             <div><i data-lucide="truck" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Enlace Freightliner OEM</h4><p>Integración nativa de fábrica (Motum Plug / Clon) en unidades Cascadia y M2 sin intervenir arneses.</p></div>
-            <button class="link-subtle" onclick="selectSolutionOption('Enlace Freightliner OEM')">Solicitar licencias →</button>
+            <a class="link-subtle" href="enlace-freightliner.html#integracion-fabrica">Conocer Enlace Freightliner →</a>
           </div>
         </div>
       </section>

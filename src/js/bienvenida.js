@@ -233,13 +233,28 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
   if (window.refreshIcons) window.refreshIcons();
 }
 
-// Desplegable de Soporte en la barra: se cierra con Escape, al elegir una opción o al salir de él
+// Desplegable de Soporte en la barra: con mouse se abre al pasar por encima; con toque o teclado, al activarlo.
+// Se cierra con Escape, al elegir una opción o al salir de él.
 function activarSoporteBarra(bar) {
   const caja = bar.querySelector('.client-support');
   const btn = caja.querySelector('.client-support__btn');
   const menu = caja.querySelector('.client-support__menu');
   const abrir = (si) => { menu.hidden = !si; btn.setAttribute('aria-expanded', String(si)); };
-  btn.addEventListener('click', () => abrir(menu.hidden));
+  let espera, conMouse = false;
+  caja.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    conMouse = true;
+    clearTimeout(espera);
+    abrir(true);
+  });
+  caja.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    conMouse = false;
+    clearTimeout(espera);
+    espera = setTimeout(() => abrir(false), 250); // margen para llegar del botón a las opciones
+  });
+  // Con el mouse encima ya está abierto: el clic no lo cierra (detail 0 = activado con teclado)
+  btn.addEventListener('click', (e) => abrir((conMouse && e.detail > 0) || menu.hidden));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
   caja.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.hidden) { abrir(false); btn.focus(); }

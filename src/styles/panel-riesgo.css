@@ -98,7 +98,7 @@
 .pr-rec > p:first-child { font-size: 0.76rem; font-weight: 600; color: var(--ania-profundo); }
 .pr-rec .ania-dot { display: inline-block; margin-right: 0.5rem; vertical-align: 1px; }
 .pr-rec__ahorro { margin-top: 0.35rem; font-weight: 600; }
-.pr-tarea__pie { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.82rem; }
+.pr-tarea__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.75rem; font-size: 0.82rem; }
 .pr-tarea__pie .pr-btn { margin-left: auto; white-space: nowrap; min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.79rem !important; }
 
 .pr-mapa { position: relative; overflow: hidden; border: 1px solid var(--border-light); border-radius: 16px; background: #DFE8F2; scroll-margin-top: 1rem; }

@@ -388,3 +388,80 @@
   .cim-figures dt { font-size: 0.82rem; }
   .cim-grafica__barras { height: 200px; }
 }
+
+/* ================================================================= */
+/* SERVICIO TÉCNICO                                                   */
+/* ================================================================= */
+.csm-hero--st { --portada: url('/imagenes/soporte/st-portada.webp'); }
+@media (min-width: 1081px) {
+  .csm-hero--st { background: linear-gradient(90deg, #00265A 46%, rgba(0, 38, 90, 0) 59%), var(--portada) right center / auto 100% no-repeat, #00265A; }
+}
+
+/* Técnico con etiquetas */
+.st-meta { grid-template-columns: 1fr 1fr; }
+.st-meta h2 span { color: var(--azul-motum); }
+.st-tecnico { position: relative; width: 100%; max-width: 540px; margin-inline: auto; container-type: inline-size; }
+.st-tecnico img { display: block; width: 100%; height: auto; }
+.st-tecnico ul { list-style: none; }
+.st-tecnico li { position: absolute; display: grid; place-items: center; padding: 0 0.6em; border-radius: 999px; background: #FFFFFF; box-shadow: 0 8px 20px rgba(8, 30, 67, 0.14); font-size: max(11px, 2.85cqw); font-weight: 600; white-space: nowrap; }
+
+/* Cifra grande y tres datos */
+.st-cifra { text-align: center; line-height: 1.45; }
+.csm-section .st-cifra { line-height: 1.45; }
+.st-cifra strong { display: block; font-family: var(--font-titulos); font-size: clamp(2.4rem, 4.4vw, 3.5rem); line-height: 1.1; }
+.st-banda, .st-tablero { display: grid; grid-template-columns: 1fr 2.4fr; gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); align-items: center; }
+:is(.st-banda, .st-tablero) ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); }
+:is(.st-banda, .st-tablero) li { padding: 0.75rem clamp(1rem, 2vw, 1.75rem); text-align: center; }
+:is(.st-banda, .st-tablero) li + li { border-left: 1px solid var(--border-light); }
+.st-banda li + li { border-left-color: rgba(255, 255, 255, 0.3); }
+:is(.st-banda, .st-tablero) h3 { font-size: 1.08rem; line-height: 1.35; margin-bottom: 0.4rem; }
+:is(.st-banda, .st-tablero) li p { font-size: 0.95rem; line-height: 1.55; }
+.st-tablero li p { color: var(--pizarra-motum); }
+.st-tablero + .st-tablero { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.st-tablero .st-cifra { display: grid; align-content: center; min-height: 180px; padding: 1.5rem; border-radius: 20px; color: #FFFFFF; }
+.st-cifra--azul { background: var(--azul-motum); }
+.st-cifra--marino { background: var(--marino); }
+.st-tablero--inverso { grid-template-columns: 2.4fr 1fr; }
+
+/* Mapa con radares */
+.st-sub { font-size: 1.1rem; }
+.st-mapa { position: relative; max-width: 860px; margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; }
+.st-mapa img { display: block; width: 100%; height: auto; }
+.st-mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-punto { fill: var(--azul-motum); }
+.st-aro { fill: rgba(0, 86, 184, 0.12); stroke: var(--azul-motum); stroke-width: 1.2; stroke-opacity: 0.55; }
+.st-onda { fill: rgba(0, 86, 184, 0.16); stroke: var(--azul-motum); stroke-width: 1.5; opacity: 0; animation: st-radar 3s linear var(--espera) infinite; }
+.st-onda--2 { animation-delay: calc(var(--espera) - 1.5s); }
+@keyframes st-radar {
+  0% { transform: scale(0.12); opacity: 0.9; }
+  80%, 100% { transform: scale(1); opacity: 0; }
+}
+
+/* Garantías: los pasos se resaltan uno tras otro */
+.st-garantias { grid-template-columns: 1.1fr 0.9fr; }
+.csm-section.cim-fases .st-garantias p { margin-top: 1.1rem; font-size: 1rem; }
+.csm-section.cim-fases .st-garantias .st-excluye { padding: 1rem 1.25rem; border-radius: 14px; background: rgba(255, 255, 255, 0.1); }
+.cim-fases .st-pasos { display: grid; grid-template-columns: minmax(0, 340px); justify-content: center; gap: 0.85rem; }
+.st-pasos li { display: flex; align-items: center; gap: 0.85rem; min-height: 54px; padding: 0.6rem 1.5rem; border-radius: 999px; background: #FFFFFF; color: var(--tinta); font-weight: 600; animation: st-paso 9s ease calc(var(--paso) * 1.5s) infinite; }
+.st-pasos svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--azul-motum); }
+@keyframes st-paso {
+  0%, 17%, 100% { transform: scale(1); background: #FFFFFF; }
+  4%, 13% { transform: scale(1.07); background: var(--celeste); }
+}
+
+@media (max-width: 860px) {
+  .st-meta, .st-garantias, .st-banda, .st-tablero, .st-tablero--inverso { grid-template-columns: 1fr; }
+  .st-tablero--inverso .st-cifra { order: -1; }
+  .st-tablero .st-cifra { min-height: 130px; }
+}
+@media (max-width: 600px) {
+  :is(.st-banda, .st-tablero) ul { grid-template-columns: 1fr; }
+  :is(.st-banda, .st-tablero) li + li { border-left: 0; border-top: 1px solid var(--border-light); }
+  .st-banda li + li { border-top-color: rgba(255, 255, 255, 0.3); }
+  :is(.st-banda, .st-tablero) li { padding: 1rem 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-onda { animation: none; opacity: 0.35; }
+  .st-onda--2 { opacity: 0; }
+  .st-pasos li { animation: none; }
+}

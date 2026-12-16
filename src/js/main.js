@@ -33,6 +33,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Soporte: en pantallas angostas, dejar visible la pestaña activa
+  const areaActiva = document.querySelector('.sp-nav a.active');
+  if (areaActiva) {
+    const lista = areaActiva.closest('.sp-nav__list');
+    lista.scrollLeft = areaActiva.offsetLeft - (lista.clientWidth - areaActiva.offsetWidth) / 2;
+  }
+
   // Grupo del menú activo según la página actual
   document.querySelectorAll('[data-nav-group]').forEach((group) => {
     const pages = group.getAttribute('data-nav-group').split(' ');

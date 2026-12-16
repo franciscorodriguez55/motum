@@ -374,10 +374,13 @@
           });
         });
 
-        // Conteo limpio y sincronizado con entrada suave escalonada (sin rodillos que se encimen)
+        // Contadores en secuencia: uno por uno; al terminar el último se quedan fijos y el ciclo se repite
         const metricItems = Array.from(document.querySelectorAll(".fleet-metric-item"));
-        const staggerMs = 80;
-        const durationMs = 1100;
+        const durationMs = 1100; // lo que tarda en contar cada cifra
+        const entreCifrasMs = 150; // respiro antes de pasar a la siguiente
+        const pausaFinalMs = 10000; // tiempo con todas las cifras fijas antes de repetir
+        const salidaMs = 450; // desvanecido antes de repetir (transición de .hp-metric: 420ms)
+        const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
         const formatearValor = (plantilla, valorActual, esFinal) => {
           const matchNum = plantilla.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
@@ -400,80 +403,75 @@
           return plantilla.replace(rawTarget, strNum);
         };
 
-        const animarTarjeta = (item, index) => {
+        const metricas = metricItems.map((item) => {
           const el = item.querySelector("[data-odometro]");
-          const delay = index * staggerMs;
-
-          if (!el) {
-            setTimeout(() => item.classList.add("is-visible"), delay);
-            return;
-          }
-
-          const plantilla = (el.dataset.odometro || el.textContent || "").trim();
-          el.setAttribute("aria-label", plantilla);
-
+          const plantilla = el ? (el.dataset.odometro || el.textContent || "").trim() : "";
           const matchNum = plantilla.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
           const valorFinal = matchNum ? parseFloat(matchNum[1].replace(/,/g, "")) : 0;
+          if (el) el.setAttribute("aria-label", plantilla);
+          return { item, el, plantilla, valorFinal };
+        });
 
-          if (prefersReduced) {
+        // Muestra una cifra y la cuenta de 0 a su valor; se resuelve al terminar
+        const contar = ({ item, el, plantilla, valorFinal }) =>
+          new Promise((resolve) => {
+            if (el) el.textContent = formatearValor(plantilla, 0, false);
             item.classList.add("is-visible");
-            el.textContent = plantilla;
-            return;
-          }
+            if (!el) {
+              resolve();
+              return;
+            }
 
-          el.textContent = formatearValor(plantilla, 0, false);
-
-          setTimeout(() => {
-            item.classList.add("is-visible");
             const startTime = performance.now();
-            let ultimoTexto = "";
-
             const paso = (now) => {
-              const rawT = Math.min(1, (now - startTime) / durationMs);
-              const eased = 1 - Math.pow(1 - rawT, 3);
-              const actual = rawT < 1 ? eased * valorFinal : valorFinal;
-              const textoActual = formatearValor(plantilla, actual, rawT >= 1);
+              const t = Math.min(1, Math.max(0, (now - startTime) / durationMs));
+              const eased = 1 - Math.pow(1 - t, 3);
+              const texto = formatearValor(plantilla, eased * valorFinal, t >= 1);
+              if (el.textContent !== texto) el.textContent = texto;
 
-              if (textoActual !== ultimoTexto) {
-                ultimoTexto = textoActual;
-                el.textContent = textoActual;
-              }
-
-              if (rawT < 1) {
-                requestAnimationFrame(paso);
-              } else {
-                el.textContent = plantilla;
-              }
+              if (t < 1) requestAnimationFrame(paso);
+              else resolve();
             };
-
             requestAnimationFrame(paso);
-          }, delay);
-        };
-
-        let animacionIniciada = false;
-        const iniciarMetricas = () => {
-          if (animacionIniciada) return;
-          animacionIniciada = true;
-          metricItems.forEach(animarTarjeta);
-        };
+          });
 
         const metricsRow = document.querySelector(".fleet-metrics-row");
-        if (metricsRow && "IntersectionObserver" in window && !prefersReduced) {
-          const obs = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  iniciarMetricas();
-                  obs.disconnect();
-                }
-              });
-            },
-            { threshold: 0.35 }
-          );
-          obs.observe(metricsRow);
-        } else {
-          iniciarMetricas();
+        if (!metricsRow || prefersReduced || !("IntersectionObserver" in window)) {
+          metricItems.forEach((item) => item.classList.add("is-visible"));
+          return;
         }
+
+        // Cada ciclo espera a que la franja esté en pantalla, para no animar sin que nadie lo vea
+        let enPantalla = false;
+        let avisarEnPantalla = null;
+        const esperarEnPantalla = () =>
+          enPantalla ? Promise.resolve() : new Promise((resolve) => { avisarEnPantalla = resolve; });
+
+        new IntersectionObserver(
+          (entries) => {
+            enPantalla = entries[entries.length - 1].isIntersecting;
+            if (enPantalla && avisarEnPantalla) {
+              avisarEnPantalla();
+              avisarEnPantalla = null;
+            }
+          },
+          { threshold: 0.35 }
+        ).observe(metricsRow);
+
+        const cicloMetricas = async () => {
+          while (true) {
+            await esperarEnPantalla();
+            for (const metrica of metricas) {
+              await contar(metrica);
+              await esperar(entreCifrasMs);
+            }
+            await esperar(pausaFinalMs);
+            await esperarEnPantalla();
+            metricItems.forEach((item) => item.classList.remove("is-visible"));
+            await esperar(salidaMs);
+          }
+        };
+        if (metricas.length) cicloMetricas();
       })();
     </script>
   </body>

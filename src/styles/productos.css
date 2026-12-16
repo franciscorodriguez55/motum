@@ -59,12 +59,17 @@
 .pd-btn--glass { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
 .pd-btn--glass:hover { background: rgba(255, 255, 255, 0.18); border-color: #FFFFFF; }
 
-.pd-banner { --franja: 158px; /* alto de la franja de operaciones */ position: relative; background: var(--marino); color: #FFFFFF; overflow: hidden; }
+.pd-banner {
+  --franja: 158px; /* alto de la franja de operaciones */
+  --alto: clamp(600px, calc(100vh - var(--header-row-h) - 58px), 740px);
+  /* La portada usa más ancho que el resto de la página: en pantallas grandes los márgenes son menores */
+  --gutter-x: max(clamp(1.75rem, 5vw, 5.5rem), calc((100vw - 1680px) / 2));
+  position: relative; background: var(--marino); color: #FFFFFF; overflow: hidden; }
 .pd-banner__track { display: grid; }
 .pd-bslide {
   grid-area: 1 / 1;
   position: relative;
-  min-height: clamp(600px, calc(100vh - var(--header-row-h) - 58px), 740px);
+  min-height: var(--alto);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.7s ease, visibility 0.7s;
@@ -91,10 +96,16 @@
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 64px, transparent 64px 124px);
   animation: pd-rayas 1.1s linear infinite reverse;
 }
-/* El ancho se limita para que el camión nunca llegue al texto (columna de 560px) */
+/* El vehículo se centra en el espacio libre a la derecha del texto y crece hasta donde lo permiten el ancho y el alto */
 .pd-escena__grupo {
-  position: absolute; top: 26px; bottom: 34px; right: 4.2%;
-  width: min(51.5%, calc(95.8% - var(--gutter-x) - 535px));
+  --margen: calc(var(--gutter-x) * 0.7);
+  --texto: 545px;   /* columna de texto */
+  --ancho: 1150px;  /* tope */
+  --forma: 4.07;    /* ancho / alto del vehículo */
+  --libre: calc(100% - var(--gutter-x) - var(--texto) - var(--margen));
+  --w: min(var(--libre), var(--ancho), calc((var(--alto) - var(--franja) - 165px) * var(--forma)));
+  position: absolute; top: 20px; bottom: 34px;
+  width: var(--w); right: calc(var(--margen) + (var(--libre) - var(--w)) / 2);
   display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 14px;
 }
 /* Equipos de la operación: en fila sobre la caja del vehículo, de derecha a izquierda, cada uno con su nombre */
@@ -145,18 +156,14 @@
 .pd-camion--izq { animation-name: pd-entra-izq; }
 .pd-escena--izq .pd-escena__rayas::before { animation-direction: normal; }
 .pd-escena--izq .pd-escena__producto { align-self: flex-end; }
-.pd-escena--reparto .pd-escena__grupo { right: 11%; width: min(34%, calc(89% - var(--gutter-x) - 535px)); }
-/* Flota mixta: dos unidades en sentidos opuestos; llegan, se detienen y la carretera queda quieta */
-.pd-escena--mixta .pd-escena__via { height: 112px; }
-.pd-escena--mixta .pd-escena__rayas { bottom: 14px; }
-.pd-escena--mixta .pd-escena__rayas::before { animation: none; }
-.pd-escena--mixta .pd-escena__grupo { bottom: 26px; right: 3.6%; width: min(60%, calc(96.4% - var(--gutter-x) - 380px)); }
-.pd-escena--mixta .pd-rin { animation: pd-gira 0.8s cubic-bezier(0.16, 0.8, 0.3, 1) 2; }
+.pd-escena--reparto .pd-escena__grupo { --ancho: 680px; --forma: 2.1; }
+/* Flota mixta: dos unidades en el mismo sentido; la blanca va en el carril de atrás y asoma detrás de la azul */
+.pd-bslide[data-sector="flota-mixta"] .pd-bslide__lead { max-width: 23em; }
+.pd-escena--mixta .pd-escena__grupo { --texto: 455px; --ancho: 1300px; --forma: 4.6; }
+.pd-escena--mixta .pd-escena__producto { width: 74%; align-self: flex-end; }
 .pd-escena__par { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; }
-.pd-escena__par .pd-camion--trailer { width: 60%; }
-.pd-escena__par .pd-camion--caja { width: 34.5%; margin-bottom: 36px; }
-/* La fila abarca las dos unidades, desde la derecha, para no llegar al texto */
-.pd-escena--mixta .pd-escena__producto { width: 62%; align-self: flex-end; }
+.pd-escena__par .pd-camion--trailer { width: 66%; z-index: 1; }
+.pd-escena__par .pd-camion--caja { width: 38%; margin: 0 0 26px -4%; }
 
 @keyframes pd-entra { from { opacity: 0; transform: translateX(-90px); } }
 @keyframes pd-entra-izq { from { opacity: 0; transform: translateX(90px); } }

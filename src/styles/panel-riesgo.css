@@ -196,7 +196,7 @@
 .pr-aviso { position: fixed; left: 50%; bottom: 1.25rem; z-index: 80; display: flex; gap: 1rem; align-items: center; width: max-content; max-width: calc(100vw - 2rem); padding: 0.8rem 1.2rem; border-radius: 14px; background: var(--marino); color: #FFFFFF; transform: translate(-50%, 20px); opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; } .pr-aviso.es-vis { transform: translate(-50%, 0); opacity: 1; visibility: visible; } .pr-aviso button { border: 0; background: none; color: var(--celeste); font-weight: 600; }
 .pr-dialogo { width: min(440px, calc(100vw - 2rem)); margin: auto; padding: 1.5rem; border: 0; border-radius: 20px; color: var(--tinta); } .pr-dialogo::backdrop { background: rgba(8, 30, 67, 0.5); } .pr-dialogo h2 { margin-bottom: 0.5rem; font-size: 1.2rem; font-weight: 600; } .pr-dialogo .pr-botones { justify-content: flex-end; }
 
-@media (max-width: 1480px) { .pr-kpis { grid-template-columns: repeat(4, 1fr); } .pr-kpis .pr-hallazgo { grid-column: 1 / -1; } .pr-mesa { grid-template-columns: 270px minmax(0, 1fr) 270px; } }
+@media (max-width: 1480px) { .pr-kpis { grid-template-columns: repeat(4, 1fr); } .pr-kpis .pr-hallazgo { grid-column: 1 / -1; } .pr-mesa { grid-template-columns: 292px minmax(0, 1fr) 270px; } }
 @media (min-width: 861px) and (max-width: 1480px) {
   .pr-kpis .pr-hallazgo { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; padding-block: 0.8rem; }
   .pr-kpis .pr-hallazgo > * { grid-column: 1; }

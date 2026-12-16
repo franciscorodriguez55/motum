@@ -1,6 +1,6 @@
 // Bienvenida: identifica si el visitante ya es cliente o es nuevo.
-// - Nuevo     → lo lleva a Nosotros para conocer la historia.
-// - Existente → se queda en el inicio, con accesos rápidos (plataforma, Academy, soporte).
+// - Ambos se quedan en el inicio (es lo primero que ven); cambia el menú según el perfil.
+// - Existente → además ve accesos rápidos (plataforma, Academy, soporte).
 // Los datos se guardan solo en este navegador (localStorage).
 // PENDIENTE: enviar el registro al CRM (en guardarPerfil) y enlazar el aviso de privacidad.
 
@@ -133,12 +133,9 @@ function construir() {
     }
     guardarPerfil(perfil);
     cerrar();
-    if (perfil.tipo === 'nuevo') {
-      window.location.href = 'nosotros.html?bienvenida=1';
-    } else {
-      document.querySelector('.client-bar')?.remove();
-      mostrarBarraCliente(perfil, true);
-    }
+    // El inicio es el mismo para ambos: solo cambian el menú y la barra de accesos del cliente
+    document.querySelector('.client-bar')?.remove();
+    if (perfil.tipo === 'cliente') mostrarBarraCliente(perfil, true);
   });
 
   dialog.querySelector('[data-welcome-close]').addEventListener('click', () => {

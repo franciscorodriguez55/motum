@@ -144,28 +144,26 @@ var css =
   rg(P.violeta, 0.35) +
   '!important;opacity:0;visibility:hidden;transform:translateY(12px) scale(.98)!important;transform-origin:bottom right!important;transition:opacity .22s,transform .22s,visibility 0s linear .22s}' +
   '.ania-widget .ania-panel.open{opacity:1!important;visibility:visible!important;transform:none!important;transition:opacity .22s,transform .22s,visibility 0s}' +
-  '.ania-widget .ania-head{display:flex!important;align-items:center!important;gap:10px!important;padding:14px 14px 14px 16px!important;background:linear-gradient(135deg,' +
-  P.medianoche +
-  ',' +
-  P.violeta +
-  ' 58%,' +
-  P.profundo +
-  ')!important;color:' +
-  P.niebla +
-  '!important;border-bottom:1px solid ' +
-  rg(P.lavanda, 0.25) +
-  '!important}' +
-  '.ania-widget .ania-head .t{flex:1!important;line-height:1.2!important;background:transparent!important;color:' +
-  P.niebla +
-  '!important}.ania-widget .ania-head strong{display:block!important;font-size:15px!important;color:' +
-  P.niebla +
-  '!important}.ania-widget .ania-head span{font-size:12px!important;color:' +
+  // Encabezado lavanda: el logo de Ania es azul marino y necesita fondo claro
+  '.ania-widget .ania-head{display:flex!important;align-items:center!important;gap:10px!important;min-height:66px!important;padding:12px 14px 12px 18px!important;background:' +
   P.lavanda +
+  '!important;color:' +
+  P.medianoche +
+  '!important;border-bottom:1px solid ' +
+  rg(P.violeta, 0.18) +
   '!important}' +
+  '.ania-widget .ania-head .t{flex:1!important;min-width:0!important;display:flex!important;align-items:center!important;gap:12px!important;line-height:1.2!important;background:transparent!important;color:' +
+  P.medianoche +
+  '!important}.ania-widget .ania-head-logo{display:block!important;flex:none!important;width:76px!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}' +
+  '.ania-widget .ania-head strong{font-size:18px!important;color:' +
+  P.medianoche +
+  '!important}.ania-widget .ania-head span{font-size:12px!important;color:' +
+  P.medianoche +
+  '!important}.ania-widget .ania-head [hidden]{display:none!important}' +
   '.ania-widget .ania-x{width:32px!important;height:32px!important;display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;background:transparent!important;color:' +
-  P.niebla +
+  P.medianoche +
   '!important;cursor:pointer!important}.ania-widget .ania-x:hover{background:' +
-  rg(P.lavanda, 0.22) +
+  rg(P.niebla, 0.55) +
   '!important}' +
   '.ania-widget .ania-msgs{flex:1!important;overflow-y:auto!important;padding:16px!important;display:flex!important;flex-direction:column!important;gap:10px!important;background:' +
   P.niebla +
@@ -730,8 +728,10 @@ function mountWidget(o) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Chat con Ania');
   panel.setAttribute('inert', '');
-  var head = el('header', 'ania-head', '<div class="t"><strong>Ania</strong><span>by Motum</span></div>');
-  var statusSub = head.querySelector('span');
+  var head = el('header', 'ania-head', '<div class="t"><img class="ania-head-logo" alt="Ania" hidden><strong>Ania</strong><span hidden></span></div>');
+  var headLogo = head.querySelector('img'),
+    headName = head.querySelector('strong'), // respaldo en texto si el logo no carga
+    statusSub = head.querySelector('span'); // estado junto al logo, p. ej. "Buscando opciones para ti."
   var x = el(
     'button',
     'ania-x',
@@ -778,6 +778,9 @@ function mountWidget(o) {
     var im = new Image();
     im.onload = function () {
       logo.src = cands[i];
+      headLogo.src = cands[i];
+      headLogo.hidden = false;
+      headName.hidden = true;
       logoReady = true;
       syncBrandVisibility();
     };
@@ -817,7 +820,8 @@ function mountWidget(o) {
       bubble.classList.remove('show');
     }
     if (statusSub) {
-      statusSub.textContent = msg && isOpen ? msg : 'by Motum';
+      statusSub.textContent = msg && isOpen ? msg : '';
+      statusSub.hidden = !statusSub.textContent;
     }
   }
 

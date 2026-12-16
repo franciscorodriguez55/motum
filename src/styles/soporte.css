@@ -319,22 +319,41 @@
 .cim-checks li { display: flex; gap: 0.6rem; font-size: 0.95rem; line-height: 1.5; }
 .cim-checks svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0.1rem; color: var(--azul-motum); }
 
-/* Resultados */
-.cim-resultados { grid-template-columns: 1fr 1fr; margin-top: clamp(2rem, 4vw, 3rem); }
-.cim-resultados p + p { margin-top: 1rem; }
-.cim-grafica { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 20px; background: #FFFFFF; }
-.cim-grafica__area { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.cim-grafica__barras { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 260px; border-bottom: 1px solid #9DB2CC; }
-.cim-grafica__grupo p { margin-top: 0.7rem; text-align: center; font-size: 0.88rem; font-weight: 600; line-height: 1.4; }
-.cim-barra { position: relative; width: min(38%, 72px); height: var(--alto); border-radius: 6px 6px 0 0; }
-.cim-barra span { position: absolute; left: 0; right: 0; bottom: calc(100% + 4px); text-align: center; font-weight: 700; }
-.cim-barra--robadas, .cim-clave--robadas::before { background: #8FA6C2; }
-.cim-barra--recuperadas, .cim-clave--recuperadas::before { background: var(--azul-motum); }
-.cim-grafica figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 1.4rem; font-size: 0.88rem; }
-.cim-clave { display: inline-flex; align-items: center; gap: 0.5rem; }
-.cim-clave::before { content: ""; width: 12px; height: 12px; border-radius: 3px; }
-.cim-diez { font-size: clamp(1.4rem, 2.5vw, 2.1rem); font-weight: 500; line-height: 1.25; margin-bottom: 1.1rem; }
-.cim-diez strong { font-size: 1.9em; line-height: 1; color: var(--azul-motum); }
+/* Patrones de robo y accidentes */
+.cim-mapa { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.cim-mapa img { display: block; width: 100%; height: auto; }
+.cim-mapa h3, .cim-accidentes h3 { font-size: 1.2rem; line-height: 1.35; margin-bottom: 1.3rem; }
+.cim-barras { list-style: none; display: grid; gap: 1rem; }
+.cim-barras li { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; align-items: end; font-size: 0.95rem; line-height: 1.4; }
+.cim-barras i { grid-column: 1 / -1; height: 10px; border-radius: 5px; width: var(--ancho); background: var(--azul-motum); }
+.cim-barras--num { counter-reset: estado; }
+.cim-barras--num span::before { counter-increment: estado; content: counter(estado) ". "; font-weight: 700; }
+.cim-patrones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.cim-patrones > div { padding: clamp(1.4rem, 2.4vw, 2rem); border-radius: 20px; background: #FFFFFF; }
+.cim-patrones h3 { margin-bottom: 1.5rem; font-size: 1.02rem; font-weight: 500; line-height: 1.4; }
+.cim-patrones h3 strong { display: block; font-size: 1.75rem; line-height: 1.25; color: var(--azul-motum); }
+.cim-dias { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.cim-dias li { display: grid; place-items: center; height: 96px; border-radius: 8px; background: #E6EDF6; font-size: 0.82rem; color: var(--pizarra-motum); }
+.cim-dias abbr { text-decoration: none; }
+.cim-dias .es-alto { background: var(--azul-motum); color: #FFFFFF; font-weight: 700; }
+.cim-nota { margin-top: 1.75rem; text-align: center; font-size: 0.85rem; color: var(--pizarra-motum); }
+.cim-grande { font-family: var(--font-titulos); font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 700; line-height: 1; color: var(--azul-motum); }
+.cim-accidentes { grid-template-columns: 0.9fr 1.1fr; }
+.cim-accidentes h2 { margin: 0.6rem 0 1rem; }
+.csm-section .cim-accidentes .cim-grande { line-height: 1; }
+
+/* Pasos ante un robo */
+.cim-protocolo { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: clamp(2rem, 4vw, 3rem); }
+.cim-pasos { list-style: none; counter-reset: paso; display: grid; gap: 1.75rem; }
+.cim-pasos li { position: relative; padding-left: 68px; counter-increment: paso; }
+.cim-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--azul-motum); color: #FFFFFF; font-size: 1.15rem; font-weight: 700; }
+.cim-pasos h3, .cim-datos h3, .cim-alianzas h3 { font-size: 1.12rem; line-height: 1.35; margin-bottom: 0.4rem; }
+.cim-pasos a { color: var(--azul-motum); font-weight: 700; white-space: nowrap; }
+.cim-datos { padding: clamp(1.4rem, 2.6vw, 2.2rem); border-radius: 20px; background: #FFFFFF; }
+.cim-alianzas { display: flex; gap: 1.25rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 20px; background: var(--marino); color: #FFFFFF; }
+.cim-alianzas svg { width: 44px; height: 44px; flex-shrink: 0; stroke-width: 1.4; color: var(--celeste); }
+.csm-section .cim-alianzas p { color: rgba(242, 246, 251, 0.9); }
+.cim-alianzas h3 { color: #FFFFFF; }
 
 /* Fases */
 .cim-fases { background: var(--grad-profundo); color: #FFFFFF; }
@@ -359,7 +378,7 @@
   .cim-estandares { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
-  .cim-intro, .cim-panel, .cim-resultados { grid-template-columns: 1fr; }
+  .cim-intro, .cim-panel, .cim-accidentes, .cim-mapa, .cim-patrones, .cim-protocolo { grid-template-columns: 1fr; }
   .cim-tabs { display: flex; overflow-x: auto; overflow-y: hidden; border-bottom: 0; box-shadow: inset 0 -2px 0 var(--border-light); }
   .cim-tabs button { flex: 0 0 auto; width: 168px; margin-bottom: 0; }
   .cim-pin { width: 34px; height: 34px; margin: -17px 0 0 -17px; box-shadow: 0 0 0 4px rgba(0, 86, 184, 0.18); }
@@ -371,7 +390,6 @@
   .cim-fases ol, .cim-estandares { grid-template-columns: 1fr; }
   .cim-figures { gap: 1rem 0.5rem; }
   .cim-figures dt { font-size: 0.82rem; }
-  .cim-grafica__barras { height: 200px; }
 }
 
 /* ================================================================= */

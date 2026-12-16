@@ -177,6 +177,11 @@
     .fleet-units-overlay { opacity: 0; transition: opacity 0.4s ease; }
     .scene-timeline.fleet-active .fleet-units-overlay { opacity: 1; }
     .fleet-unit-node { opacity: 0; transition: opacity 0.45s ease; }
+    .fleet-silueta { fill: #0066CC; }
+    .fleet-silueta .rueda { stroke: #FBFCFE; stroke-width: 3; }
+    .fleet-silueta .hueco { fill: #FBFCFE; }
+    .fleet-label { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 500; fill: #475569; }
+    @media (max-width: 620px) { .fleet-label { font-size: 21px; } }
     .scene-timeline.fleet-step-1 .fleet-unit-1,
     .scene-timeline.fleet-step-2 .fleet-unit-2,
     .scene-timeline.fleet-step-3 .fleet-unit-3,
@@ -192,7 +197,7 @@
     .caption-2011 { opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.35s ease; }
     .scene-timeline.focus-2011 .caption-2011 { opacity: 1; transform: translateY(0); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s; }
     .expand-2011 { transform-origin: center; transform-box: fill-box; transform: scale(0); opacity: 0.25; transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1) 0.3s, opacity 0.6s ease 0.3s; }
-    .scene-timeline.focus-2011 .expand-2011 { transform: scale(18); opacity: 0.14; }
+    .scene-timeline.focus-2011 .expand-2011 { transform: scale(26); opacity: 0.14; }
 
     .trio-word { opacity: 0; transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .scene-3a.active .trio-center { opacity: 1; transform: translateY(0); }
@@ -323,98 +328,64 @@
             <g class="scene-layer scene-timeline" id="sceneTimeline" transform="translate(0, -35)">
               <g class="fleet-units-overlay">
                 <g class="fleet-unit-node fleet-unit-1" transform="translate(335, 198)">
-                  <g transform="translate(-52, -32)">
-                    <g class="fleet-bounce-1">
-                      <rect x="2" y="34" width="28" height="5" rx="2" fill="#002F5F"/>
-                      <path d="M 6 34 L 10 29 L 22 29 L 24 34 Z" fill="#38BDF8"/>
-                      <rect x="27" y="4" width="3.5" height="28" rx="1.5" fill="#94A3B8"/>
-                      <path d="M 27 4 Q 27 0 31 0" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
-                      <path d="M 30 34 L 30 9 C 30 5 33 3 38 3 L 58 3 L 67 16 L 94 20 C 99 21 102 24 102 29 L 102 34 Z" fill="#0066CC"/>
-                      <path d="M 38 3 L 58 3 L 55 -2 C 46 -2 40 0 38 3 Z" fill="#38BDF8"/>
-                      <path d="M 66 17 L 88 20 C 92 21 94 23 95 26 L 66 26 Z" fill="#FFFFFF"/>
-                      <rect x="47" y="10" width="14" height="12" rx="2.5" fill="#FFFFFF" opacity="0.92"/>
-                      <line x1="101" y1="23" x2="101" y2="32" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
-                      <rect x="46" y="31" width="24" height="8" rx="4" fill="#38BDF8"/>
-                      <circle cx="12" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="12" cy="40" r="2.6" fill="#0066CC"/>
-                      <circle cx="30" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="30" cy="40" r="2.6" fill="#0066CC"/>
-                      <circle cx="86" cy="40" r="7.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="3"/>
-                      <circle cx="86" cy="40" r="2.6" fill="#0066CC"/>
+                  <g transform="scale(0.95) translate(-52.5, -52)">
+                    <g class="fleet-bounce-1 fleet-silueta">
+                        <g transform="translate(0, 0)">
+                        <rect x="0" y="49" width="60" height="6" rx="2"/>
+                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
+                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
+                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
+                        </g>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Tractocamión</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Tractocamión</text>
                 </g>
 
                 <g class="fleet-unit-node fleet-unit-2" transform="translate(575, 198)">
-                  <g transform="translate(-74, -32)">
-                    <g class="fleet-bounce-2">
-                      <rect x="2" y="8" width="94" height="25" rx="12.5" fill="rgba(0, 102, 204, 0.10)" stroke="#0066CC" stroke-width="2.8"/>
-                      <line x1="28" y1="8" x2="28" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <line x1="54" y1="8" x2="54" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <line x1="78" y1="8" x2="78" y2="33" stroke="#38BDF8" stroke-width="2"/>
-                      <rect x="22" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="48" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="72" y="4" width="12" height="4" rx="1.5" fill="#0066CC"/>
-                      <rect x="6" y="34" width="96" height="4.5" rx="2" fill="#002F5F"/>
-                      <path d="M 100 12 L 124 12 C 129 12 133 15 135 20 L 143 29 C 145 31 146 34 146 37 L 100 37 Z" fill="#0066CC"/>
-                      <path d="M 117 17 L 125 17 C 128 17 130 19 131 21 L 136 27 L 117 27 Z" fill="#FFFFFF"/>
-                      <circle cx="18" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="18" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="35" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="35" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="130" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="130" cy="40" r="2.4" fill="#0066CC"/>
+                  <g transform="scale(0.95) translate(-101.5, -52)">
+                    <g class="fleet-bounce-2 fleet-silueta">
+                        <rect x="2" y="49" width="112" height="5" rx="2"/>
+                        <rect x="0" y="14" width="122" height="32" rx="16"/>
+                        <rect x="28" y="9" width="14" height="8" rx="2.5"/><rect x="56" y="9" width="14" height="8" rx="2.5"/><rect x="84" y="9" width="14" height="8" rx="2.5"/>
+                        <g class="rueda"><circle cx="18" cy="59" r="9"/><circle cx="38" cy="59" r="9"/></g><g class="hueco"><circle cx="18" cy="59" r="3"/><circle cx="38" cy="59" r="3"/></g>
+                        <g transform="translate(98, 0)">
+                        <rect x="0" y="49" width="60" height="6" rx="2"/>
+                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
+                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
+                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
+                        </g>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Pipa / Autotanque</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Pipa / Autotanque</text>
                 </g>
 
                 <g class="fleet-unit-node fleet-unit-3" transform="translate(865, 198)">
-                  <g transform="translate(-98, -32)">
-                    <g class="fleet-bounce-3">
-                      <rect x="0" y="6" width="64" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
-                      <line x1="12" y1="16" x2="52" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="12" y1="24" x2="38" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                      <line x1="64" y1="33" x2="78" y2="33" stroke="#002F5F" stroke-width="3"/>
-                      <rect x="78" y="6" width="66" height="29" rx="3.5" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.6"/>
-                      <line x1="90" y1="16" x2="132" y2="16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="90" y1="24" x2="118" y2="24" stroke="#0066CC" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-                      <path d="M 148 12 L 170 12 C 175 12 179 15 181 20 L 189 29 C 191 31 192 34 192 37 L 148 37 Z" fill="#0066CC"/>
-                      <path d="M 164 17 L 172 17 C 175 17 177 19 178 21 L 183 27 L 164 27 Z" fill="#FFFFFF"/>
-                      <circle cx="14" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="14" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="50" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="50" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="71" cy="40" r="6.5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.6"/>
-                      <circle cx="71" cy="40" r="2.2" fill="#38BDF8"/>
-                      <circle cx="92" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="92" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="132" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="132" cy="40" r="2.2" fill="#0066CC"/>
-                      <circle cx="176" cy="40" r="6.5" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.6"/>
-                      <circle cx="176" cy="40" r="2.2" fill="#0066CC"/>
+                  <g transform="scale(0.95) translate(-125.5, -52)">
+                    <g class="fleet-bounce-3 fleet-silueta">
+                        <rect x="0" y="8" width="80" height="44" rx="3.5"/>
+                        <rect x="78" y="47" width="14" height="4"/>
+                        <rect x="90" y="8" width="80" height="44" rx="3.5"/>
+                        <g class="rueda"><circle cx="15" cy="59" r="9"/><circle cx="35" cy="59" r="9"/><circle cx="104" cy="59" r="9"/><circle cx="124" cy="59" r="9"/></g><g class="hueco"><circle cx="15" cy="59" r="3"/><circle cx="35" cy="59" r="3"/><circle cx="104" cy="59" r="3"/><circle cx="124" cy="59" r="3"/></g>
+                        <g transform="translate(146, 0)">
+                        <rect x="0" y="49" width="60" height="6" rx="2"/>
+                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
+                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
+                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
+                        </g>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Full Doble Remolque</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Full doble remolque</text>
                 </g>
 
                 <g class="fleet-unit-node fleet-unit-4" transform="translate(1135, 198)">
-                  <g transform="translate(-52, -32)">
-                    <g class="fleet-bounce-4">
-                      <rect x="4" y="6" width="60" height="30" rx="4" fill="rgba(0, 102, 204, 0.08)" stroke="#0066CC" stroke-width="2.8"/>
-                      <line x1="14" y1="16" x2="54" y2="16" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
-                      <line x1="14" y1="24" x2="40" y2="24" stroke="#0066CC" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
-                      <path d="M 64 7 L 80 14 L 64 14 Z" fill="#38BDF8"/>
-                      <path d="M 64 14 L 87 14 C 92 14 96 17 98 22 L 101 30 L 101 36 L 64 36 Z" fill="#0066CC"/>
-                      <path d="M 78 18 L 87 18 C 90 18 92 20 93 22 L 96 27 L 78 27 Z" fill="#FFFFFF"/>
-                      <circle cx="22" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="22" cy="40" r="2.4" fill="#0066CC"/>
-                      <circle cx="85" cy="40" r="7" fill="#FFFFFF" stroke="#0066CC" stroke-width="2.8"/>
-                      <circle cx="85" cy="40" r="2.4" fill="#0066CC"/>
+                  <g transform="scale(0.95) translate(-50.5, -52)">
+                    <g class="fleet-bounce-4 fleet-silueta">
+                        <rect x="0" y="8" width="66" height="45" rx="3.5"/>
+                        <path fill-rule="evenodd" d="M69 53V22C69 19 71 17 74 17H86C90 17 92 19 93.5 22L99 35C100.500 38 101 40 101 43V53ZM77 24V36H93L89 26.500C88.300 24.800 87 24 85 24Z"/>
+                        <g class="rueda"><circle cx="19" cy="59" r="9"/><circle cx="84" cy="59" r="9"/></g><g class="hueco"><circle cx="19" cy="59" r="3"/><circle cx="84" cy="59" r="3"/></g>
                     </g>
                   </g>
-                  <text x="0" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="14" font-weight="600" fill="#002F5F">Unidad de Reparto</text>
+                  <text class="fleet-label" x="0" y="46" text-anchor="middle">Unidad de reparto</text>
                 </g>
 
                 <text x="720" y="450" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
@@ -494,11 +465,11 @@
                   <circle class="expand-2011" cx="0" cy="0" r="45" fill="#0066CC"/>
                   <circle cx="0" cy="0" r="22" fill="rgba(0, 102, 204, 0.22)"/>
                   <circle cx="0" cy="0" r="11" fill="#0066CC"/>
-                  <g class="pill-2011" transform="translate(0, -64)">
+                  <g transform="translate(0, -64)"><g class="pill-2011">
                     <rect x="-62" y="-28" width="124" height="48" rx="24" fill="#0066CC"/>
                     <polygon points="-10,19 10,19 0,31" fill="#0066CC"/>
                     <text x="0" y="6" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">2011</text>
-                  </g>
+                  </g></g>
                   <text class="caption-2011" x="0" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="25" font-weight="400" fill="#475569">
                     Nace <tspan font-weight="700" fill="#0066CC">Motum</tspan>
                   </text>

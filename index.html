@@ -342,11 +342,15 @@
             <p class="hp-case__who"><strong>Nombre Apellido</strong> · Director de Operaciones, Transportes Ejemplo</p>
             <a href="casos-exito.html" class="hp-link">Ver casos de éxito <i data-lucide="arrow-right"></i></a>
           </div>
-          <dl class="hp-case__stats">
-            <div><dt>00%</dt><dd>menos robos en ruta</dd></div>
-            <div><dt>00%</dt><dd>ahorro en combustible</dd></div>
-            <div><dt>000</dt><dd>unidades conectadas</dd></div>
-          </dl>
+          <!-- Cifras generales tomadas de centro-de-inteligencia.html; no son de un cliente en particular -->
+          <div>
+            <p class="hp-case__fuente">Resultados del Centro de Inteligencia Motum</p>
+            <dl class="hp-case__stats">
+              <div><dt data-odometro="+85%">+85%</dt><dd>de frustración y recuperación de eventos de robo</dd></div>
+              <div><dt data-odometro="+1,240">+1,240</dt><dd>eventos de robo atendidos</dd></div>
+              <div><dt data-odometro="5 min">5 min</dt><dd>tiempo promedio de confirmación inicial</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
     </main>
@@ -375,7 +379,6 @@
         });
 
         // Contadores en secuencia: uno por uno; al terminar el último se quedan fijos y el ciclo se repite
-        const metricItems = Array.from(document.querySelectorAll(".fleet-metric-item"));
         const durationMs = 1100; // lo que tarda en contar cada cifra
         const entreCifrasMs = 150; // respiro antes de pasar a la siguiente
         const pausaFinalMs = 10000; // tiempo con todas las cifras fijas antes de repetir
@@ -403,14 +406,14 @@
           return plantilla.replace(rawTarget, strNum);
         };
 
-        const metricas = metricItems.map((item) => {
+        const leerMetrica = (item) => {
           const el = item.querySelector("[data-odometro]");
           const plantilla = el ? (el.dataset.odometro || el.textContent || "").trim() : "";
           const matchNum = plantilla.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
           const valorFinal = matchNum ? parseFloat(matchNum[1].replace(/,/g, "")) : 0;
           if (el) el.setAttribute("aria-label", plantilla);
           return { item, el, plantilla, valorFinal };
-        });
+        };
 
         // Muestra una cifra y la cuenta de 0 a su valor; se resuelve al terminar
         const contar = ({ item, el, plantilla, valorFinal }) =>
@@ -435,43 +438,49 @@
             requestAnimationFrame(paso);
           });
 
-        const metricsRow = document.querySelector(".fleet-metrics-row");
-        if (!metricsRow || prefersReduced || !("IntersectionObserver" in window)) {
-          metricItems.forEach((item) => item.classList.add("is-visible"));
-          return;
-        }
-
-        // Cada ciclo espera a que la franja esté en pantalla, para no animar sin que nadie lo vea
-        let enPantalla = false;
-        let avisarEnPantalla = null;
-        const esperarEnPantalla = () =>
-          enPantalla ? Promise.resolve() : new Promise((resolve) => { avisarEnPantalla = resolve; });
-
-        new IntersectionObserver(
-          (entries) => {
-            enPantalla = entries[entries.length - 1].isIntersecting;
-            if (enPantalla && avisarEnPantalla) {
-              avisarEnPantalla();
-              avisarEnPantalla = null;
-            }
-          },
-          { threshold: 0.35 }
-        ).observe(metricsRow);
-
-        const cicloMetricas = async () => {
-          while (true) {
-            await esperarEnPantalla();
-            for (const metrica of metricas) {
-              await contar(metrica);
-              await esperar(entreCifrasMs);
-            }
-            await esperar(pausaFinalMs);
-            await esperarEnPantalla();
-            metricItems.forEach((item) => item.classList.remove("is-visible"));
-            await esperar(salidaMs);
+        // Cada grupo de cifras corre su propia secuencia
+        const iniciarSecuencia = (metricsRow) => {
+          const metricItems = Array.from(metricsRow.children);
+          const metricas = metricItems.map(leerMetrica);
+          if (prefersReduced || !("IntersectionObserver" in window)) {
+            metricItems.forEach((item) => item.classList.add("is-visible"));
+            return;
           }
+
+          // Cada ciclo espera a que la franja esté en pantalla, para no animar sin que nadie lo vea
+          let enPantalla = false;
+          let avisarEnPantalla = null;
+          const esperarEnPantalla = () =>
+            enPantalla ? Promise.resolve() : new Promise((resolve) => { avisarEnPantalla = resolve; });
+
+          new IntersectionObserver(
+            (entries) => {
+              enPantalla = entries[entries.length - 1].isIntersecting;
+              if (enPantalla && avisarEnPantalla) {
+                avisarEnPantalla();
+                avisarEnPantalla = null;
+              }
+            },
+            { threshold: 0.35 }
+          ).observe(metricsRow);
+
+          const cicloMetricas = async () => {
+            while (true) {
+              await esperarEnPantalla();
+              for (const metrica of metricas) {
+                await contar(metrica);
+                await esperar(entreCifrasMs);
+              }
+              await esperar(pausaFinalMs);
+              await esperarEnPantalla();
+              metricItems.forEach((item) => item.classList.remove("is-visible"));
+              await esperar(salidaMs);
+            }
+          };
+          if (metricas.length) cicloMetricas();
         };
-        if (metricas.length) cicloMetricas();
+
+        document.querySelectorAll(".fleet-metrics-row, .hp-case__stats").forEach(iniciarSecuencia);
       })();
     </script>
   </body>

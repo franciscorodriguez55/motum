@@ -8,208 +8,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
-  <style>
-    body { background: #F5F5F7; }
-
-    .apps-hero-section {
-      padding-block: clamp(2rem, 4vw, 3rem) 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-    .apps-hero-title {
-      font-size: clamp(1.85rem, 3.4vw, 2.95rem);
-      font-weight: 700;
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-      color: var(--deep-blue-motum);
-      max-width: 780px;
-      margin: 0;
-    }
-    .apps-hero-title span { color: #6E6E73; font-weight: 600; }
-
-    .efl-banner-wrap { padding-block: 0 0.75rem; }
-    .efl-banner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap; text-decoration: none; color: #FFFFFF; border-radius: 22px; padding: clamp(1.1rem, 2.6vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem); background: linear-gradient(160deg, #0056B8 0%, #003C82 55%, #081E43 100%); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-    .efl-banner:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(8, 30, 67, 0.22); }
-    .efl-banner__text { display: grid; gap: 0.3rem; max-width: 62ch; }
-    .efl-banner__eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--celeste); }
-    .efl-banner__title { font-family: var(--font-titulos); font-size: clamp(1.3rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.2; }
-    .efl-banner__desc { font-size: 0.9rem; line-height: 1.5; color: rgba(242, 246, 251, 0.88); }
-    .efl-banner__cta { display: inline-flex; align-items: center; gap: 0.4rem; background: #FFFFFF; color: var(--marino); padding: 0.7rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: 0.86rem; white-space: nowrap; }
-
-    .apps-dock-wrapper { padding-block: 0.5rem 2rem; }
-    .apps-menu-strip { display: flex; align-items: center; gap: 1.15rem; overflow-x: auto; scrollbar-width: none; padding: 0.5rem 0; }
-    .apps-menu-strip::-webkit-scrollbar { display: none; }
-
-    .app-launcher-btn {
-      flex: 0 0 auto;
-      min-width: 102px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.55rem;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 0.25rem;
-      transition: transform 0.2s ease;
-    }
-    .app-launcher-btn:hover { transform: translateY(-3px); }
-
-    .app-squircle-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: #F4F5F7;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: -0.03em;
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
-    }
-    .app-launcher-btn:hover .app-squircle-icon { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14); }
-    .app-launcher-btn span { font-size: 0.8rem; font-weight: 600; color: #1D1D1F; }
-
-    .apps-shelf-section { margin-bottom: 3rem; }
-    .apps-shelf-header {
-      margin-bottom: 1.15rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .apps-shelf-title { font-size: clamp(1.35rem, 2.1vw, 1.8rem); font-weight: 700; color: var(--deep-blue-motum); margin: 0; }
-    .apps-shelf-title span { color: #6E6E73; font-weight: 500; }
-
-    .apps-track {
-      display: flex;
-      gap: 1rem;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      padding-block: 0.5rem 1.1rem;
-      padding-inline: var(--gutter-x);
-    }
-    .apps-track::-webkit-scrollbar { display: none; }
-
-    .play-app-card {
-      flex: 1 0 min(290px, 80vw);
-      background: #FFFFFF;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .play-app-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 47, 95, 0.12); }
-
-    .play-banner { height: 120px; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.95rem; position: relative; }
-    .play-banner-tile { width: 50px; height: 50px; border-radius: 13px; background: #F4F5F7; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800; font-style: italic; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16); flex-shrink: 0; }
-    .play-banner-wordmark { color: #FFFFFF; font-size: 1.05rem; font-weight: 800; font-style: italic; line-height: 1.08; text-transform: uppercase; letter-spacing: 0.01em; }
-
-    .play-card-body { padding: 1.1rem 1.15rem 1.15rem; display: flex; flex-direction: column; flex: 1; }
-    .play-meta-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.75rem; }
-    .play-mini-tile { width: 40px; height: 40px; border-radius: 11px; background: #F4F5F7; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 800; font-style: italic; flex-shrink: 0; }
-    .play-app-name { font-size: 1rem; font-weight: 700; color: #1D1D1F; margin: 0; line-height: 1.2; }
-    .play-dev-sub { font-size: 0.72rem; color: #64748B; display: block; margin-top: 0.15rem; }
-    .play-app-desc { font-size: 0.82rem; color: #34405C; line-height: 1.5; margin-bottom: 0.85rem; }
-
-    .play-features { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.78rem; color: #1E293B; }
-    .play-features li { display: flex; align-items: flex-start; gap: 0.5rem; }
-    .play-features i { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; }
-
-    .play-actions { margin-top: auto; padding-top: 0.85rem; border-top: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .btn-playstore { flex-shrink: 0; white-space: nowrap; background: #1D1D1F; color: #FFFFFF; text-decoration: none; padding: 0.5rem 0.85rem; border-radius: 12px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.45rem; transition: background 0.2s ease, transform 0.15s ease; }
-    .btn-playstore:hover { background: #000000; transform: translateY(-1px); }
-    .btn-demo-text { background: transparent; border: none; color: var(--azul-motum); font-size: 0.8rem; font-weight: 600; cursor: pointer; padding: 0.4rem 0.2rem; white-space: nowrap; }
-    .btn-demo-text:hover { text-decoration: underline; }
-
-    .shelf-bottom-controls[hidden] { display: none; }
-    .shelf-bottom-controls { margin-top: 0.4rem; display: flex; justify-content: flex-end; align-items: center; gap: 0.85rem; }
-    .shelf-circle-btn { width: 40px; height: 40px; border-radius: 50%; background: #D9D9DE; border: none; color: #515154; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, opacity 0.2s ease; }
-    .shelf-circle-btn:hover:not(:disabled) { background: #C7C7CC; color: #1D1D1F; transform: scale(1.04); }
-    .shelf-circle-btn:disabled { opacity: 0.38; cursor: default; }
-    .shelf-circle-btn i { width: 20px; height: 20px; stroke-width: 2.6; }
-
-    .secondary-tech-wrapper { padding-bottom: 3.5rem; }
-    .secondary-tech-section { background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 22px; padding: clamp(1.35rem, 3vw, 2.25rem); margin-bottom: 2.25rem; }
-    .secondary-tech-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid var(--border-light); }
-    .secondary-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.15rem; }
-    @media (max-width: 1080px) { .secondary-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .secondary-grid-4 { grid-template-columns: 1fr; } }
-
-    .compact-tech-card { background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem; }
-    .compact-tech-card h4 { font-size: 0.95rem; color: var(--deep-blue-motum); margin: 0.45rem 0 0.3rem; }
-    .compact-tech-card p { font-size: 0.8rem; color: var(--text-body); line-height: 1.48; margin: 0; }
-    .link-subtle { font-size: 0.78rem; font-weight: 600; color: var(--azul-motum); background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 0.3rem; }
-    .link-subtle:hover { text-decoration: underline; }
-
-    .demo-request-box { background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 22px; padding: clamp(1.35rem, 3vw, 2.25rem); display: grid; grid-template-columns: 1fr 1.1fr; gap: 2rem; align-items: center; }
-    @media (max-width: 880px) { .demo-request-box { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="/src/styles/soluciones.css">
 </head>
-<body>
+<body class="page-soluciones">
   <load src="src/partials/header.html" />
 
   <main>
-    <section class="motum-container apps-hero-section">
-      <h1 class="apps-hero-title">
-        Soluciones MOTUM. <span>Ecosistema de aplicaciones móviles para cada área de tu flota.</span>
-      </h1>
-
-      <a href="https://play.google.com/store/search?q=Motum&c=apps" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-        <i data-lucide="smartphone" style="width:16px; height:16px; color:var(--azul-motum);"></i>
-        Ver catálogo en Google Play →
-      </a>
-    </section>
-
-    <section class="motum-container efl-banner-wrap" aria-label="Enlace Freightliner">
-      <a class="efl-banner" href="enlace-freightliner.html">
-        <div class="efl-banner__text">
-          <span class="efl-banner__eyebrow">Alianza Freightliner × Motum</span>
-          <strong class="efl-banner__title">Enlace Freightliner</strong>
-          <span class="efl-banner__desc">La plataforma que nace de la alianza entre Freightliner y Motum, con integración de fábrica y su propio Academy.</span>
-        </div>
-        <span class="efl-banner__cta">Conocer Enlace <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></span>
-      </a>
-    </section>
-
-    <section class="motum-container apps-dock-wrapper">
-      <div class="apps-menu-strip">
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-manager')">
-          <div class="app-squircle-icon" style="color:#0057E7;">Mn</div>
-          <span>Motum Manager</span>
-        </button>
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-monitor')">
-          <div class="app-squircle-icon" style="color:#149B7E;">Mt</div>
-          <span>Motum Monitor</span>
-        </button>
-        <button class="app-launcher-btn" onclick="scrollToApp('card-app-driver')">
-          <div class="app-squircle-icon" style="color:#14B82A;">Dv</div>
-          <span>Motum Driver</span>
-        </button>
-        <button class="app-launcher-btn" onclick="document.getElementById('web-services').scrollIntoView({behavior:'smooth'})">
-          <div class="app-squircle-icon" style="color:#002F5F; font-style:normal; font-size:1.15rem;">
-            <i data-lucide="code-2" style="width:28px; height:28px;"></i>
+    <section class="sol-hero" aria-labelledby="sol-titulo">
+      <div class="sol-hero__in">
+        <div>
+          <h1 id="sol-titulo">Soluciones Motum para cada área de tu flota</h1>
+          <p>Un ecosistema de aplicaciones móviles e integraciones para dirección, monitoreo, operadores y sistemas.</p>
+          <div class="sol-hero__acciones">
+            <a class="sol-btn" href="#aplicaciones">Ver aplicaciones <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <a class="sol-btn sol-btn--linea" href="https://play.google.com/store/search?q=Motum&c=apps" target="_blank" rel="noopener noreferrer"><i data-lucide="smartphone" aria-hidden="true"></i> Google Play</a>
           </div>
-          <span>Web Services</span>
-        </button>
+        </div>
+        <div class="sol-accesos" aria-label="Accesos directos">
+          <button type="button" class="sol-acceso" onclick="scrollToApp('card-app-manager')">
+            <span class="sol-acceso__icono" style="color:#0057E7;">Mn</span><span><strong>Motum Manager</strong><small>Dirección y gerencia</small></span>
+          </button>
+          <button type="button" class="sol-acceso" onclick="scrollToApp('card-app-monitor')">
+            <span class="sol-acceso__icono" style="color:#149B7E;">Mt</span><span><strong>Motum Monitor</strong><small>Monitoreo y supervisión</small></span>
+          </button>
+          <button type="button" class="sol-acceso" onclick="scrollToApp('card-app-driver')">
+            <span class="sol-acceso__icono" style="color:#14B82A;">Dv</span><span><strong>Motum Driver</strong><small>Operadores en ruta</small></span>
+          </button>
+          <button type="button" class="sol-acceso" onclick="scrollToApp('card-app-supervisor')">
+            <span class="sol-acceso__icono" style="color:#E53946;">Sv</span><span><strong>Motum Supervisor</strong><small>Supervisión en campo</small></span>
+          </button>
+          <a class="sol-acceso sol-acceso--ancho" href="#web-services">
+            <span class="sol-acceso__icono"><i data-lucide="code-2" aria-hidden="true"></i></span><span><strong>Web Services e integraciones</strong><small>Conecta tu ERP, TMS o torre de control</small></span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="apps-shelf-section">
-      <div class="motum-container apps-shelf-header">
-        <h2 class="apps-shelf-title">Suite de aplicaciones. <span>Descárgalas y conecta tu operación en tiempo real.</span></h2>
+    <section class="sol-apps" id="aplicaciones" aria-labelledby="apps-titulo">
+      <div class="sol-head sol-head--centro">
+        <h2 id="apps-titulo">Suite de aplicaciones</h2>
+        <p>Descárgalas y conecta tu operación en tiempo real.</p>
       </div>
 
       <div class="apps-track" id="track-apps" onscroll="updateShelfButtons('track-apps')">
@@ -325,62 +163,77 @@
       </div>
     </section>
 
-    <div class="motum-container secondary-tech-wrapper">
-      <section class="secondary-tech-section" id="web-services">
-        <div class="secondary-tech-header">
-          <div>
-            <span style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Conectividad Empresarial & APIs</span>
-            <h3 style="font-size:1.25rem; color:var(--deep-blue-motum); margin:0.15rem 0 0;">Web Services e Integraciones con tus Sistemas</h3>
-          </div>
-          <span style="font-size:0.82rem; color:var(--text-body);">Conecta la telemetría de tus equipos GPS con tu ERP, TMS o torre de control.</span>
-        </div>
+    <section class="sol-enlace" aria-labelledby="enlace-titulo">
+      <div class="sol-enlace__texto">
+        <p class="sol-ceja">Alianza Freightliner × Motum</p>
+        <h2 id="enlace-titulo">Enlace Freightliner</h2>
+        <p>La plataforma que nace de la alianza entre Freightliner y Motum, con integración de fábrica y su propio Academy.</p>
+        <a class="sol-btn" href="enlace-freightliner.html">Conocer Enlace <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
 
-        <div class="secondary-grid-4">
-          <div class="compact-tech-card" id="ws-generico">
-            <div><i data-lucide="plug" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Web Service Genérico</h4><p>Consumo estándar documentado (REST/JSON) de posiciones GPS, ignición y alertas listo para integrar en días.</p></div>
-            <button class="link-subtle" onclick="selectSolutionOption('Web Service Genérico')">Solicitar documentación →</button>
-          </div>
-          <div class="compact-tech-card" id="ws-medida">
-            <div><i data-lucide="code-2" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Web Service a la Medida</h4><p>Diseño personalizado de endpoints, webhooks y reglas de negocio adaptados a la estructura de tu operación.</p></div>
-            <button class="link-subtle" onclick="selectSolutionOption('Diseño de Web Service a la Medida')">Cotizar desarrollo →</button>
-          </div>
-          <div class="compact-tech-card" id="integraciones-erp">
-            <div><i data-lucide="workflow" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Integraciones ERP / TMS</h4><p>Sincronización con SAP, Oracle, sistemas logísticos y torres de monitoreo de clientes 3PL.</p></div>
-            <button class="link-subtle" onclick="selectSolutionOption('Integración ERP / TMS / 3PL')">Consultar conectividad →</button>
-          </div>
-          <div class="compact-tech-card" id="oem-freightliner">
-            <div><i data-lucide="truck" style="width:20px; height:20px; color:var(--azul-motum);"></i><h4>Enlace Freightliner OEM</h4><p>Integración nativa de fábrica (Motum Plug / Clon) en unidades Cascadia y M2 sin intervenir arneses.</p></div>
-            <a class="link-subtle" href="enlace-freightliner.html#integracion-fabrica">Conocer Enlace Freightliner →</a>
-          </div>
-        </div>
-      </section>
+    <section class="sol-ws" id="web-services" aria-labelledby="ws-titulo">
+      <div class="sol-ws__intro">
+        <p class="sol-ceja">Conectividad empresarial y APIs</p>
+        <h2 id="ws-titulo">Web Services e integraciones con tus sistemas</h2>
+        <p>Conecta la telemetría de tus equipos GPS con tu ERP, TMS o torre de control.</p>
+      </div>
+      <div class="sol-ws__tiles">
+          <article class="sol-tile" id="ws-generico">
+            <i data-lucide="plug" aria-hidden="true"></i>
+            <h3>Web Service Genérico</h3>
+            <p>Consumo estándar documentado (REST/JSON) de posiciones GPS, ignición y alertas listo para integrar en días.</p>
+            <button type="button" class="sol-tile__btn" onclick="selectSolutionOption('Web Service Genérico')">Solicitar documentación</button>
+          </article>
+          <article class="sol-tile" id="ws-medida">
+            <i data-lucide="code-2" aria-hidden="true"></i>
+            <h3>Web Service a la Medida</h3>
+            <p>Diseño personalizado de endpoints, webhooks y reglas de negocio adaptados a la estructura de tu operación.</p>
+            <button type="button" class="sol-tile__btn" onclick="selectSolutionOption('Diseño de Web Service a la Medida')">Cotizar desarrollo</button>
+          </article>
+          <article class="sol-tile" id="integraciones-erp">
+            <i data-lucide="workflow" aria-hidden="true"></i>
+            <h3>Integraciones ERP / TMS</h3>
+            <p>Sincronización con SAP, Oracle, sistemas logísticos y torres de monitoreo de clientes 3PL.</p>
+            <button type="button" class="sol-tile__btn" onclick="selectSolutionOption('Integración ERP / TMS / 3PL')">Consultar conectividad</button>
+          </article>
+          <article class="sol-tile" id="oem-freightliner">
+            <i data-lucide="truck" aria-hidden="true"></i>
+            <h3>Enlace Freightliner OEM</h3>
+            <p>Integración nativa de fábrica (Motum Plug / Clon) en unidades Cascadia y M2 sin intervenir arneses.</p>
+            <a class="sol-tile__btn" href="enlace-freightliner.html#integracion-fabrica">Conocer Enlace Freightliner</a>
+          </article>
+      </div>
+    </section>
 
-      <section class="demo-request-box" id="solicitar-demo">
-        <div>
-          <div class="eyebrow-pill">Soporte y Activación</div>
-          <h3 style="font-size:1.45rem; color:var(--deep-blue-motum); margin-bottom:0.5rem;">Solicita acceso a nuestras Apps o Web Services</h3>
-          <p style="font-size:0.88rem; color:var(--text-body); line-height:1.55; margin-bottom:1rem;">¿Ya descargaste las aplicaciones de Google Play y necesitas credenciales de prueba o activarlas para tu flota? Nuestro equipo te acompaña en la configuración.</p>
-          <p style="font-size:0.82rem; color:var(--text-muted);">¿Buscas cotizar el hardware GPS para tus unidades? <a href="cotizador.html" style="color:var(--azul-motum); font-weight:600;">Ir al Cotizador 3D →</a></p>
-        </div>
-
-        <form onsubmit="event.preventDefault(); alert('Solicitud enviada al equipo de Soluciones MOTUM.');" style="display:grid; gap:0.85rem;">
-          <select id="ws-type-select" style="padding:0.78rem; border-radius:10px; border:1px solid var(--border-light); font-family:inherit; font-size:0.88rem; color:var(--text-primary); width:100%;">
-            <option value="Demo App Motum Manager">App: Motum Manager (Mn)</option>
-            <option value="Demo App Motum Monitor">App: Motum Monitor (Mt)</option>
-            <option value="Demo App Motum Driver">App: Motum Driver (Dv)</option>
-            <option value="Demo App Motum Supervisor">App: Motum Supervisor (Sv)</option>
-            <option value="Web Service Genérico">Integración: Web Service Genérico</option>
-            <option value="Diseño de Web Service a la Medida">Integración: Diseño de Web Service a la Medida</option>
-            <option value="Integración ERP / TMS / 3PL">Integración: ERP / TMS / Torre 3PL</option>
-            <option value="Enlace Freightliner OEM">Integración: Enlace Freightliner OEM</option>
-          </select>
-          <input type="text" placeholder="Nombre y Empresa" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
-          <input type="email" placeholder="Correo corporativo" required style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); width:100%;">
-          <textarea rows="3" placeholder="Cuéntanos qué aplicación o integración deseas habilitar para tu flota..." style="padding:0.75rem; border-radius:10px; border:1px solid var(--border-light); font-family:inherit; width:100%;"></textarea>
-          <button type="submit" class="btn-primary" style="justify-content:center;">Solicitar Activación o Demo</button>
-        </form>
-      </section>
-    </div>
+    <section class="sol-demo" id="solicitar-demo" aria-labelledby="demo-titulo">
+      <div class="sol-demo__texto">
+        <p class="sol-ceja">Soporte y activación</p>
+        <h2 id="demo-titulo">Solicita acceso a nuestras apps o Web Services</h2>
+        <p>¿Ya descargaste las aplicaciones de Google Play y necesitas credenciales de prueba o activarlas para tu flota? Nuestro equipo te acompaña en la configuración.</p>
+        <p class="sol-demo__nota">¿Buscas cotizar el hardware GPS para tus unidades? <a href="cotizador.html">Ir al Cotizador 3D</a></p>
+      </div>
+      <form class="sol-form" onsubmit="event.preventDefault(); alert('Solicitud enviada al equipo de Soluciones MOTUM.');">
+        <label for="ws-type-select">¿Qué necesitas?</label>
+        <select id="ws-type-select">
+          <option value="Demo App Motum Manager">App: Motum Manager (Mn)</option>
+          <option value="Demo App Motum Monitor">App: Motum Monitor (Mt)</option>
+          <option value="Demo App Motum Driver">App: Motum Driver (Dv)</option>
+          <option value="Demo App Motum Supervisor">App: Motum Supervisor (Sv)</option>
+          <option value="Web Service Genérico">Integración: Web Service Genérico</option>
+          <option value="Diseño de Web Service a la Medida">Integración: Diseño de Web Service a la Medida</option>
+          <option value="Integración ERP / TMS / 3PL">Integración: ERP / TMS / Torre 3PL</option>
+          <option value="Enlace Freightliner OEM">Integración: Enlace Freightliner OEM</option>
+        </select>
+        <label for="sol-nombre">Nombre y empresa</label>
+        <input type="text" id="sol-nombre" autocomplete="name" required>
+        <label for="sol-correo">Correo corporativo</label>
+        <input type="email" id="sol-correo" autocomplete="email" required>
+        <label for="sol-mensaje">¿Qué aplicación o integración quieres habilitar?</label>
+        <textarea id="sol-mensaje" rows="4"></textarea>
+        <button type="submit" class="sol-btn sol-btn--azul">Solicitar activación o demo</button>
+      </form>
+    </section>
   </main>
 
   <load src="src/partials/footer.html" />
@@ -402,7 +255,7 @@
     }
     function scrollToApp(cardId) {
       const card = document.getElementById(cardId);
-      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
     }
     function selectSolutionOption(optionName) {
       const select = document.getElementById('ws-type-select');

@@ -463,18 +463,30 @@
   isolation: isolate;
 }
 /* El punto de Ania: degradado de marca como elemento decorativo detrás de la tarjeta, nunca detrás de texto */
-.hp-ania::after {
-  content: "";
+/* Ícono de Ania en reposo: núcleo y dos halos que respiran. --n es el diámetro del núcleo.
+   Proporciones de ania.html: núcleo 46, halos de 18 a 22 y de 36 a 44 */
+.hp-ania__orbe {
+  --n: clamp(130px, 13vw, 220px);
   position: absolute;
   z-index: -1;
-  width: clamp(320px, 38vw, 560px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  right: calc(var(--gutter-x) - 6vw);
+  width: var(--n);
+  height: var(--n);
+  right: calc(var(--gutter-x) + 2vw);
   top: 50%;
   transform: translateY(calc(-50% + var(--parallax-y, 0px)));
-  background: var(--ania-degradado);
-  opacity: 0.9;
+}
+.hp-ania__orbe span, .hp-ania__orbe span::before, .hp-ania__orbe span::after { position: absolute; inset: 0; border-radius: 50%; }
+.hp-ania__orbe span { animation: hpRespira 4.2s ease-in-out infinite; }
+.hp-ania__orbe::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2D3A9E; animation: hpHalo2 4.2s ease-in-out infinite; }
+.hp-ania__orbe span::before { content: ""; background: #2252E8; animation: hpHalo1 4.2s ease-in-out infinite; }
+.hp-ania__orbe span::after { content: ""; background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, var(--ania-lavanda) 22%, var(--ania-indigo) 55%, var(--ania-azul) 100%); }
+@keyframes hpRespira { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.03); } }
+@keyframes hpHalo1 { 0%, 100% { transform: scale(1.783); opacity: 0.4; } 50% { transform: scale(1.957); opacity: 0.52; } }
+@keyframes hpHalo2 { 0%, 100% { transform: scale(2.488); opacity: 0.26; } 50% { transform: scale(3.000); opacity: 0.34; } }
+@media (prefers-reduced-motion: reduce) {
+  .hp-ania__orbe span, .hp-ania__orbe::before, .hp-ania__orbe span::before { animation: none; }
+  .hp-ania__orbe::before { transform: scale(2.739); opacity: 0.3; }
+  .hp-ania__orbe span::before { transform: scale(1.870); opacity: 0.46; }
 }
 /* Dónde trabaja Ania: tarjetas opacas sobre el degradado (nunca texto sobre el degradado) */
 .hp-ania__places {
@@ -488,9 +500,13 @@
   gap: 1rem;
   align-items: flex-start;
   padding: 1.35rem 1.5rem;
-  background: #FFFFFF;
+  /* Vidrio esmerilado: deja ver el círculo y el fondo. El tono lavanda evita que se vea gris sobre el azul */
+  background: linear-gradient(120deg, rgba(232, 233, 255, 0.82), rgba(240, 240, 255, 0.66));
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 20px;
-  box-shadow: 0 22px 48px rgba(11, 26, 74, 0.35);
+  box-shadow: 0 16px 36px rgba(11, 26, 74, 0.22);
   color: var(--ania-pizarra);
 }
 .hp-place__icon {
@@ -500,7 +516,7 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: var(--ania-niebla);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--ania-azul);
 }
 .hp-place__icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
@@ -513,7 +529,7 @@
   margin-top: 0.75rem;
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
-  background: var(--ania-niebla);
+  background: rgba(255, 255, 255, 0.75);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--ania-profundo);
@@ -529,7 +545,7 @@
 }
 .hp-place__voice::after { content: none; }
 /* Ámbar solo para alertas */
-.hp-place__voice--alerta { background: rgba(245, 165, 36, 0.14); color: var(--ania-medianoche); }
+.hp-place__voice--alerta { background: #FFEFD3; color: var(--ania-medianoche); }
 .hp-place__voice--alerta::before { background: var(--ania-ambar, #F5A524); animation: hpLate 1.4s ease-in-out infinite; }
 @keyframes hpLate { 50% { box-shadow: 0 0 0 5px rgba(245, 165, 36, 0.25); } }
 @media (prefers-reduced-motion: reduce) { .hp-place__voice--alerta::before { animation: none; } }
@@ -644,7 +660,7 @@
 /* ============ RESPONSIVO ============ */
 @media (max-width: 1100px) {
   .hp-hero::after { display: none; }
-  .hp-ania::after { opacity: 0.35; right: -30%; top: auto; bottom: -10%; transform: none; }
+  .hp-ania__orbe { --n: clamp(130px, 30vw, 210px); right: 12vw; top: auto; bottom: clamp(150px, 30vw, 210px); transform: none; }
   .hp-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-ania, .hp-split, .hp-case { grid-template-columns: 1fr; }
   .hp-hero__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

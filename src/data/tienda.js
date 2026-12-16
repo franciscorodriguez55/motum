@@ -2,13 +2,13 @@
 // Fuente: Catálogo de productos Telematics 2026 (DC-03-PRD v6), página Motum Spot Track,
 // que ahora se comercializa como Motum Tag.
 // PENDIENTE: confirmar si los precios incluyen IVA y si hay costo de envío.
-// PENDIENTE: reemplazar equipo-temporal.webp por la foto real del Motum Tag.
+// PENDIENTE: reemplazar public/imagenes/productos/equipos/motum-tag.webp por la foto real.
 export const TIENDA = {
   tag: {
     id: 'tag',
     nombre: 'Motum Tag',
     resumen: 'Rastreador súper pequeño y ligero, sin cables ni SIM.',
-    imagen: '/imagenes/productos/equipo-temporal.webp',
+    imagen: 'imagenes/productos/equipos/motum-tag.webp',
     precio: 1150,
     incluye: 'Incluye 24 meses de servicio',
     promo: {

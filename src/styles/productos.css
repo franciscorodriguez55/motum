@@ -147,57 +147,6 @@
 }
 .pd-bslide.is-active .pd-bslide__product { opacity: 1; transform: none; }
 
-/* Controles: puntitos al centro y flechas discretas a los lados */
-.pd-banner__controls {
-  position: absolute;
-  left: 50%;
-  bottom: 1.25rem;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.3rem 0.4rem;
-  border-radius: 999px;
-  background: rgba(8, 30, 67, 0.28);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.pd-banner__dots { display: flex; align-items: center; gap: 0.45rem; order: 2; }
-.pd-banner__dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  overflow: hidden;
-  transition: width 0.3s ease, background-color 0.2s ease;
-}
-.pd-banner__dot span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pd-banner__dot::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; background: #FFFFFF; border-radius: inherit; }
-.pd-banner__dot:hover { background: rgba(255, 255, 255, 0.7); }
-.pd-banner__dot.is-active { width: 26px; background: rgba(255, 255, 255, 0.4); }
-.pd-banner__dot.is-active::after { width: 100%; transition: width 6.5s linear; }
-.pd-banner.is-paused .pd-banner__dot.is-active::after { transition: none; }
-.pd-banner__arrows { display: contents; }
-.pd-banner__arrow {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.7);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.pd-banner__arrow[data-dir="-1"] { order: 1; }
-.pd-banner__arrow[data-dir="1"] { order: 3; }
-.pd-banner__arrow:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.12); }
-.pd-banner__arrow svg { width: 16px; height: 16px; }
 .pd-banner :focus-visible { outline: 3px solid var(--celeste); outline-offset: 3px; }
 
 /* ============ SUBMENÚ ============ */
@@ -238,6 +187,8 @@
   scroll-margin-top: calc(var(--header-row-h) + 56px);
 }
 .pd-section--soft { background: var(--niebla-motum); }
+/* Fondo azul claro para distinguir una sección de las blancas que la rodean */
+.pd-section--tono { background: #E6EDF8; }
 .pd-section__head { margin-bottom: clamp(2rem, 3.5vw, 3rem); }
 
 .pd-grid {
@@ -666,6 +617,7 @@
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter-x);
     margin: 0 calc(var(--gutter-x) * -1) 1.25rem;
     padding: 0.25rem var(--gutter-x);
     scrollbar-width: none;
@@ -684,7 +636,7 @@
   .spec-modal__actions .pd-btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pd-card, .pd-card__media img, .pd-btn, .spec-modal, .pd-bslide, .pd-bslide__bg, .pd-bslide__product, .pd-banner__dot::after { transition: none; animation: none; }
+  .pd-card, .pd-card__media img, .pd-btn, .spec-modal, .pd-bslide, .pd-bslide__bg, .pd-bslide__product { transition: none; animation: none; }
 }
 
 /* ============ EXPERIENCIA DE TIENDA ============ */
@@ -822,8 +774,7 @@
 .pd-acc .pd-shop__media { height: clamp(170px, 14vw, 240px); }
 .pd-acc .pd-shop__media img { max-height: clamp(170px, 14vw, 240px); }
 .pd-acc .pd-shop { justify-content: center; }
-.pd-acc .pd-shop { background: #FFFFFF; }
-.pd-acc .pd-shop--hl { background: #E4ECF7; }
+.pd-acc .pd-shop, .pd-acc .pd-shop--hl { background: #FFFFFF; }
 
 /* Catálogo completo */
 .pd-shop-track {
@@ -887,6 +838,11 @@
 .pd-shop--cta .pd-shop__sub { color: rgba(255, 255, 255, 0.8); max-width: 24ch; }
 .pd-shop--cta .pd-shop__btn { margin-top: 1.25rem; background: #FFFFFF; color: var(--marino); }
 .pd-shop--cta .pd-shop__btn:hover { background: var(--celeste); }
+
+/* Tipo de operación sobre fondo azul: panel blanco y equipos en tono suave */
+.pd-section--tono .pd-panel { background: #FFFFFF; }
+.pd-section--tono .pd-kit__item { background: var(--niebla-motum); }
+.pd-section--tono .pd-kit__icon { background: #FFFFFF; }
 
 /* Menú de secciones justo antes de "¿Qué tipo de operación tienes?" */
 .pd-subnav + .pd-section { padding-top: clamp(2.5rem, 4vw, 3.5rem); }

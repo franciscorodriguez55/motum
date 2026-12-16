@@ -74,6 +74,7 @@
 .sg-detalle { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: clamp(2.25rem, 4vw, 3.25rem); }
 .sg-detalle h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.35; margin-bottom: 0.5rem; }
 .sg-detalle p { color: var(--pizarra-motum); }
+.sg-detalle a { color: var(--azul-motum); font-weight: 600; }
 
 .sg-preguntas { grid-template-columns: 0.7fr 1.3fr; align-items: start; }
 .sg-preguntas .csm-acc__item { background: #FFFFFF; border-radius: 12px; }

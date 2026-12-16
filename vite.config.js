@@ -19,6 +19,7 @@ export default defineConfig({
         soluciones: resolve(__dirname, 'soluciones.html'),
         enlaceFreightliner: resolve(__dirname, 'enlace-freightliner.html'),
         aseguradoras: resolve(__dirname, 'aseguradoras.html'),
+        panelAseguradoras: resolve(__dirname, 'panel-aseguradoras.html'),
         casosExito: resolve(__dirname, 'casos-exito.html'),
         blog: resolve(__dirname, 'blog.html'),
         articulo: resolve(__dirname, 'articulo.html'),

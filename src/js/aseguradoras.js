@@ -68,4 +68,6 @@ copiar.addEventListener('click', async () => {
   }
 });
 
+// El panel enlaza aquí con ?tipo=aseguradora
+if (new URLSearchParams(location.search).get('tipo') === 'aseguradora') form.elements.tipo.value = 'aseguradora';
 ajustarCampos();

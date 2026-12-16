@@ -18,6 +18,26 @@ window.goWithReturn = function (targetUrl, currentLabel) {
   window.location.href = `${targetUrl}${separator}volver=${encodeURIComponent(currentFile)}&desde=${encodeURIComponent(currentLabel)}`;
 };
 
+// Inicio: cuando el visitante baja y deja atrás la sección del video, Ania lo saluda.
+// En computadora se abre el chat; en celular solo aparece el globito con el saludo, para no tapar la página.
+// Ocurre una vez por carga de página; si ya abrió el chat por su cuenta, no se vuelve a abrir.
+const SALUDO_GLOBITO = 'Hola, soy Ania. ¿Te ayudo a encontrar la mejor solución para tu flota?';
+const ES_CELULAR = '(max-width: 600px), (max-height: 500px)'; // vertical u horizontal
+
+function abrirAniaAlPasarVideo(ania) {
+  const seccionVideo = document.querySelector('.home-pro .hp-hero');
+  if (!ania || !seccionVideo || !('IntersectionObserver' in window)) return;
+  const observador = new IntersectionObserver((entradas) => {
+    const { isIntersecting, boundingClientRect } = entradas[entradas.length - 1];
+    if (isIntersecting || boundingClientRect.bottom > window.innerHeight / 2) return;
+    observador.disconnect();
+    if (ania.wasOpened()) return;
+    if (window.matchMedia(ES_CELULAR).matches) ania.greetBubble(SALUDO_GLOBITO, 12000);
+    else ania.open({ focus: false });
+  }, { rootMargin: '-80px 0px 0px 0px' }); // 80px: lo que tapa el encabezado fijo
+  observador.observe(seccionVideo);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const rawPath = window.location.pathname.split('/').pop();
   const currentPage = (!rawPath || rawPath === '') ? 'index.html' : rawPath;
@@ -205,10 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initBienvenida();
 
   // ANIA comercial: conversa con el servicio de ANIA (Gemini) y canaliza prospectos al ejecutivo
-  initAniaWidget({
+  const ania = initAniaWidget({
     greeting: SALUDO_ANIA,
     onSendMessage: (text) => enviarAAnia(text)
   });
+  abrirAniaAlPasarVideo(ania);
 
   refreshIcons();
 });

@@ -128,6 +128,9 @@ var css =
   rg(P.lavanda, 0.55) +
   '!important;pointer-events:none!important;opacity:0;transform:translate(8px,-50%)!important;transition:opacity .24s,transform .24s}' +
   '.ania-widget .ania-bubble.show{opacity:1!important;transform:translate(0,-50%)!important}' +
+  '.ania-widget .ania-bubble.show.saludo{pointer-events:auto!important;cursor:pointer!important;font-size:14px!important;padding:11px 15px!important;background:' +
+  P.niebla +
+  '!important}' +
   '[hidden]{display:none!important}' +
   '.ania-widget .ania-panel{position:absolute!important;right:0!important;left:auto!important;top:auto!important;bottom:' +
   (BTN + 18) +
@@ -795,6 +798,7 @@ function mountWidget(o) {
 
   var pl = plasma(cv);
   var isOpen = false,
+    wasOpened = false,
     busy = false,
     autoStep = 0,
     ft = 0,
@@ -803,6 +807,7 @@ function mountWidget(o) {
   var autoCycle = ['listening', 'thinking', 'speaking'];
 
   function renderCaption(text) {
+    bubble.classList.remove('saludo');
     var cfg = STATE_CFG[pl.getState()] || STATE_CFG.idle;
     var msg = typeof text === 'string' ? text : cfg.caption;
     if (msg && !isOpen) {
@@ -880,19 +885,43 @@ function mountWidget(o) {
   setState(o.initialState || 'idle');
   scheduleIdleAttention();
 
-  function open() {
+  // open({ focus: false }) abre sin llevar el cursor al campo (apertura automática: evita el teclado en celular)
+  function open(opts) {
     if (isOpen) return;
     isOpen = true;
+    wasOpened = true;
     panel.classList.add('open');
     panel.removeAttribute('inert');
     fab.setAttribute('aria-expanded', 'true');
     fab.setAttribute('aria-label', 'Cerrar chat con Ania');
     clearIdleTimers();
     setState('idle', true);
+    if (opts && opts.focus === false) return;
     ft = setTimeout(function () {
       inp.focus({ preventScroll: true });
     }, 60);
   }
+  // Saludo en el globito sin abrir el chat (celular); al tocarlo se abre el chat
+  function greetBubble(text, ms) {
+    if (isOpen || busy) return;
+    clearIdleTimers();
+    setState('speaking', true);
+    renderCaption(text);
+    bubble.classList.add('saludo');
+    phaseEndTimer = setTimeout(function () {
+      phaseEndTimer = 0;
+      if (isOpen || busy) return;
+      setState('idle', true);
+      scheduleIdleAttention();
+    }, ms || 12000);
+  }
+  // Sin esto, el toque ocultaría el globito antes de que llegue el clic
+  bubble.addEventListener('pointerdown', function (e) {
+    e.stopPropagation();
+  });
+  bubble.addEventListener('click', function () {
+    open();
+  });
   function close() {
     if (!isOpen) return;
     isOpen = false;
@@ -977,6 +1006,10 @@ function mountWidget(o) {
     close: close,
     toggle: function () {
       isOpen ? close() : open();
+    },
+    greetBubble: greetBubble,
+    wasOpened: function () {
+      return wasOpened;
     },
     setState: setState,
     setCaption: renderCaption,

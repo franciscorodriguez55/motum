@@ -363,6 +363,7 @@ img, svg, video, canvas {
 .mega-col--enlace .mega-label { color: var(--azul-motum); }
 .mega-col--enlace .mega-link:hover { background: #FFFFFF; }
 .mega-link--enlace strong { color: var(--azul-motum); }
+.mega-link--seguros .mega-icon { background: var(--azul-motum); color: #FFFFFF; }
 .nav-link:hover { background: var(--bg-soft); color: var(--azul-motum); }
 .nav-link.active { color: var(--azul-motum); font-weight: 600; }
 

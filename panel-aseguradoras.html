@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Centro de riesgo para aseguradoras</title>
+  <meta name="description" content="Demo del Centro de riesgo Motum para aseguradoras, con datos simulados." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/panel-riesgo.css">
+</head>
+<body class="pr">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <nav class="pr-lado" aria-label="Secciones del panel">
+    <a class="pr-lado__logo" href="aseguradoras.html" aria-label="Motum, volver a Aseguradoras"><img src="imagenes/Logo-motum.svg" alt="" width="108" height="48" /></a>
+    <a href="#mapa" data-ico="Map">Mapa</a>
+    <a href="#decisiones" data-ico="Bell">Decisiones</a>
+    <a href="#unidades" data-ico="Truck">Unidades</a>
+    <a href="#polizas" data-ico="FileText">Pólizas</a>
+    <a href="#renovaciones" data-ico="CalendarCheck">Renovaciones</a>
+    <a href="#socio" data-ico="Shield">Socio de riesgo</a>
+    <a href="#metodo" data-ico="BookOpen">Método</a>
+    <button type="button" id="pr-ania-btn" aria-expanded="false" aria-controls="pr-ania-caja"><span class="ania-dot" aria-hidden="true"></span>Pregúntale a Ania</button>
+    <a class="pr-lado__salir" href="aseguradoras.html" data-ico="ArrowLeft">Volver al sitio</a>
+  </nav>
+
+  <main id="contenido" class="pr-main">
+    <header class="pr-top">
+      <div>
+        <h1>Centro de riesgo</h1>
+        <p><span class="pr-demo">Datos simulados</span> Aseguradora Demo<span id="pr-alcance" aria-live="polite"></span></p>
+      </div>
+      <div class="pr-filtros">
+        <div class="pr-seg" role="group" aria-label="Identificación de los datos" data-filtro="anon"></div>
+        <div class="pr-seg" role="group" aria-label="Nivel de servicio" data-filtro="nivel"></div>
+        <div class="pr-seg" role="group" aria-label="Origen de los datos" data-filtro="fuente"></div>
+        <div class="pr-busca">
+          <label class="pr-vh" for="pr-buscar">Buscar unidad o asegurado</label>
+          <input type="search" id="pr-buscar" placeholder="Buscar unidad o asegurado" autocomplete="off" />
+          <ul id="pr-resultados" hidden></ul>
+        </div>
+      </div>
+    </header>
+
+    <section class="pr-kpis" id="pr-kpis" aria-label="Indicadores de la cartera"></section>
+
+    <section class="pr-mesa" aria-label="Mapa y decisiones">
+      <div class="pr-caja pr-dec" id="decisiones"></div>
+      <div class="pr-mapa" id="mapa">
+        <div class="pr-seg pr-mapa__estados" role="group" aria-label="Estado de las unidades" data-filtro="st"></div>
+        <svg id="pr-svg" viewBox="0 0 1000 660" role="img" aria-label="Mapa de México con el riesgo de la cartera"></svg>
+        <div class="pr-globo" id="pr-globo" hidden></div>
+        <div class="pr-mapa__zoom">
+          <button type="button" data-zoom="1" aria-label="Acercar" data-ico="Plus"></button>
+          <button type="button" data-zoom="-1" aria-label="Alejar" data-ico="Minus"></button>
+          <button type="button" data-zoom="0" aria-label="Ver todo México" data-ico="Maximize"></button>
+        </div>
+        <div class="pr-mapa__pie">
+          <div class="pr-seg" role="group" aria-label="Capa del mapa" data-filtro="capa"></div>
+          <p class="pr-leyenda" id="pr-leyenda"></p>
+        </div>
+      </div>
+      <aside class="pr-caja pr-ficha" id="pr-ficha" aria-label="Ficha de la unidad" tabindex="-1"></aside>
+    </section>
+
+    <section id="unidades">
+      <h2>Análisis de la cartera</h2>
+      <div id="pr-analisis"></div>
+    </section>
+
+    <section id="polizas">
+      <h2>Pólizas de la aseguradora</h2>
+      <p class="pr-sub">Sube tu cartera con la plantilla. La cruzamos con los vehículos conectados y cada póliza recibe su índice, un factor sugerido y una prima de referencia.</p>
+      <div class="pr-dos">
+        <div class="pr-caja">
+          <h3>Carga en tres pasos</h3>
+          <ol class="pr-pasos">
+            <li><strong>Descarga la plantilla.</strong> Trae instrucciones y listas desplegables.</li>
+            <li><strong>Llena una fila por vehículo.</strong> El VIN es la llave para cruzar con Motum.</li>
+            <li><strong>Súbela aquí.</strong> Revisamos cada fila y te decimos qué corregir.</li>
+          </ol>
+          <div class="pr-botones">
+            <a class="pr-btn" href="plantillas/plantilla-polizas-motum.xlsx" download data-ico="Download">Descargar plantilla</a>
+            <button type="button" class="pr-btn" id="pr-ejemplo" data-ico="FileText">Probar con un ejemplo</button>
+          </div>
+        </div>
+        <label class="pr-soltar" id="pr-soltar">
+          <input type="file" id="pr-archivo" accept=".xlsx,.csv" />
+          <span data-ico="Upload"></span>
+          <strong>Arrastra tu archivo aquí</strong>
+          <span>o haz clic para elegirlo. Acepta .xlsx y .csv de hasta 5 MB. Se procesa en tu navegador y no se envía a ningún servidor.</span>
+        </label>
+      </div>
+      <div id="pr-cruce" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="renovaciones">
+      <h2>Renovaciones de suscripción</h2>
+      <p class="pr-sub">Cada unidad tiene una licencia Motum anual según su nivel de servicio. Fechas y precios simulados.</p>
+      <div id="pr-renov"></div>
+    </section>
+
+    <section id="socio">
+      <h2>Socio de riesgo</h2>
+      <p class="pr-sub">Lo que la aseguradora recibe de Motum en suscripción, prevención, siniestros y canal. Son supuestos por validar en un piloto.</p>
+      <div id="pr-socio"></div>
+    </section>
+
+    <section id="metodo">
+      <h2>Cómo se calcula el índice</h2>
+      <div id="pr-metodo"></div>
+    </section>
+
+    <footer class="pr-fin">
+      <div><h2>¿Quieres ver esto con tu cartera?</h2><p>Agenda una demo y definimos contigo el alcance de un piloto.</p></div>
+      <a class="btn-primary" href="aseguradoras.html?tipo=aseguradora#cotizar">Agendar una demo</a>
+    </footer>
+  </main>
+
+  <div class="pr-ania__caja" id="pr-ania-caja" role="dialog" aria-label="Pregúntale a Ania" hidden></div>
+  <div class="pr-aviso" id="pr-aviso" role="status" aria-live="polite"></div>
+  <dialog class="pr-dialogo" id="pr-dialogo"></dialog>
+  <noscript><p style="padding:2rem">Este panel necesita JavaScript para mostrarse.</p></noscript>
+  <script type="module" src="/src/js/panel-riesgo.js"></script>
+</body>
+</html>

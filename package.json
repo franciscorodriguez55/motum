@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "lucide": "^0.468.0",
+    "read-excel-file": "^9.3.28",
     "three": "^0.170.0"
   },
   "devDependencies": {

@@ -1,3 +1,7 @@
+<script>
+  // Perfil del visitante (lo guarda la bienvenida): cambia el menú antes de pintarlo
+  try { var _p = JSON.parse(localStorage.getItem('motum-visitante') || 'null'); if (_p && _p.tipo === 'cliente') document.documentElement.classList.add('perfil-cliente'); } catch (e) {}
+</script>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header id="global-header" class="site-header">
   <div class="nav-container">
@@ -9,6 +13,40 @@
     <div class="nav-drawer" id="nav-drawer">
       <nav class="main-menu" id="main-menu" aria-label="Navegación principal">
         <ul class="nav-list">
+
+          <!-- MENÚ POR PERFIL: data-para="cliente" solo clientes · data-para="nuevo" solo visitantes nuevos · sin atributo: todos -->
+
+          <!-- INICIO (cliente) -->
+          <li class="nav-group nav-group--link" data-para="cliente">
+            <a class="nav-link" data-nav-page="index.html" href="index.html">Inicio</a>
+          </li>
+
+          <!-- CONOCE MOTUM (nuevo). PENDIENTE: apuntar a la nueva experiencia "Index 2" cuando exista -->
+          <li class="nav-group nav-group--link" data-para="nuevo">
+            <a class="nav-link" href="index.html">Conoce Motum</a>
+          </li>
+
+          <!-- NOSOTROS (nuevo) -->
+          <li class="nav-group" data-para="nuevo" data-nav-group="nosotros.html socios.html">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-nosotros">
+              Nosotros
+              <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
+            </button>
+            <div class="mega mega--compact" id="mega-nosotros">
+              <div class="mega-inner">
+                <div class="mega-col">
+                  <a class="mega-link" href="nosotros.html">
+                    <span class="mega-icon"><i data-lucide="building-2"></i></span>
+                    <span><strong>Historia</strong><small>Quiénes somos, cómo empezamos y cómo trabajamos.</small></span>
+                  </a>
+                  <a class="mega-link" href="socios.html">
+                    <span class="mega-icon"><i data-lucide="handshake"></i></span>
+                    <span><strong>Socios comerciales</strong><small>Fabricantes, operadores y aliados tecnológicos.</small></span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
 
           <!-- PRODUCTOS -->
           <li class="nav-group" data-nav-group="productos.html cotizador.html">
@@ -71,11 +109,11 @@
                     <span class="mega-icon"><i data-lucide="handshake"></i></span>
                     <span><strong>Conoce Enlace Freightliner</strong><small>La plataforma que nace de la alianza.</small></span>
                   </a>
-                  <a class="mega-link" href="https://www.enlacefl.com/#/login" target="_blank" rel="noopener noreferrer">
+                  <a class="mega-link" data-para="cliente" href="https://www.enlacefl.com/#/login" target="_blank" rel="noopener noreferrer">
                     <span class="mega-icon"><i data-lucide="log-in"></i></span>
                     <span><strong>Inicia sesión <i data-lucide="arrow-up-right" class="ext-icon"></i></strong><small>Accede a la plataforma Enlace Freightliner.</small></span>
                   </a>
-                  <a class="mega-link" href="enlace-freightliner.html#academy">
+                  <a class="mega-link" data-para="cliente" href="enlace-freightliner.html#academy">
                     <span class="mega-icon"><img src="imagenes/academy/enlace-academy-isotipo-azul.png" alt="" width="27" height="27" loading="lazy" /></span>
                     <span><strong>Academy Enlace Freightliner</strong><small>Capacitación propia de la plataforma.</small></span>
                   </a>
@@ -106,12 +144,20 @@
                     <span><strong>ERP y TMS</strong><small>Conexión con SAP, Oracle y torres de control.</small></span>
                   </a>
                 </div>
+                <!-- ASEGURADORAS: solo clientes. PENDIENTE: página -->
+                <div class="mega-col" data-para="cliente">
+                  <p class="mega-label">Para clientes</p>
+                  <span class="mega-link is-soon" aria-disabled="true">
+                    <span class="mega-icon"><i data-lucide="shield-check"></i></span>
+                    <span><strong>Aseguradoras <span class="soon-badge">Pronto</span></strong><small>Sección en preparación.</small></span>
+                  </span>
+                </div>
               </div>
             </div>
           </li>
 
           <!-- RECURSOS -->
-          <li class="nav-group" data-nav-group="casos-exito.html blog.html articulo.html soporte.html">
+          <li class="nav-group" data-para="cliente" data-nav-group="casos-exito.html blog.html articulo.html soporte.html">
             <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-recursos">
               Recursos
               <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
@@ -146,23 +192,24 @@
             </div>
           </li>
 
-          <!-- NOSOTROS -->
-          <li class="nav-group" data-nav-group="nosotros.html socios.html">
-            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-nosotros">
-              Nosotros
+          <!-- CONTACTOS (cliente) -->
+          <li class="nav-group" data-para="cliente">
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="mega-contactos">
+              Contactos
               <i data-lucide="chevron-down" class="nav-caret" aria-hidden="true"></i>
             </button>
-            <div class="mega mega--compact" id="mega-nosotros">
+            <div class="mega mega--compact" id="mega-contactos">
               <div class="mega-inner">
                 <div class="mega-col">
-                  <a class="mega-link" href="nosotros.html">
-                    <span class="mega-icon"><i data-lucide="building-2"></i></span>
-                    <span><strong>Historia</strong><small>Quiénes somos, cómo empezamos y cómo trabajamos.</small></span>
+                  <a class="mega-link" href="soporte.html">
+                    <span class="mega-icon"><i data-lucide="life-buoy"></i></span>
+                    <span><strong>Centro de soporte</strong><small>Ayuda técnica y operación de tus equipos.</small></span>
                   </a>
-                  <a class="mega-link" href="socios.html">
-                    <span class="mega-icon"><i data-lucide="handshake"></i></span>
-                    <span><strong>Socios comerciales</strong><small>Fabricantes, operadores y aliados tecnológicos.</small></span>
-                  </a>
+                  <!-- PENDIENTE: ticket conectado al CRM, abierto desde la plataforma -->
+                  <span class="mega-link is-soon" aria-disabled="true">
+                    <span class="mega-icon"><i data-lucide="ticket"></i></span>
+                    <span><strong>Abrir un ticket <span class="soon-badge">Pronto</span></strong><small>Levanta una solicitud y dale seguimiento desde tu plataforma.</small></span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -177,15 +224,15 @@
       </nav>
 
       <div class="header-actions">
-        <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login btn-academy">
+        <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login btn-academy" data-para="cliente">
           <i data-lucide="graduation-cap" aria-hidden="true"></i>
           Academy
         </a>
-        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login">
+        <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer" class="btn-login" data-para="cliente">
           <i data-lucide="log-in" aria-hidden="true"></i>
           Iniciar sesión
         </a>
-        <a href="cotizador.html" class="btn-primary-hd" data-nav-page="cotizador.html">Cotizar</a>
+        <a href="cotizador.html" class="btn-primary-hd" data-para="cliente" data-nav-page="cotizador.html">Cotizar</a>
       </div>
     </div>
 

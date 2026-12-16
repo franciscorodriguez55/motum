@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/nosotros-respaldo.css">
   <style>
     html { scroll-behavior: smooth; }
     body { overflow-x: clip !important; }
@@ -229,7 +230,7 @@
     }
 
     /* Presentación: sección propia, después de la animación */
-    .intro-band { background: linear-gradient(115deg, #081E43 0%, #003C82 60%, #0056B8 100%); color: #FFFFFF; }
+    .intro-band { background: var(--azul-motum); color: #FFFFFF; }
     .intro-band__in { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; padding-block: clamp(3.25rem, 6vw, 5.5rem); }
     .intro-band__ceja { margin-bottom: 0.9rem; font-size: 0.85rem; font-weight: 600; color: #A6DBFF; }
     .intro-band h1 { font-size: clamp(1.85rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #FFFFFF; }
@@ -597,6 +598,19 @@
         </div>
       </section>
 
+      <section class="premio" id="reconocimiento" aria-labelledby="premio-titulo">
+        <div class="premio__texto">
+          <p class="premio__uno" aria-hidden="true">#1</p>
+          <div class="reveal-on-scroll reveal-delay-1">
+            <h2 id="premio-titulo"><span class="premio__oculto">#1 </span>empresa en México en recibir el reconocimiento “Transformational Innovation Leadership 2026” de <span style="white-space:nowrap;">Frost &amp; Sullivan</span></h2>
+            <p>Un reconocimiento por el liderazgo en innovación tecnológica y el desarrollo de soluciones de inteligencia artificial orientadas a <strong>minimizar robos, minimizar accidentes y maximizar ahorros</strong> en el transporte de carga.</p>
+          </div>
+        </div>
+        <div class="premio__sello">
+          <img class="reveal-on-scroll" src="/imagenes/certificaciones/frost-sullivan.webp" width="1071" height="982" loading="lazy" alt="Frost &amp; Sullivan 2026 Best Practices Recognition: Mexican Connected Truck Telematics, Transformational Innovation Leadership">
+        </div>
+      </section>
+
       <section class="intro-band" id="inteligencia" aria-labelledby="intro-titulo">
         <div class="motum-container intro-band__in">
           <div class="reveal-on-scroll entra-izq">
@@ -662,6 +676,66 @@
           </div>
       </section>
 
+      <section class="respaldo respaldo--blanco" id="alianzas" aria-labelledby="alianzas-titulo">
+        <div class="motum-container alianzas">
+          <div class="reveal-on-scroll entra-izq">
+            <div class="eyebrow-pill">Tecnología, experiencia y visión</div>
+            <h2 id="alianzas-titulo">Alianzas estratégicas</h2>
+            <p>Construimos alianzas que combinan tecnología, conocimiento y ejecución para ofrecer soluciones más sólidas y resultados reales para las flotas.</p>
+          </div>
+          <ul class="alianzas__logos reveal-on-scroll entra-der reveal-delay-1">
+            <li><img src="/imagenes/logo-cummins.png" alt="Cummins" style="width:76px;" loading="lazy"></li>
+            <li><img src="/imagenes/logo-daimler-truck.png" alt="Daimler Truck" style="width:128px;" loading="lazy"></li>
+            <li><img src="/imagenes/logo-google-cloud.png" alt="Google Cloud" style="width:172px;" loading="lazy"></li>
+            <li><img src="/imagenes/logo-lytx.png" alt="Lytx" style="width:104px;" loading="lazy"></li>
+            <li><img src="/imagenes/logo-streamax.png" alt="Streamax" style="width:136px;" loading="lazy"></li>
+            <li><img src="/imagenes/logo-qualitas.png" alt="Quálitas" style="width:80px;" loading="lazy"></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="respaldo respaldo--celeste certificaciones" id="certificaciones" aria-labelledby="certificaciones-titulo">
+        <div class="motum-container respaldo__cabeza reveal-on-scroll">
+          <div>
+            <div class="eyebrow-pill">Tecnología respaldada por estándares oficiales</div>
+            <h2 id="certificaciones-titulo">Certificaciones</h2>
+          </div>
+          <p>Nuestra tecnología está <strong>certificada y autorizada por organismos oficiales</strong>, garantizando seguridad operativa, cumplimiento normativo y confiabilidad en el transporte de carga en México.</p>
+        </div>
+        <div class="certificaciones__mosaico">
+          <article class="certificado reveal-on-scroll">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/sspc.webp" alt="Secretaría de Seguridad y Protección Ciudadana" style="width:230px;" loading="lazy"></div>
+            <h3>Autorización de la Secretaría de Seguridad Pública</h3>
+            <p>Reconocimiento oficial para operar y colaborar en esquemas de seguridad vinculados al transporte.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-1">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/cesvi.webp" alt="CESVI México" style="width:156px;" loading="lazy"></div>
+            <h3>Certificación CESVI para sistemas contra el robo de vehículos</h3>
+            <p>Aval a nuestros sistemas tecnológicos para la <strong>prevención y atención del robo de vehículos</strong>.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-2">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/iso-9001.webp" alt="ISO 9001" style="width:74px;" loading="lazy"></div>
+            <h3>Certificación ISO 9001</h3>
+            <p>Nuestros procesos y manejo de información cumplen con estándares internacionales de <strong>gestión de calidad y mejora continua</strong>.</p>
+          </article>
+          <article class="certificado reveal-on-scroll">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/sspc.webp" alt="Secretaría de Seguridad y Protección Ciudadana" style="width:230px;" loading="lazy"></div>
+            <h3>Personal acreditado ante la Secretaría de Seguridad y Protección Ciudadana</h3>
+            <p>Contamos con personal capacitado y validado para la coordinación y atención de eventos de seguridad.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-1">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/gobierno-mexico.webp" alt="Gobierno de México" style="width:140px;" loading="lazy"></div>
+            <h3>Dirección General de Autotransporte Federal</h3>
+            <p>Soluciones autorizadas para operaciones con permiso de <strong>Doble Articulado</strong>, bajo regulación federal.</p>
+          </article>
+          <article class="certificado reveal-on-scroll reveal-delay-2">
+            <div class="certificado__logo"><img src="/imagenes/certificaciones/aseguradoras.webp" alt="Círculo de Proveedores Oro" style="width:76px;" loading="lazy"></div>
+            <h3>Proveedor acreditado por aseguradoras</h3>
+            <p>Dispositivo de rastreo recomendado por aseguradoras para la <strong>protección de flotas</strong>.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="split split--blanco" id="cultura">
           <div class="split__foto revela-foto desde-der">
             <img src="/imagenes/nosotros-cultura.jpg" alt="Cultura y capacitación Motum">
@@ -678,6 +752,80 @@
               <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Enfoque total en seguridad patrimonial y prevención de accidentes</li>
             </ul>
           </div>
+      </section>
+
+      <section class="respaldo respaldo--marino" id="normativas" aria-labelledby="normativas-titulo">
+        <div class="motum-container">
+          <h2 id="normativas-titulo" class="reveal-on-scroll entra-izq">Cumplimiento de normativas federales</h2>
+          <div class="normas">
+            <article class="norma reveal-on-scroll">
+              <h3>Operación y seguridad del vehículo</h3>
+              <p>Riesgo de accidentes derivados de fallas mecánicas, sobrepeso o inestabilidad estructural.</p>
+              <ul><li><strong>NOM-012-SCT-2-2017</strong><span>Peso y dimensiones</span></li><li><strong>NOM-068-SCT-2-2014</strong><span>Condiciones físico-mecánicas</span></li><li><strong>NOM-035-SCT-2-2022</strong><span>Remolques y semirremolques</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Factor humano y cuidado al conductor</h3>
+              <p>Fatiga, estrés y disminución del desempeño psicofísico del operador.</p>
+              <ul><li><strong>NOM-087-SCT-2-2017</strong><span>Tiempos de conducción y descanso</span></li><li><strong>NOM-035-STPS-2018</strong><span>Factores de riesgo psicosocial</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Combustibles, hidrocarburos y emisiones</h3>
+              <p>Riesgos ambientales y operativos asociados al manejo y transporte de hidrocarburos.</p>
+              <ul><li><strong>NOM-005/006</strong><span>Transporte y distribución de hidrocarburos</span></li><li><strong>NOM-044-SEMARNAT-2017</strong><span>Emisiones diésel</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Normativas complementarias</h3>
+              <p>Brechas regulatorias en seguridad operativa integral.</p>
+              <ul><li><strong>NOM-001-SCT-2-2016</strong><span>Placas, engomados y calcomanías</span></li><li><strong>ISO/SAE 21434</strong><span>Ciberseguridad vehicular</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Seguridad perimetral y visibilidad</h3>
+              <p>Severidad de impactos y problemas de identificación vehicular.</p>
+              <ul><li><strong>NOM-014-SCT-2-2021</strong><span>Defensas traseras</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Carga y logística</h3>
+              <p>Inestabilidad vehicular por mala estiba o sujeción deficiente.</p>
+              <ul><li><strong>NOM-015-SCT-2-2022</strong><span>Estiba y sujeción de carga</span></li></ul>
+            </article>
+            <article class="norma reveal-on-scroll">
+              <h3>Posicionamiento global e interoperabilidad (CNE)</h3>
+              <p>Vulnerabilidades en rastreo, monitoreo y sistemas electrónicos.</p>
+              <ul><li><strong>Lineamientos CNE (antes CRE)</strong><span>Balizado y GPS para petrolíferos y GLP</span></li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="respaldo respaldo--celeste" id="blindaje" aria-labelledby="blindaje-titulo">
+        <div class="motum-container respaldo__cabeza reveal-on-scroll">
+          <h2 id="blindaje-titulo">Blindaje regulatorio con impacto financiero directo</h2>
+          <p>Blindamos tu operación, reducimos riesgos legales y evitamos sanciones económicas que impactan directamente en la rentabilidad.</p>
+        </div>
+        <div class="motum-container blindaje">
+          <div class="reveal-on-scroll entra-izq">
+            <h3>Respaldamos la operación diaria bajo las disposiciones vigentes aplicables a:</h3>
+            <ul class="blindaje__lista">
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Conductores del Autotransporte Federal</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Ley de Caminos, Puentes y Autotransporte Federal</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Normativas complementarias de seguridad, operación y control vehicular</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Cumplimiento automático de lineamientos federales</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Evidencia digital verificable ante auditoría</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Reducción del riesgo de multas e interrupciones operativas</span></li>
+            </ul>
+          </div>
+          <div class="reveal-on-scroll entra-der">
+            <h3>Nuestra tecnología ayuda a cumplir con los lineamientos operativos y de control exigidos por:</h3>
+            <ul class="blindaje__lista">
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Energía</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Infraestructura, Comunicaciones y Transportes</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría del Trabajo y Previsión Social</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Secretaría de Medio Ambiente y Recursos Naturales</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Comisión Nacional de Energía (antes CRE)</span></li>
+              <li><i data-lucide="circle-check" aria-hidden="true"></i><span>Organismos internacionales de estandarización</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section class="about-cta-band" id="contacto">
@@ -875,7 +1023,7 @@
     })();
 
     (function () {
-      const targets = document.querySelectorAll('.reveal-on-scroll, .revela-foto, #panoramicBanner');
+      const targets = document.querySelectorAll('.reveal-on-scroll, .revela-foto, .premio__uno, #panoramicBanner');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {

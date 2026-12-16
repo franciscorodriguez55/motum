@@ -16,61 +16,134 @@
   <load src="src/partials/soporte-nav.html" />
 
   <main id="contenido">
-    <section class="motum-container">
-      <div class="sp-hero sp-hero--solo">
-        <div>
-          <p class="sp-hero__area">Servicio Técnico</p>
-          <h1>Tu operación no se detiene. Nosotros tampoco.</h1>
-          <p class="sp-hero__lead">Instalamos, revisamos y reparamos tus equipos con técnicos certificados y cobertura nacional. Cada visita queda documentada en un reporte digital con evidencia.</p>
-          <div class="sp-actions">
-            <a class="sp-btn-light" href="tel:8008389009"><i data-lucide="phone" aria-hidden="true"></i> Solicitar servicio</a>
-            <a class="sp-btn-ghost" href="#garantias">Ver garantías</a>
-          </div>
+    <section class="csm-hero csm-hero--st">
+      <div class="csm-hero__text">
+        <h1>Tu operación no se detiene. Nosotros tampoco.</h1>
+        <p class="cim-lema">Comprometidos con tu operación.</p>
+        <p>Atención rápida, trazable y con cobertura nacional para que tus equipos siempre funcionen como deben.</p>
+        <p><strong>Garantizamos que cada equipo instalado funcione correctamente.</strong> Coordinamos servicios en campo, rescates y garantías con procesos estandarizados y comunicación directa contigo.</p>
+        <a class="sp-btn-light cim-llamar" href="tel:8008389009"><i data-lucide="phone" aria-hidden="true"></i> Solicitar servicio: 800 838 9009</a>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section">
+      <div class="csm-split st-meta">
+        <div class="st-tecnico" data-csm-reveal>
+          <img src="imagenes/soporte/st-tecnico.webp" alt="Técnico de Motum consulta una tableta frente a un tractocamión" width="460" height="430" loading="lazy" />
+          <ul>
+            <li style="right: 60.22%; top: 10.23%; min-width: 35.65%; height: 10.47%">Técnicos certificados</li>
+            <li style="right: 56.30%; top: 27.91%; min-width: 28.04%; height: 10.47%">Casos críticos</li>
+            <li style="right: 67.61%; top: 54.65%; min-width: 30.22%; height: 10.47%">Casos complejos</li>
+            <li style="left: 70.87%; top: 15.12%; min-width: 27.39%; height: 10.47%">SLA definidos</li>
+            <li style="left: 65.65%; top: 44.88%; min-width: 31.30%; height: 10.47%">Datos y reportes</li>
+            <li style="left: 51.52%; top: 69.53%; min-width: 30.43%; height: 10.47%">Orden operativo</li>
+          </ul>
+        </div>
+        <div data-csm-reveal>
+          <h2 class="csm-title-line">Nuestra meta es <span>mantener tu flota activa</span>, sin pausas ni contratiempos.</h2>
+          <p>Cada servicio técnico se realiza <strong>bajo estándares definidos, con seguimiento puntual y evidencia documentada</strong>, para que operes con <strong>confianza y sin interrupciones</strong>.</p>
         </div>
       </div>
-      <dl class="sp-figures">
-        <div><dt>Técnicos en el país</dt><dd>+40</dd></div>
-        <div><dt>Atención de servicios locales</dt><dd>&lt; 48 h</dd></div>
-        <div><dt>Atención de servicios foráneos</dt><dd>&lt; 72 h</dd></div>
-        <div><dt>Hábiles, como máximo, para instalar</dt><dd>7 días</dd></div>
-      </dl>
     </section>
 
-    <section class="motum-container sp-section">
-      <h2>Cómo trabajamos</h2>
-      <ul class="sp-list">
-        <li><span class="mega-icon"><i data-lucide="map-pinned" aria-hidden="true"></i></span><div><h3>Cobertura nacional</h3><p>Asignamos al técnico según cercanía y prioridad, con los mismos estándares en todo el país.</p></div></li>
-        <li><span class="mega-icon"><i data-lucide="timer" aria-hidden="true"></i></span><div><h3>Tiempos definidos</h3><p>Niveles de servicio claros y medibles. La primera respuesta a tickets toma 4 horas en promedio.</p></div></li>
-        <li><span class="mega-icon"><i data-lucide="siren" aria-hidden="true"></i></span><div><h3>Casos críticos primero</h3><p>Protocolos inmediatos para que tu unidad vuelva a operar.</p></div></li>
-        <li><span class="mega-icon"><i data-lucide="chart-column" aria-hidden="true"></i></span><div><h3>Decisiones con datos</h3><p>Evidencia digital de cada servicio e informes mensuales de desempeño.</p></div></li>
-        <li><span class="mega-icon"><i data-lucide="cpu" aria-hidden="true"></i></span><div><h3>Casos complejos</h3><p>Escalamos directo a Ingeniería, Producción y Software.</p></div></li>
-        <li><span class="mega-icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></span><div><h3>Continuidad operativa</h3><p>Menos fallas y menos tiempo con la unidad detenida.</p></div></li>
-      </ul>
-    </section>
-
-    <section class="motum-container sp-section" id="garantias">
-      <h2>Garantías</h2>
-      <p class="sp-sub">Hasta 12 meses por defectos de fabricación en equipos y accesorios.</p>
-      <div class="sp-note">
-        <strong>La garantía no aplica en caso de:</strong>
+    <section class="csm-band" aria-label="Servicios realizados y tiempos de atención">
+      <div class="st-banda" data-csm-reveal>
+        <p class="st-cifra"><strong>5,626</strong> servicios realizados</p>
         <ul>
-          <li>Mal uso.</li>
-          <li>Manipulación del equipo.</li>
-          <li>Instalación no autorizada.</li>
+          <li><h3>Servicios locales</h3><p>Atención en menos de 48 horas.</p></li>
+          <li><h3>Servicios foráneos</h3><p>Atención en menos de 72 horas.</p></li>
+          <li><h3>Reportes de servicio</h3><p>Cada visita genera una hoja digital con evidencia y validación.</p></li>
         </ul>
       </div>
-      <ol class="sp-steps sp-steps--3 sp-steps--num">
-        <li><h3>Solicitud</h3><p>Nos reportas la falla del equipo.</p></li>
-        <li><h3>Diagnóstico</h3><p>Revisamos el equipo en campo y documentamos con imágenes.</p></li>
-        <li><h3>Envío y evaluación</h3><p>El equipo se envía para su evaluación.</p></li>
-        <li><h3>Autorización o rechazo</h3><p>Te informamos el resultado.</p></li>
-        <li><h3>Reposición</h3><p>Si se autoriza, reponemos el equipo.</p></li>
-        <li><h3>Instalación y cierre</h3><p>Instalamos el equipo y cerramos el caso.</p></li>
-      </ol>
+    </section>
+
+    <section class="motum-container csm-section csm-section--niebla">
+      <div class="cim-centro" data-csm-reveal>
+        <h2>Estamos donde tu flota nos necesita.</h2>
+        <p class="st-sub">Cobertura nacional con tiempos de respuesta garantizados.</p>
+      </div>
+      <div class="st-mapa">
+        <img src="imagenes/soporte/mapa-puntos.svg" alt="" width="700" height="461" loading="lazy" />
+        <svg viewBox="0 0 700 461" role="img" aria-label="Mapa de México con 17 puntos de atención técnica repartidos en el país">
+          <g transform="translate(40.8 34.2)" style="--espera: 0.00s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(193 112.7)" style="--espera: 2.63s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(261.2 179.1)" style="--espera: 2.26s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(203.5 197.2)" style="--espera: 1.89s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(119.5 197.2)" style="--espera: 1.52s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(334.8 227.4)" style="--espera: 1.15s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(345.2 287.8)" style="--espera: 0.78s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(334.8 336.1)" style="--espera: 0.41s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(292.8 348.1)" style="--espera: 0.04s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(319 366.3)" style="--espera: 2.67s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(366.2 372.3)" style="--espera: 2.30s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(408.2 348.1)" style="--espera: 1.93s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(445 390.4)" style="--espera: 1.56s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(487 402.5)" style="--espera: 1.19s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(555.2 384.4)" style="--espera: 0.82s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(618.2 311.9)" style="--espera: 0.45s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+          <g transform="translate(639.2 336.1)" style="--espera: 0.08s"><circle class="st-onda" r="30"/><circle class="st-onda st-onda--2" r="30"/><circle class="st-aro" r="13"/><circle class="st-punto" r="4"/></g>
+        </svg>
+      </div>
+      <p class="cim-alcance">Damos atención técnica en campo en todo el país, porque sabemos que <strong>cada minuto cuenta</strong>.</p>
+    </section>
+
+    <section class="motum-container csm-section" aria-label="Servicios en cifras">
+      <div class="st-tablero" data-csm-reveal>
+        <p class="st-cifra st-cifra--azul"><strong>4 h</strong> promedio de primera respuesta a tickets</p>
+        <ul>
+          <li><h3>SLA de instalaciones</h3><p>Máximo 7 días hábiles.</p></li>
+          <li><h3>Rescates operativos</h3><p>Atención inmediata ante incidencias en ruta.</p></li>
+          <li><h3>+40 técnicos</h3><p>Los asignamos según cercanía y prioridad.</p></li>
+        </ul>
+      </div>
+      <div class="st-tablero st-tablero--inverso" data-csm-reveal>
+        <ul>
+          <li><h3>Instalaciones</h3><p>Tu equipo queda trabajando sin detener tu operación.</p></li>
+          <li><h3>Revisiones y diagnósticos</h3><p>Validamos el funcionamiento en sitio.</p></li>
+          <li><h3>Gestión de garantías</h3><p>Diagnóstico, documentación y reemplazo cuando aplica.</p></li>
+        </ul>
+        <p class="st-cifra st-cifra--marino"><strong>6,545</strong> instalaciones en el primer semestre de 2025</p>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section cim-fases" id="garantias">
+      <div class="csm-split st-garantias">
+        <div data-csm-reveal>
+          <h2>Garantías claras, procesos confiables.</h2>
+          <p>Nuestros equipos y accesorios tienen <strong>cobertura de hasta 12 meses</strong> por <strong>defectos de fabricación</strong>.</p>
+          <p>Evaluamos cada caso con <strong>diagnóstico en campo y documentación visual</strong>, para darte una atención justa y transparente.</p>
+          <p class="st-excluye"><strong>La garantía no aplica</strong> en casos de mal uso, manipulación o instalación no autorizada.</p>
+        </div>
+        <ol class="st-pasos" data-csm-reveal>
+          <li style="--paso: 0"><i data-lucide="headset" aria-hidden="true"></i><span>Solicitud de garantía</span></li>
+          <li style="--paso: 1"><i data-lucide="scan-search" aria-hidden="true"></i><span>Diagnóstico de equipo</span></li>
+          <li style="--paso: 2"><i data-lucide="package-search" aria-hidden="true"></i><span>Envío y evaluación</span></li>
+          <li style="--paso: 3"><i data-lucide="clipboard-check" aria-hidden="true"></i><span>Autorización o rechazo</span></li>
+          <li style="--paso: 4"><i data-lucide="refresh-cw" aria-hidden="true"></i><span>Reposición del equipo</span></li>
+          <li style="--paso: 5"><i data-lucide="circle-check-big" aria-hidden="true"></i><span>Instalación y cierre</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section">
+      <div class="cim-centro" data-csm-reveal>
+        <h2>Soporte que te acompaña en cada kilómetro.</h2>
+        <p>La diferencia de Motum no está solo en la experiencia técnica, sino en la forma en que operamos.</p>
+        <p><strong>Estamos contigo en campo, en ruta y en cada detalle que mantiene tu flota en movimiento.</strong></p>
+      </div>
+      <ul class="cim-estandares" data-csm-reveal>
+        <li><i data-lucide="award" aria-hidden="true"></i><h3>Red nacional de técnicos certificados</h3><p>Técnicos acreditados, con los mismos estándares y presencia real en campo.</p></li>
+        <li><i data-lucide="timer" aria-hidden="true"></i><h3>SLA definidos y medibles</h3><p>Trabajamos con niveles de servicio claros: puntualidad, trazabilidad y cumplimiento.</p></li>
+        <li><i data-lucide="siren" aria-hidden="true"></i><h3>Priorización de casos críticos</h3><p>Activamos protocolos inmediatos para reducir el riesgo y restablecer tu operación cuanto antes.</p></li>
+        <li><i data-lucide="chart-column" aria-hidden="true"></i><h3>Gestión basada en datos y reportes</h3><p>Con evidencia digital y reportes mensuales puedes medir el desempeño, detectar patrones y decidir mejor.</p></li>
+        <li><i data-lucide="users" aria-hidden="true"></i><h3>Resolución precisa de casos complejos</h3><p>Cuando surge una incidencia técnica, escalamos directo con Ingeniería, Producción y Software.</p></li>
+        <li><i data-lucide="workflow" aria-hidden="true"></i><h3>Continuidad y orden operativo</h3><p>Más unidades activas, menos fallas y menos tiempos muertos, con atención ágil y procesos claros.</p></li>
+      </ul>
     </section>
   </main>
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/csm.js"></script>
 </body>
 </html>

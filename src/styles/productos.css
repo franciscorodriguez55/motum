@@ -737,13 +737,20 @@
 .pd-tiles .pd-tile { min-height: clamp(420px, 34vw, 640px); }
 .pd-tiles .pd-tile__copy { padding-top: clamp(2rem, 4vw, 3.5rem); }
 
-/* Ania (colores de Ania) */
-.pd-tile--ania { background: var(--ania-degradado); color: var(--ania-medianoche); }
+/* Texto en la parte de abajo; el velo también sube desde abajo */
+.pd-tiles .pd-tile--abajo { align-items: flex-end; }
+.pd-tile--abajo::before { background: linear-gradient(0deg, rgba(8, 30, 67, 0.92) 0%, rgba(8, 30, 67, 0.78) 34%, rgba(8, 30, 67, 0.2) 62%, rgba(8, 30, 67, 0) 100%); }
+.pd-tiles .pd-tile--abajo .pd-tile__copy { padding-block: clamp(1.75rem, 3vw, 2.75rem); }
+
+/* Ania (colores de Ania): el logo es el protagonista y ocupa el espacio sobre el texto */
+.pd-tile--ania { background: var(--ania-degradado); color: #FFFFFF; }
 .pd-tile--ania::before { display: none; }
-.pd-tile--ania .pd-tile__text { color: var(--ania-medianoche); opacity: 0.85; }
-.pd-tile--ania .pd-tile__btn { background: var(--ania-medianoche); color: #FFFFFF; }
-.pd-tile--ania:hover .pd-tile__btn { background: var(--ania-azul); color: #FFFFFF; }
-.pd-tile__logo { height: 40px; width: auto; margin: 0 auto 0.5rem; }
+.pd-tiles .pd-tile--ania { align-items: stretch; }
+.pd-tile--ania .pd-tile__copy { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.pd-tile--ania .pd-tile__text { color: rgba(255, 255, 255, 0.92); }
+.pd-tile--ania .pd-tile__btn { background: #FFFFFF; color: var(--ania-medianoche); }
+.pd-tile--ania:hover .pd-tile__btn { background: var(--ania-niebla); color: var(--ania-medianoche); }
+.pd-tile__logo { width: min(62%, 440px); height: auto; margin: auto; padding-bottom: 1.5rem; }
 
 /* Banner de promoción */
 /* Promoción y mosaicos: casi de orilla a orilla */

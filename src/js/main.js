@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // se hace más pequeño al bajar y vuelve a su tamaño al subir.
   if (headerEl) {
     let lastY = window.scrollY;
+    let ultimoCambio = 0;
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
@@ -94,8 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
         headerEl.classList.remove('is-compact');
       } else if (!menuAbierto) {
         const delta = y - lastY;
-        if (delta > 6 && y > 110) headerEl.classList.add('is-compact');
-        else if (delta < -6) headerEl.classList.remove('is-compact');
+        const compacto = headerEl.classList.contains('is-compact');
+        const debeCompactar = delta > 6 && y > 110 ? true : delta < -6 ? false : compacto;
+        // Al cambiar de alto, la página se recorre sola unos píxeles; sin esta pausa eso lo haría cambiar otra vez, sin fin
+        if (debeCompactar !== compacto && performance.now() - ultimoCambio > 300) {
+          headerEl.classList.toggle('is-compact', debeCompactar);
+          ultimoCambio = performance.now();
+        }
       }
       lastY = y;
       ticking = false;

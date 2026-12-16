@@ -465,3 +465,8 @@
   .st-onda--2 { opacity: 0; }
   .st-pasos li { animation: none; }
 }
+
+/* Portadas con foto al lado: el texto se queda sobre la zona azul */
+@media (min-width: 1081px) {
+  .csm-hero__text { max-width: min(560px, calc(46.5vw - var(--gutter-x))); }
+}

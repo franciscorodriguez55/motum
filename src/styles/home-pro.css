@@ -500,14 +500,13 @@
   gap: 1rem;
   align-items: flex-start;
   padding: 1.35rem 1.5rem;
-  /* Vidrio esmerilado: deja ver el círculo y el fondo. El tono lavanda evita que se vea gris sobre el azul */
-  background: linear-gradient(120deg, rgba(232, 233, 255, 0.82), rgba(240, 240, 255, 0.66));
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  /* Vidrio oscuro: deja ver el ícono de Ania. Más transparente, el texto blanco pierde contraste sobre la esfera */
+  background: linear-gradient(120deg, rgba(26, 42, 132, 0.74), rgba(30, 50, 158, 0.7));
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  border: 1px solid rgba(189, 186, 240, 0.45);
   border-radius: 20px;
-  box-shadow: 0 16px 36px rgba(11, 26, 74, 0.22);
-  color: var(--ania-pizarra);
+  color: #F1F3FF;
 }
 .hp-place__icon {
   flex-shrink: 0;
@@ -516,11 +515,11 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.75);
-  color: var(--ania-azul);
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
 }
 .hp-place__icon svg { width: 22px; height: 22px; stroke-width: 1.5; }
-.hp-place h3 { font-size: 1.05rem; font-weight: 600; color: var(--ania-medianoche); }
+.hp-place h3 { font-size: 1.05rem; font-weight: 600; color: #FFFFFF; }
 .hp-place p { margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.5; }
 .hp-place__voice {
   display: inline-flex;
@@ -529,7 +528,7 @@
   margin-top: 0.75rem;
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.92);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--ania-profundo);
@@ -544,12 +543,7 @@
   flex-shrink: 0;
 }
 .hp-place__voice::after { content: none; }
-/* Ámbar solo para alertas */
-.hp-place__voice--alerta { background: #FFEFD3; color: var(--ania-medianoche); }
-.hp-place__voice--alerta::before { background: var(--ania-ambar, #F5A524); animation: hpLate 1.4s ease-in-out infinite; }
-@keyframes hpLate { 50% { box-shadow: 0 0 0 5px rgba(245, 165, 36, 0.25); } }
-@media (prefers-reduced-motion: reduce) { .hp-place__voice--alerta::before { animation: none; } }
-
+@media (prefers-reduced-motion: reduce) { 
 /* ============ APPS ============ */
 .hp-apps {
   display: grid;

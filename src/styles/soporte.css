@@ -111,9 +111,11 @@
 /* ================================================================= */
 .csm-hero {
   --portada: url('/imagenes/soporte/csm-portada.webp');
+  --encuadre: 65%;
   display: flex; align-items: center; min-height: clamp(440px, 34vw, 600px);
   padding: clamp(3rem, 6vw, 5rem) var(--gutter-x);
-  background: linear-gradient(90deg, #00265A 49%, rgba(0, 38, 90, 0) 74%), var(--portada) right center / auto 100% no-repeat, #00265A;
+  /* La foto cubre todo el ancho y el azul translúcido va encima, más denso bajo el texto. --encuadre: altura de la foto que se ve */
+  background: linear-gradient(90deg, rgba(0, 38, 90, 0.86) 0%, rgba(0, 46, 108, 0.78) 42%, rgba(0, 56, 130, 0.36) 68%, rgba(0, 56, 130, 0.16) 100%), var(--portada) 50% var(--encuadre, 50%) / cover no-repeat, #00265A;
   color: #FFFFFF;
 }
 .csm-hero__text { max-width: 560px; }
@@ -197,11 +199,7 @@
 /* ================================================================= */
 /* CUSTOMER SUCCESS                                                   */
 /* ================================================================= */
-.csm-hero--cs { --portada: url('/imagenes/soporte/cs-portada.webp'); }
-@media (min-width: 1081px) {
-  /* La foto cubre todo el ancho y el azul translúcido va encima, más denso bajo el texto */
-  .csm-hero--cs { background: linear-gradient(90deg, rgba(0, 38, 90, 0.86) 0%, rgba(0, 46, 108, 0.78) 42%, rgba(0, 56, 130, 0.36) 68%, rgba(0, 56, 130, 0.16) 100%), var(--portada) 50% 30% / cover no-repeat, #00265A; }
-}
+.csm-hero--cs { --portada: url('/imagenes/soporte/cs-portada.webp'); --encuadre: 30%; }
 
 .cs-intro { grid-template-columns: 1.15fr 0.85fr; }
 .cs-intro p + p { margin-top: 1rem; }
@@ -273,7 +271,7 @@
 /* ================================================================= */
 /* CENTRO DE INTELIGENCIA (CIM)                                       */
 /* ================================================================= */
-.csm-hero--cim { --portada: url('/imagenes/soporte/cim-portada.webp'); }
+.csm-hero--cim { --portada: url('/imagenes/soporte/cim-portada.webp'); --encuadre: 30%; }
 .csm-hero .cim-lema { font-size: clamp(1.1rem, 1.6vw, 1.35rem); }
 .csm-hero .cim-llamar { margin-top: 0.9rem; }
 .cim-llamar svg { width: 17px; height: 17px; flex-shrink: 0; }
@@ -396,10 +394,7 @@
 /* ================================================================= */
 /* SERVICIO TÉCNICO                                                   */
 /* ================================================================= */
-.csm-hero--st { --portada: url('/imagenes/soporte/st-portada.webp'); }
-@media (min-width: 1081px) {
-  .csm-hero--st { background: linear-gradient(90deg, #00265A 46%, rgba(0, 38, 90, 0) 59%), var(--portada) right center / auto 100% no-repeat, #00265A; }
-}
+.csm-hero--st { --portada: url('/imagenes/soporte/st-portada.webp'); --encuadre: 38%; }
 
 /* Técnico con etiquetas */
 .st-meta { grid-template-columns: 1fr 1fr; }

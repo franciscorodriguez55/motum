@@ -432,7 +432,10 @@ html.perfil-cliente [data-para="nuevo"] { display: none !important; }
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem 2rem;
   padding: 1.75rem var(--gutter-x) 2rem;
-  max-width: 1440px;
+}
+/* Soluciones para clientes: sus cuatro columnas siempre en una fila */
+@media (min-width: 1181px) {
+  .perfil-cliente #mega-soluciones .mega-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .mega--compact .mega-inner { grid-template-columns: repeat(2, minmax(240px, 340px)); }
 

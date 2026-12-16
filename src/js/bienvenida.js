@@ -217,7 +217,7 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
     <p class="client-bar__hi">${recienRegistrado ? 'Gracias por ser cliente Motum' : 'Hola de nuevo'} <span class="client-bar__co"></span></p>
     <nav class="client-bar__links" aria-label="Accesos rápidos">
       <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Iniciar sesión</a>
-      <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i>Academy</a>
+      <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><img class="client-bar__academy" src="imagenes/academy/motum-academy-isotipo-azul.png" alt="" width="410" height="267" />Academy</a>
       <div class="client-support">
         <button type="button" class="client-support__btn" aria-expanded="false" aria-controls="client-support-menu"><i data-lucide="headset"></i>Soporte<i data-lucide="chevron-down" class="client-support__caret"></i></button>
         <div class="client-support__menu" id="client-support-menu" hidden>

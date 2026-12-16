@@ -1121,6 +1121,7 @@ body.welcome-locked .ania-widget { display: none !important; }
 .client-bar__links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--azul-motum); text-decoration: none; }
 .client-bar__links a:hover { text-decoration: underline; }
 .client-bar__links svg { width: 17px; height: 17px; stroke-width: 1.5; }
+.client-bar__academy { width: auto; height: 16px; }
 .client-bar__edit { padding: 0; border: 0; background: none; font: inherit; font-size: 0.82rem; color: var(--pizarra-motum); text-decoration: underline; cursor: pointer; }
 
 /* Desplegable de Soporte en la barra de clientes */

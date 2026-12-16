@@ -596,6 +596,7 @@
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(8, 30, 67, 0.06);
 }
+.hp-checks__academy { flex-shrink: 0; width: 40px; height: 40px; padding: 8px; object-fit: contain; border-radius: 12px; background: #FFFFFF; box-shadow: 0 4px 12px rgba(8, 30, 67, 0.06); }
 .hp-checks strong { display: block; color: var(--tinta); font-size: 1rem; margin-bottom: 0.15rem; }
 .hp-checks span { font-size: 0.92rem; line-height: 1.55; color: var(--text-body); }
 

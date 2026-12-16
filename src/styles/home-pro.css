@@ -263,22 +263,26 @@
 .hp-step {
   position: relative;
   padding: 2rem;
-  border: 1px solid var(--border-light);
+  border: 1px solid #2C68AE;
   border-radius: 20px;
-  background: #FFFFFF;
+  /* Mismo azul que los paneles de Enlace Freightliner */
+  background: linear-gradient(135deg, #174E8F 0%, #1759A7 100%);
+  color: #FFFFFF;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
-.hp-step p { color: var(--text-body); line-height: 1.6; flex: 1; }
+.hp-step p { color: rgba(242, 246, 251, 0.92); line-height: 1.6; flex: 1; }
+.hp-step .hp-h3 { color: #FFFFFF; }
+.hp-step .hp-link { color: var(--celeste); }
+.hp-step .hp-link:hover { color: #FFFFFF; }
 .hp-step__num {
   position: absolute;
   top: 1.75rem;
   right: 2rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--pizarra-motum);
-  opacity: 0.5;
+  color: var(--celeste);
 }
 .hp-step__icon {
   width: 48px;
@@ -286,12 +290,11 @@
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: rgba(0, 86, 184, 0.08);
-  color: var(--azul-motum);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
   margin-bottom: 0.5rem;
 }
 .hp-step__icon svg { width: 24px; height: 24px; }
-.hp-step:nth-child(2) .hp-step__icon { background: rgba(189, 186, 240, 0.35); color: var(--ania-profundo); }
 
 /* Riesgos: lista + foto interactiva */
 .hp-risks {

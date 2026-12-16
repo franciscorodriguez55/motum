@@ -178,8 +178,6 @@
     .scene-timeline.fleet-active .fleet-units-overlay { opacity: 1; }
     .fleet-unit-node { opacity: 0; transition: opacity 0.45s ease; }
     .fleet-silueta { fill: #0066CC; }
-    .fleet-silueta .rueda { stroke: #FBFCFE; stroke-width: 3; }
-    .fleet-silueta .hueco { fill: #FBFCFE; }
     .fleet-label { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 500; fill: #475569; }
     @media (max-width: 620px) { .fleet-label { font-size: 21px; } }
     .scene-timeline.fleet-step-1 .fleet-unit-1,
@@ -345,62 +343,55 @@
 
             <g class="scene-layer scene-timeline" id="sceneTimeline" transform="translate(0, -35)">
               <g class="fleet-units-overlay">
-                <g class="fleet-unit-node fleet-unit-1" transform="translate(335, 198)">
-                  <g transform="scale(0.95) translate(-52.5, -52)">
-                    <g class="fleet-bounce-1 fleet-silueta">
-                        <g transform="translate(0, 0)">
-                        <rect x="0" y="49" width="60" height="6" rx="2"/>
-                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
-                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
-                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
-                        </g>
+                <g class="fleet-unit-node fleet-unit-1" transform="translate(282, 198)">
+                  <g class="fleet-bounce-1">
+                    <g class="fleet-silueta" transform="translate(-45.68, -75.86) scale(0.07)">
+                          <path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
                   <text class="fleet-label" x="0" y="46" text-anchor="middle">Tractocamión</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-2" transform="translate(575, 198)">
-                  <g transform="scale(0.95) translate(-101.5, -52)">
-                    <g class="fleet-bounce-2 fleet-silueta">
-                        <rect x="2" y="49" width="112" height="5" rx="2"/>
-                        <rect x="0" y="14" width="122" height="32" rx="16"/>
-                        <rect x="28" y="9" width="14" height="8" rx="2.5"/><rect x="56" y="9" width="14" height="8" rx="2.5"/><rect x="84" y="9" width="14" height="8" rx="2.5"/>
-                        <g class="rueda"><circle cx="18" cy="59" r="9"/><circle cx="38" cy="59" r="9"/></g><g class="hueco"><circle cx="18" cy="59" r="3"/><circle cx="38" cy="59" r="3"/></g>
-                        <g transform="translate(98, 0)">
-                        <rect x="0" y="49" width="60" height="6" rx="2"/>
-                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
-                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
-                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
-                        </g>
+                <g class="fleet-unit-node fleet-unit-2" transform="translate(531, 198)">
+                  <g class="fleet-bounce-2">
+                    <g class="fleet-silueta" transform="translate(3.33, -75.86) scale(0.07)">
+                          <path fill-rule="evenodd" d="M-1290 470H168A200 235 0 0 1 168 940H-1290A200 235 0 0 1 -1290 470ZM-960 470V940H-940V470ZM-580 470V940H-560V470ZM-200 470V940H-180V470Z"/>
+                          <path d="M-1235 432Q-1235 418 -1221 418H-1089Q-1075 418 -1075 432V476H-1235ZM-840 432Q-840 418 -826 418H-714Q-700 418 -700 432V476H-840ZM-460 432Q-460 418 -446 418H-334Q-320 418 -320 432V476H-460ZM-80 432Q-80 418 -66 418H46Q60 418 60 432V476H-80Z"/>
+                          <path d="M-1480 968H300V1022H-1480Z"/><path d="M-330 1022H-290V1240H-330Z"/><path d="M-1500 1000H-1470V1180H-1500Z"/>
+                          <path fill-rule="evenodd" d="M-1420 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-1370 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1334 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-1150 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-1100 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1064 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/><path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
                   <text class="fleet-label" x="0" y="46" text-anchor="middle">Pipa / Autotanque</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-3" transform="translate(865, 198)">
-                  <g transform="scale(0.95) translate(-125.5, -52)">
-                    <g class="fleet-bounce-3 fleet-silueta">
-                        <rect x="0" y="8" width="80" height="44" rx="3.5"/>
-                        <rect x="78" y="47" width="14" height="4"/>
-                        <rect x="90" y="8" width="80" height="44" rx="3.5"/>
-                        <g class="rueda"><circle cx="15" cy="59" r="9"/><circle cx="35" cy="59" r="9"/><circle cx="104" cy="59" r="9"/><circle cx="124" cy="59" r="9"/></g><g class="hueco"><circle cx="15" cy="59" r="3"/><circle cx="35" cy="59" r="3"/><circle cx="104" cy="59" r="3"/><circle cx="124" cy="59" r="3"/></g>
-                        <g transform="translate(146, 0)">
-                        <rect x="0" y="49" width="60" height="6" rx="2"/>
-                        <path fill-rule="evenodd" d="M28 55V17C28 10 32 7 39 6L51 4C57 3 61 6 63 11L70 27L92 31C99 32 102 36 102 42V55ZM52 16V28H65L60.5 18C60 16.6 59 16 57.5 16Z"/>
-                        <rect x="96" y="49" width="9" height="8" rx="2.5"/>
-                        <g class="rueda"><circle cx="11" cy="59" r="9"/><circle cx="31" cy="59" r="9"/><circle cx="86" cy="59" r="9"/></g><g class="hueco"><circle cx="11" cy="59" r="3"/><circle cx="31" cy="59" r="3"/><circle cx="86" cy="59" r="3"/></g>
-                        </g>
+                <g class="fleet-unit-node fleet-unit-3" transform="translate(862, 198)">
+                  <g class="fleet-bounce-3">
+                    <g class="fleet-silueta" transform="translate(31.40, -75.86) scale(0.07)">
+                          <path d="M-902 430Q-902 412 -884 412H370Q388 412 388 430V1022H-902Z"/><path d="M-370 1044H-110V1190H-300Z"/><path fill-rule="evenodd" d="M-900 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-850 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-814 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-630 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-580 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-544 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
+                          <path d="M-2302 430Q-2302 412 -2284 412H-1030Q-1012 412 -1012 430V1022H-2302Z"/><path d="M-1790 1044H-1180V1190H-1720Z"/><path fill-rule="evenodd" d="M-2320 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-2270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-2234 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-2050 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-2000 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM-1964 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
+                          <path d="M-1032 1062H-882V1092H-1032Z"/><path fill-rule="evenodd" d="M480 442Q480 403 518 403H600C720 405 830 450 920 520C975 563 1035 615 1088 674L1062 690L1135 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226V1250H496C492 1150 462 1086 404 1046H480ZM636 552Q640 536 660 537L722 543Q740 546 746 566L754 596Q756 612 738 612H642Q626 612 628 594ZM876 712Q878 696 896 696H1000Q1015 698 1024 714L1076 828H925Q893 818 886 780ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M1012 752Q1012 736 1028 736H1048Q1062 736 1062 750V826Q1062 838 1048 838H1028Q1012 838 1012 826Z"/>
+                          <path d="M-100 1058H420V1096H-100Z"/><path d="M432 470H462V1040H432Z"/>
+                          <path fill-rule="evenodd" d="M-75 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM-25 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM11 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM220 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM270 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM306 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
                   <text class="fleet-label" x="0" y="46" text-anchor="middle">Full doble remolque</text>
                 </g>
 
-                <g class="fleet-unit-node fleet-unit-4" transform="translate(1135, 198)">
-                  <g transform="scale(0.95) translate(-50.5, -52)">
-                    <g class="fleet-bounce-4 fleet-silueta">
-                        <rect x="0" y="8" width="66" height="45" rx="3.5"/>
-                        <path fill-rule="evenodd" d="M69 53V22C69 19 71 17 74 17H86C90 17 92 19 93.5 22L99 35C100.500 38 101 40 101 43V53ZM77 24V36H93L89 26.500C88.300 24.800 87 24 85 24Z"/>
-                        <g class="rueda"><circle cx="19" cy="59" r="9"/><circle cx="84" cy="59" r="9"/></g><g class="hueco"><circle cx="19" cy="59" r="3"/><circle cx="84" cy="59" r="3"/></g>
+                <g class="fleet-unit-node fleet-unit-4" transform="translate(1146, 198)">
+                  <g class="fleet-bounce-4">
+                    <g class="fleet-silueta" transform="translate(-49.18, -75.86) scale(0.07)">
+                          <path d="M0 448Q0 430 18 430H858Q876 430 876 448V1030H0Z"/>
+                          <path d="M898 664V505C990 520 1050 575 1086 690Z"/>
+                          <path fill-rule="evenodd" d="M898 662H1050Q1072 664 1082 684L1150 828C1220 850 1310 888 1362 922Q1384 938 1391 1000L1405 1110V1188Q1402 1226 1372 1226H1318A150 150 0 1 0 1034 1226H898ZM940 712H1028Q1042 713 1049 727L1096 828H940ZM1306 1003Q1350 1012 1364 1040L1380 1080Q1335 1070 1316 1040Z"/>
+                          <path d="M0 1052H900V1096H0Z"/>
+                          <path fill-rule="evenodd" d="M130 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM180 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM216 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM1056 1178a120 120 0 1 0 240 0a120 120 0 1 0 -240 0ZM1106 1178a70 70 0 1 0 140 0a70 70 0 1 0 -140 0ZM1142 1178a34 34 0 1 0 68 0a34 34 0 1 0 -68 0Z"/>
                     </g>
                   </g>
                   <text class="fleet-label" x="0" y="46" text-anchor="middle">Unidad de reparto</text>

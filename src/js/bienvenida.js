@@ -38,7 +38,13 @@ export function leerPerfil() {
   return null;
 }
 
+// Cambia el menú según el perfil (clientes ven un menú distinto al de visitantes nuevos)
+function aplicarMenuPerfil(tipo) {
+  document.documentElement.classList.toggle('perfil-cliente', tipo === 'cliente');
+}
+
 function guardarPerfil(perfil) {
+  aplicarMenuPerfil(perfil.tipo);
   try { localStorage.setItem(KEY, JSON.stringify(perfil)); } catch { /* sin almacenamiento */ }
   // Punto de integración con el CRM / analítica
   window.dispatchEvent(new CustomEvent('motum:visitante', { detail: perfil }));
@@ -241,6 +247,7 @@ export function initBienvenida() {
     if (e.target.closest('[data-welcome-open]')) { e.preventDefault(); abrirBienvenida(); }
   });
   const perfil = leerPerfil();
+  aplicarMenuPerfil(perfil && perfil.tipo);
   const esInicio = document.body.classList.contains('home-pro');
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 

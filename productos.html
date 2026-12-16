@@ -22,7 +22,14 @@
       <h1 id="pd-title" class="visually-hidden">Productos Motum</h1>
       <div class="pd-banner__track">
         <article class="pd-bslide is-active">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-autotransporte-federal.webp" alt="" fetchpriority="high" />
+          <div class="pd-escena">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-telematics.webp" alt="Motum Telematics" /></div>
+              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="star"></i>Nuestro producto estrella</p>
@@ -34,7 +41,6 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="openSpecModal('telematics')">Ficha técnica</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/motum-telematics.webp" alt="Motum Telematics" />
           </div>
         </article>
       </div>
@@ -42,7 +48,14 @@
     <!-- Portada de cada operación: reemplaza a la de Motum Telematics cuando se llega desde el menú (?operacion=…) -->
     <template id="portadas-operacion">
         <article class="pd-bslide is-active" data-sector="autotransporte-federal">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-autotransporte-federal.webp" alt="" fetchpriority="high" />
+          <div class="pd-escena">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-telematics.webp" alt="" /></div>
+              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="truck"></i>Productos para tu operación</p>
@@ -54,11 +67,17 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/motum-telematics.webp" alt="" />
           </div>
         </article>
         <article class="pd-bslide is-active" data-sector="reparto">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-reparto.webp" alt="" />
+          <div class="pd-escena pd-escena--reparto">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-track.webp" alt="" /></div>
+              <div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="package"></i>Productos para tu operación</p>
@@ -70,11 +89,17 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/motum-track.webp" alt="" />
           </div>
         </article>
         <article class="pd-bslide is-active" data-sector="refrigerado">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-refrigerado.webp" alt="" />
+          <div class="pd-escena pd-escena--izq">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/sensores-accesorios.webp" alt="" /></div>
+              <div class="pd-camion pd-camion--trailer pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="snowflake"></i>Productos para tu operación</p>
@@ -86,11 +111,17 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/sensores-accesorios.webp" alt="" />
           </div>
         </article>
         <article class="pd-bslide is-active" data-sector="alto-valor">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-alto-valor.webp" alt="" />
+          <div class="pd-escena">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-hibrido.webp" alt="" /></div>
+              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="shield"></i>Productos para tu operación</p>
@@ -102,11 +133,17 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/motum-hibrido.webp" alt="" />
           </div>
         </article>
         <article class="pd-bslide is-active" data-sector="flota-mixta">
-          <img class="pd-bslide__bg" src="/imagenes/productos/operaciones/banner-flota-mixta.webp" alt="" />
+          <div class="pd-escena pd-escena--mixta">
+            <div class="pd-escena__via"></div>
+            <div class="pd-escena__rayas"></div>
+            <div class="pd-escena__grupo">
+              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-plug-clon.webp" alt="" /></div>
+              <div class="pd-escena__par"><div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div><div class="pd-camion pd-camion--caja pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div></div>
+            </div>
+          </div>
           <div class="pd-bslide__inner">
             <div class="pd-bslide__copy">
               <p class="pd-bslide__eyebrow"><i data-lucide="layers"></i>Productos para tu operación</p>
@@ -118,7 +155,6 @@
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
               </div>
             </div>
-            <img class="pd-bslide__product" src="/imagenes/productos/equipos/motum-plug-clon.webp" alt="" />
           </div>
         </article>
     </template>

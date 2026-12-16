@@ -22,6 +22,10 @@ export default defineConfig({
         blog: resolve(__dirname, 'blog.html'),
         articulo: resolve(__dirname, 'articulo.html'),
         soporte: resolve(__dirname, 'soporte.html'),
+        centroSoluciones: resolve(__dirname, 'centro-de-soluciones.html'),
+        customerSuccess: resolve(__dirname, 'customer-success.html'),
+        centroInteligencia: resolve(__dirname, 'centro-de-inteligencia.html'),
+        servicioTecnico: resolve(__dirname, 'servicio-tecnico.html'),
         ania: resolve(__dirname, 'ania.html'),
         cotizador: resolve(__dirname, 'cotizador.html')
       }

@@ -35,8 +35,12 @@
             <div class="pd-escena__via"></div>
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
-              <!-- PENDIENTE: foto de Motum Remolque -->
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" /><img src="/imagenes/productos/equipos/maxcam-plus.webp" alt="MaxCam Plus" /></div>
+              <!-- PENDIENTE: foto de Motum Remolque; mientras, va su ícono -->
+              <ul class="pd-escena__producto">
+                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Telematics</span></li>
+                <li><img src="/imagenes/productos/equipos/maxcam-plus.webp" alt="" /><span class="pd-equipo__nombre">MaxCam Plus</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="container"></i></span><span class="pd-equipo__nombre">Motum Remolque</span></li>
+              </ul>
               <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
             </div>
           </div>
@@ -45,7 +49,6 @@
               <p class="pd-bslide__eyebrow"><i data-lucide="truck"></i>Productos para tu operación</p>
               <h2 class="pd-bslide__title">Autotransporte federal de carga</h2>
               <p class="pd-bslide__lead">Indicadores del motor, video con IA y cada remolque localizado, en una sola plataforma.</p>
-              <ul class="pd-bslide__chips"><li>Motum Telematics</li><li>MaxCam Plus</li><li>Motum Remolque</li></ul>
               <div class="pd-bslide__actions">
                 <a class="pd-btn pd-btn--light pd-btn--lg" href="#solucion" data-go-sector="autotransporte-federal">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar</button>
@@ -74,44 +77,20 @@
             <i data-lucide="layers"></i><span><strong>Flota mixta o subcontratada</strong></span>
           </button>
           </div>
-          <div class="pd-sectors-more" role="presentation">
-            <span class="pd-sectors-more__label">También para</span>
-            <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-construccion" aria-controls="sector-construccion" aria-selected="false" tabindex="-1"><i data-lucide="hard-hat"></i>Construcción</button>
-            <button type="button" class="pd-sector pd-sector--minor" role="tab" id="tab-utilitarios" aria-controls="sector-utilitarios" aria-selected="false" tabindex="-1"><i data-lucide="car"></i>Utilitarios</button>
-          </div>
         </div>
       </div>
     </section>
-    <!-- Portada de cada operación: reemplaza a la de Autotransporte federal al elegir otra o al llegar desde el menú (?operacion=…). "general" es para las que no tienen portada propia -->
+    <!-- Portada de cada operación: reemplaza a la de Autotransporte federal al elegir otra o al llegar desde el menú (?operacion=…) -->
     <template id="portadas-operacion">
-        <article class="pd-bslide is-active" data-sector="general">
-          <div class="pd-escena">
-            <div class="pd-escena__via"></div>
-            <div class="pd-escena__rayas"></div>
-            <div class="pd-escena__grupo">
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" /></div>
-              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
-            </div>
-          </div>
-          <div class="pd-bslide__inner">
-            <div class="pd-bslide__copy">
-              <p class="pd-bslide__eyebrow"><i data-lucide="star"></i>Nuestro producto estrella</p>
-              <h2 class="pd-bslide__title">Motum Telematics</h2>
-              <p class="pd-bslide__lead">Los indicadores del camión, directo de la computadora del motor: combustible, RPM, horas de motor, temperaturas y códigos de falla, para reducir costos y prevenir fallas.</p>
-              <ul class="pd-bslide__chips"><li>Rendimiento</li><li>Seguridad</li><li>Monitoreo</li><li>Mantenimiento</li></ul>
-              <div class="pd-bslide__actions">
-                <button type="button" class="pd-btn pd-btn--light pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=telematics', 'Productos')">Cotizar <i data-lucide="arrow-right"></i></button>
-                <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="openSpecModal('telematics')">Ficha técnica</button>
-              </div>
-            </div>
-          </div>
-        </article>
         <article class="pd-bslide is-active" data-sector="reparto">
           <div class="pd-escena pd-escena--reparto">
             <div class="pd-escena__via"></div>
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Track" /><img src="/imagenes/productos/equipos/motumcam.webp" alt="MotumCam" /></div>
+              <ul class="pd-escena__producto">
+                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Track</span></li>
+                <li><img src="/imagenes/productos/equipos/motumcam.webp" alt="" /><span class="pd-equipo__nombre">MotumCam</span></li>
+              </ul>
               <div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
             </div>
           </div>
@@ -120,7 +99,6 @@
               <p class="pd-bslide__eyebrow"><i data-lucide="package"></i>Productos para tu operación</p>
               <h2 class="pd-bslide__title">Reparto y última milla</h2>
               <p class="pd-bslide__lead">Rutas, despachos y tiempos en cada parada para que ninguna entrega se quede en el camino.</p>
-              <ul class="pd-bslide__chips"><li>Motum Track</li><li>MotumCam</li></ul>
               <div class="pd-bslide__actions">
                 <a class="pd-btn pd-btn--light pd-btn--lg" href="#solucion" data-go-sector="reparto">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar</button>
@@ -133,8 +111,12 @@
             <div class="pd-escena__via"></div>
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
-              <!-- PENDIENTE: foto de Sensores y accesorios, Motum Remolque -->
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" /></div>
+              <!-- PENDIENTE: foto de Sensores y accesorios, Motum Remolque; mientras, va su ícono -->
+              <ul class="pd-escena__producto">
+                <li><span class="pd-equipo__icono"><i data-lucide="thermometer"></i></span><span class="pd-equipo__nombre">Sensores y accesorios</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="container"></i></span><span class="pd-equipo__nombre">Motum Remolque</span></li>
+                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Telematics</span></li>
+              </ul>
               <div class="pd-camion pd-camion--trailer pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
             </div>
           </div>
@@ -143,7 +125,6 @@
               <p class="pd-bslide__eyebrow"><i data-lucide="snowflake"></i>Productos para tu operación</p>
               <h2 class="pd-bslide__title">Refrigerado</h2>
               <p class="pd-bslide__lead">Temperatura, puertas y remolques siempre a la vista, de origen a destino.</p>
-              <ul class="pd-bslide__chips"><li>Sensores y accesorios</li><li>Motum Remolque</li><li>Motum Telematics</li></ul>
               <div class="pd-bslide__actions">
                 <a class="pd-btn pd-btn--light pd-btn--lg" href="#solucion" data-go-sector="refrigerado">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
@@ -156,8 +137,12 @@
             <div class="pd-escena__via"></div>
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
-              <!-- PENDIENTE: foto de Motum Híbrido, Motum BackUp -->
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-tag.webp" alt="Motum Tag" /></div>
+              <!-- PENDIENTE: foto de Motum Híbrido, Motum BackUp; mientras, va su ícono -->
+              <ul class="pd-escena__producto">
+                <li><span class="pd-equipo__icono"><i data-lucide="satellite"></i></span><span class="pd-equipo__nombre">Motum Híbrido</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="shield-check"></i></span><span class="pd-equipo__nombre">Motum BackUp</span></li>
+                <li><img src="/imagenes/productos/equipos/motum-tag.webp" alt="" /><span class="pd-equipo__nombre">Motum Tag</span></li>
+              </ul>
               <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
             </div>
           </div>
@@ -166,7 +151,6 @@
               <p class="pd-bslide__eyebrow"><i data-lucide="shield"></i>Productos para tu operación</p>
               <h2 class="pd-bslide__title">Carga de alto valor</h2>
               <p class="pd-bslide__lead">Satélite, equipo de respaldo y rastreo oculto para reaccionar a tiempo.</p>
-              <ul class="pd-bslide__chips"><li>Motum Híbrido</li><li>Motum BackUp</li><li>Motum Tag</li></ul>
               <div class="pd-bslide__actions">
                 <a class="pd-btn pd-btn--light pd-btn--lg" href="#solucion" data-go-sector="alto-valor">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html?producto=hibrido', 'Productos')">Cotizar</button>
@@ -179,8 +163,12 @@
             <div class="pd-escena__via"></div>
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
-              <!-- PENDIENTE: foto de Motum Plug | Clon, Motum Portátil -->
-              <div class="pd-escena__producto"><img src="/imagenes/productos/equipos/motum-tag.webp" alt="Motum Tag" /></div>
+              <!-- PENDIENTE: foto de Motum Plug | Clon, Motum Portátil; mientras, va su ícono -->
+              <ul class="pd-escena__producto">
+                <li><span class="pd-equipo__icono"><i data-lucide="plug"></i></span><span class="pd-equipo__nombre">Motum Plug | Clon</span></li>
+                <li><img src="/imagenes/productos/equipos/motum-tag.webp" alt="" /><span class="pd-equipo__nombre">Motum Tag</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="magnet"></i></span><span class="pd-equipo__nombre">Motum Portátil</span></li>
+              </ul>
               <div class="pd-escena__par"><div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div><div class="pd-camion pd-camion--caja pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div></div>
             </div>
           </div>
@@ -189,7 +177,6 @@
               <p class="pd-bslide__eyebrow"><i data-lucide="layers"></i>Productos para tu operación</p>
               <h2 class="pd-bslide__title">Flota mixta o subcontratada</h2>
               <p class="pd-bslide__lead">Equipos de distintos proveedores y unidades de terceros en una sola pantalla.</p>
-              <ul class="pd-bslide__chips"><li>Motum Plug | Clon</li><li>Motum Tag</li><li>Motum Portátil</li></ul>
               <div class="pd-bslide__actions">
                 <a class="pd-btn pd-btn--light pd-btn--lg" href="#solucion" data-go-sector="flota-mixta">Ver la solución <i data-lucide="arrow-right"></i></a>
                 <button type="button" class="pd-btn pd-btn--glass pd-btn--lg" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar</button>
@@ -327,58 +314,6 @@
             <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="radar"></i></span><div><strong>Viajes spot</strong><p>Rastreador sin cables ni SIM que se coloca en segundos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('tag')">Motum Tag <i data-lucide="arrow-right"></i></button></div></li>
             <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Activos móviles</strong><p>Equipo portátil con imanes y recargable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
             <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="share-2"></i></span><div><strong>Conecta tus sistemas</strong><p>Lleva los datos a tu ERP, TMS o torre de control.</p><a class="pd-kit__more" href="soluciones.html#web-services">Web Services y API <i data-lucide="arrow-right"></i></a></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-construccion" aria-labelledby="tab-construccion" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Unidades y maquinaria bajo control, en cada obra.</h3>
-          <p class="pd-panel__desc">Entre obras, patios y caminos de terracería, tus unidades y equipos cambian de lugar todo el tiempo.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Maquinaria y equipos que cambian de obra</li>
-            <li>Robo de activos en obra o en patio</li>
-            <li>Uso de unidades fuera de horario</li>
-            <li>Mantenimiento que se pasa de fecha</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo de unidades</strong><p>Ubicación en tiempo real de camiones ligeros y pesados.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="magnet"></i></span><div><strong>Maquinaria y activos sin instalación</strong><p>Equipo portátil con imanes, recargable e intercambiable.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('portatil')">Motum Portátil <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="eye-off"></i></span><div><strong>Rastreador oculto</strong><p>Plan B contra robo, sin cables ni SIM.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('tag')">Motum Tag <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento a tiempo</strong><p>Por kilometraje virtual o por tiempo.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pd-panel" role="tabpanel" id="sector-utilitarios" aria-labelledby="tab-utilitarios" hidden>
-        <div class="pd-panel__intro">
-          <h3 class="pd-panel__title">Control simple para tus vehículos de servicio.</h3>
-          <p class="pd-panel__desc">Para camionetas y vehículos utilitarios: saber dónde están, que se usen bien y que estén al día.</p>
-          <p class="pd-panel__label">Lo que te preocupa</p>
-          <ul class="pd-pains">
-            <li>Uso del vehículo fuera de horario o de zona</li>
-            <li>Recorridos innecesarios que gastan gasolina</li>
-            <li>Mantenimiento olvidado</li>
-            <li>Manejo riesgoso del conductor</li>
-          </ul>
-          <div class="pd-panel__actions">
-            <button type="button" class="pd-btn pd-btn--primary" onclick="goWithReturn('cotizador.html?producto=track', 'Productos')">Cotizar esta solución</button>
-            <a href="#equipos" class="pd-btn pd-btn--link">Ver equipos <i data-lucide="arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="pd-panel__kit">
-          <p class="pd-panel__label">Tu solución incluye</p>
-          <ul class="pd-kit">
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="map-pin"></i></span><div><strong>Rastreo simple y confiable</strong><p>Ubicación en tiempo real y reportes automáticos.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="bell"></i></span><div><strong>Movimientos no autorizados</strong><p>Alertas al entrar o salir de zonas, exceso de velocidad o desconexión.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="wrench"></i></span><div><strong>Mantenimiento por kilometraje</strong><p>Kilometraje virtual o por tiempo para no olvidar ningún servicio.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('track')">Motum Track <i data-lucide="arrow-right"></i></button></div></li>
-            <li class="pd-kit__item"><span class="pd-kit__icon"><i data-lucide="video"></i></span><div><strong>Cámara con IA</strong><p>Video de camino y cabina, con conexión OBD-II para utilitarios.</p><button type="button" class="pd-kit__more" onclick="openSpecModal('motumcam')">MotumCam <i data-lucide="arrow-right"></i></button></div></li>
           </ul>
         </div>
       </div>
@@ -1039,16 +974,16 @@
     // Pestañas por tipo de operación
     const tabs = Array.from(document.querySelectorAll('.pd-sector'));
 
-    // La portada animada acompaña a la operación elegida; las que no tienen portada propia usan la "general"
+    // La portada animada acompaña a la operación elegida
     const pista = document.querySelector('.pd-banner__track');
     const franja = document.querySelector('.pd-dock');
     const portadas = [pista.firstElementChild.cloneNode(true), ...document.getElementById('portadas-operacion').content.children];
     const portadaDe = (key) => portadas.find(p => p.dataset.sector === key);
     let portadaActual = pista.firstElementChild.dataset.sector;
     function mostrarPortada(key) {
-      const portada = portadaDe(key) || portadaDe('general');
-      if (portada.dataset.sector === portadaActual) return;
-      portadaActual = portada.dataset.sector;
+      const portada = portadaDe(key);
+      if (!portada || key === portadaActual) return;
+      portadaActual = key;
       // Las portadas no miden lo mismo: se compensa la diferencia para que las opciones no se muevan bajo el cursor
       const raiz = document.documentElement;
       raiz.style.overflowAnchor = 'none';

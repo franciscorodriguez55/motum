@@ -239,8 +239,9 @@
     @media (max-width: 860px) { .intro-band__in { grid-template-columns: 1fr; } }
 
     .curtain-sheet { position: relative; z-index: 10; margin-top: -18vh; background: var(--bg-page); border-top: 1px solid var(--border-light); box-shadow: 0 -20px 50px rgba(0, 47, 95, 0.12); }
-    .manifesto-band { padding-block: 5rem 5.25rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 3.5rem; align-items: center; }
-    .manifesto-band h2 { font-size: clamp(1.5rem, 2.4vw, 1.95rem); margin-bottom: 1rem; }
+    .manifesto-band { background: #FFFFFF; }
+    .manifesto-band__in { padding-block: clamp(3.75rem, 7vw, 6.5rem); display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
+    .manifesto-band h2 { font-size: clamp(1.65rem, 2.9vw, 2.4rem); line-height: 1.2; margin-bottom: 1rem; }
 
     .dna-micro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light); }
     .dna-item { display: flex; align-items: flex-start; gap: 0.75rem; }
@@ -248,8 +249,8 @@
     .dna-item strong { display: block; font-size: 0.9rem; color: var(--deep-blue-motum); line-height: 1.25; margin-bottom: 0.2rem; }
     .dna-item span { display: block; font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; }
 
-    .manifesto-quote { background: var(--bg-soft); border-left: 4px solid var(--azul-motum); padding: 2.35rem; border-radius: 0 20px 20px 0; box-shadow: var(--shadow-card); }
-    .manifesto-quote blockquote { font-size: clamp(1.08rem, 1.8vw, 1.25rem); font-weight: 600; color: var(--deep-blue-motum); line-height: 1.45; margin-bottom: 0.75rem; }
+    .manifesto-quote blockquote { margin: 0 0 1.1rem; font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 2.7vw, 2.3rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--azul-motum); }
+    .manifesto-quote p { font-size: 0.92rem; font-weight: 500; color: var(--text-muted); }
 
     .panoramic-showcase-band { padding-top: 0; padding-bottom: 5rem; background: var(--bg-soft); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
     .full-bleed-banner { position: relative; width: 100%; height: clamp(460px, 78vh, 860px); background: var(--deep-blue-motum); overflow: hidden; display: flex; align-items: flex-end; padding-block: 3rem; color: #FFFFFF; }
@@ -267,28 +268,47 @@
     .pillar-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-primary); }
     .pillar-item p { font-size: 0.92rem; color: var(--text-body); }
 
-    .editorial-rows { padding-block: 5.5rem; display: flex; flex-direction: column; gap: 5.5rem; }
-    .editorial-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-    .editorial-row.reverse .editorial-media { order: 2; }
-    .editorial-media { width: 100%; height: 410px; border-radius: 24px; background: var(--bg-soft); overflow: hidden; box-shadow: var(--shadow-card); }
-    .editorial-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    .editorial-row:hover .editorial-media img { transform: scale(1.03); }
-    .editorial-copy h2 { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.25; margin-bottom: 1rem; }
-    .editorial-copy p { color: var(--text-body); font-size: 0.98rem; margin-bottom: 1.25rem; }
+    /* Foto a media pantalla, de orilla a orilla */
+    .split { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .split--celeste { background: #E6EFF9; }
+    .split--blanco { background: #FFFFFF; }
+    .split__foto { position: relative; min-height: clamp(460px, 42vw, 720px); overflow: hidden; }
+    .split__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+    .split--blanco .split__foto { order: 2; }
+    .split__texto { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(3rem, 6vw, 5.5rem) var(--gutter-x) clamp(3rem, 6vw, 5.5rem) clamp(1.75rem, 5vw, 5.5rem); }
+    .split--blanco .split__texto { padding-left: var(--gutter-x); padding-right: clamp(1.75rem, 5vw, 5.5rem); }
+    .split__texto h2 { font-size: clamp(1.65rem, 2.9vw, 2.4rem); line-height: 1.2; margin-bottom: 1.1rem; }
+    .split__texto > p { color: var(--text-body); font-size: clamp(1rem, 1.15vw, 1.08rem); line-height: 1.65; margin-bottom: 1.5rem; }
 
     .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
     .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; font-weight: 500; color: var(--text-primary); }
     .check-list i { color: var(--azul-motum); flex-shrink: 0; margin-top: 2px; }
 
-    .about-cta-wrapper { padding-bottom: 5rem; }
-    .about-cta-band { padding: 3.5rem; border-radius: 28px; background: linear-gradient(120deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .about-cta-band h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.4rem; }
-    .about-cta-band p { color: rgba(255, 255, 255, 0.85); max-width: 580px; }
+    /* Cierre a todo el ancho */
+    .about-cta-band { background: var(--azul-motum); color: #FFFFFF; }
+    .about-cta-band__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; padding-block: clamp(3.25rem, 6vw, 5.5rem); }
+    .about-cta-band h2 { max-width: 20ch; font-size: clamp(1.75rem, 3.4vw, 2.8rem); line-height: 1.15; margin-bottom: 0.8rem; color: #FFFFFF; }
+    .about-cta-band p { max-width: 52ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; color: rgba(255, 255, 255, 0.92); }
 
-    .reveal-on-scroll { opacity: 0; transform: translateY(32px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+    /* Efectos al bajar: cada sección entra a su manera */
+    .reveal-on-scroll { opacity: 0; transform: translateY(36px); transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-on-scroll.entra-izq { transform: translateX(-56px); }
+    .reveal-on-scroll.entra-der { transform: translateX(56px); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
     .reveal-delay-1 { transition-delay: 0.12s; }
     .reveal-delay-2 { transition-delay: 0.24s; }
+    /* El recorte va en la imagen: si va en el contenedor, el navegador nunca lo da por visible */
+    .revela-foto img { clip-path: inset(0 100% 0 0); transform: scale(1.12); transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.2, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .revela-foto.desde-der img { clip-path: inset(0 0 0 100%); }
+    .revela-foto.is-visible img { clip-path: inset(0); transform: none; }
+    .split .check-list li { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .split .is-visible .check-list li { opacity: 1; transform: none; }
+    .split .is-visible .check-list li:nth-child(1) { transition-delay: 0.35s; }
+    .split .is-visible .check-list li:nth-child(2) { transition-delay: 0.5s; }
+    .split .is-visible .check-list li:nth-child(3) { transition-delay: 0.65s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll, .revela-foto, .revela-foto img, .split .check-list li, .full-bleed-content, .full-bleed-banner img { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+    }
 
     @media (max-width: 960px) {
       .about-hero-wrapper { height: auto; }
@@ -299,13 +319,11 @@
       .curtain-sheet { margin-top: 0; }
       .hero-scroll-cue { display: none; }
       .full-bleed-banner { height: 480px; padding-block: 2rem; }
-      .manifesto-band { padding-block: 3.5rem; grid-template-columns: 1fr; gap: 2rem; }
-      .editorial-rows { padding-block: 3.75rem; gap: 3.5rem; }
-      .editorial-row, .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-      .editorial-row.reverse .editorial-media { order: 0; }
-      .editorial-media { height: 290px; }
-      .about-cta-band { padding: 2.25rem 1.75rem; border-radius: 22px; }
-      .about-cta-wrapper { padding-bottom: 3.5rem; }
+      .manifesto-band__in, .split { grid-template-columns: 1fr; }
+      .pillars-strip, .dna-micro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .split--blanco .split__foto { order: 0; }
+      .split__foto { min-height: clamp(300px, 68vw, 520px); }
+      .split .split__texto { padding: 2.75rem var(--gutter-x) 3.25rem; }
     }
   </style>
 </head>
@@ -553,7 +571,7 @@
     </div>
 
     <div class="curtain-sheet">
-      <section class="panoramic-showcase-band">
+      <section class="panoramic-showcase-band" id="como-transformamos">
         <div class="full-bleed-banner" id="panoramicBanner">
           <img src="/imagenes/nosotros-hero.jpg" alt="Equipo e instalaciones completas de Motum">
           <div class="full-bleed-overlay"></div>
@@ -588,17 +606,18 @@
         </div>
       </section>
 
-      <section class="intro-band" aria-labelledby="intro-titulo">
+      <section class="intro-band" id="inteligencia" aria-labelledby="intro-titulo">
         <div class="motum-container intro-band__in">
-          <div>
+          <div class="reveal-on-scroll entra-izq">
             <p class="intro-band__ceja">Inteligencia Aplicada al Autotransporte</p>
             <h1 id="intro-titulo">Transformamos cada kilómetro en decisiones rentables y seguras</h1>
           </div>
-          <p class="intro-band__texto">Conectamos telemetría avanzada, videovigilancia y analítica en tiempo real para proteger a tus operadores, optimizar el consumo de combustible y maximizar la rentabilidad de tu flota.</p>
+          <p class="intro-band__texto reveal-on-scroll entra-der reveal-delay-1">Conectamos telemetría avanzada, videovigilancia y analítica en tiempo real para proteger a tus operadores, optimizar el consumo de combustible y maximizar la rentabilidad de tu flota.</p>
         </div>
       </section>
 
-      <section class="motum-container manifesto-band">
+      <section class="manifesto-band" id="proposito">
+        <div class="motum-container manifesto-band__in">
         <div class="reveal-on-scroll">
           <div class="eyebrow-pill">Nuestro Propósito</div>
           <h2>De resolver retos propios en carretera a impulsar flotas en Latinoamérica</h2>
@@ -627,20 +646,18 @@
           </div>
         </div>
 
-        <div class="manifesto-quote reveal-on-scroll reveal-delay-1">
-          <blockquote>
-            “Para nosotros, la tecnología vale cuando eleva la productividad y salvaguarda a las personas.”
-          </blockquote>
-          <span style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">— Filosofía de Innovación Continua Motum</span>
+        <figure class="manifesto-quote reveal-on-scroll reveal-delay-1">
+          <blockquote>“Para nosotros, la tecnología vale cuando eleva la productividad y salvaguarda a las personas.”</blockquote>
+          <figcaption><p>Filosofía de Innovación Continua Motum</p></figcaption>
+        </figure>
         </div>
       </section>
 
-      <section class="motum-container editorial-rows">
-        <div class="editorial-row reveal-on-scroll">
-          <div class="editorial-media">
+      <section class="split split--celeste" id="especialistas">
+          <div class="split__foto revela-foto">
             <img src="/imagenes/nosotros-equipo.jpg" alt="Ingenieros e instaladores Motum">
           </div>
-          <div class="editorial-copy">
+          <div class="split__texto reveal-on-scroll entra-der">
             <div class="eyebrow-pill">El Lado Humano de Motum</div>
             <h2>Especialistas comprometidos con cada kilómetro y cada operador</h2>
             <p>
@@ -652,13 +669,13 @@
               <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Acompañamiento cercano en implementación y adopción</li>
             </ul>
           </div>
-        </div>
+      </section>
 
-        <div class="editorial-row reverse reveal-on-scroll">
-          <div class="editorial-media">
+      <section class="split split--blanco" id="cultura">
+          <div class="split__foto revela-foto desde-der">
             <img src="/imagenes/nosotros-cultura.jpg" alt="Cultura y capacitación Motum">
           </div>
-          <div class="editorial-copy">
+          <div class="split__texto reveal-on-scroll entra-izq">
             <div class="eyebrow-pill">Cultura y Mejora Continua</div>
             <h2>Evolucionamos al ritmo de los desafíos del autotransporte</h2>
             <p>
@@ -670,20 +687,17 @@
               <li><i data-lucide="check-circle-2" style="width:18px; height:18px;"></i> Enfoque total en seguridad patrimonial y prevención de accidentes</li>
             </ul>
           </div>
-        </div>
       </section>
 
-      <div class="motum-container about-cta-wrapper">
-        <section class="about-cta-band reveal-on-scroll">
-          <div>
+      <section class="about-cta-band" id="contacto">
+        <div class="motum-container about-cta-band__in">
+          <div class="reveal-on-scroll entra-izq">
             <h2>¿Listo para llevar tu flota al siguiente nivel?</h2>
             <p>Conversemos sobre los retos actuales de tu operación y cómo nuestra tecnología puede ayudarte a resolverlos.</p>
           </div>
-          <div style="display:flex; gap:0.85rem; flex-wrap:wrap; width:auto;">
-            <a href="cotizador.html" class="btn-secondary" style="border:none;">Configurar mi flota en 3D</a>
-          </div>
-        </section>
-      </div>
+          <a href="cotizador.html" class="btn-secondary reveal-on-scroll entra-der reveal-delay-1" style="border:none;">Configurar mi flota en 3D</a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -870,7 +884,7 @@
     })();
 
     (function () {
-      const targets = document.querySelectorAll('.reveal-on-scroll, #panoramicBanner');
+      const targets = document.querySelectorAll('.reveal-on-scroll, .revela-foto, #panoramicBanner');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {

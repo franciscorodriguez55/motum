@@ -113,10 +113,11 @@
     .partner-detail-btn { background: #FFFFFF; border: 1px solid var(--border-light); color: var(--azul-motum); padding: 0.58rem 1rem; border-radius: 12px; font-size: 0.81rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; transition: all 0.22s ease; }
     .partner-detail-btn:hover { background: var(--azul-motum); border-color: var(--azul-motum); color: #FFFFFF; }
 
-    .partners-cta-wrapper { padding-block: 4.25rem 4.75rem; }
-    .partners-cta-band { padding: clamp(2.25rem, 4vw, 3.25rem); border-radius: 26px; background: linear-gradient(120deg, var(--deep-blue-motum) 0%, var(--azul-motum) 100%); color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-    .partners-cta-band h2 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); margin-bottom: 0.35rem; }
-    .partners-cta-band p { color: rgba(255, 255, 255, 0.88); max-width: 580px; font-size: 0.94rem; }
+    /* Cierre a todo el ancho */
+    .partners-cta-band { background: var(--azul-motum); color: #FFFFFF; }
+    .partners-cta-band__in { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; flex-wrap: wrap; padding-block: clamp(3.25rem, 6vw, 5.5rem); }
+    .partners-cta-band h2 { max-width: 22ch; font-size: clamp(1.75rem, 3.4vw, 2.8rem); line-height: 1.15; margin-bottom: 0.8rem; color: #FFFFFF; }
+    .partners-cta-band p { max-width: 54ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; color: rgba(255, 255, 255, 0.92); }
 
     .partner-modal-backdrop { position: fixed; inset: 0; background: rgba(0, 31, 64, 0.55); backdrop-filter: blur(6px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 1.25rem; }
     .partner-modal-backdrop.open { display: flex; }
@@ -544,17 +545,15 @@
       </div>
     </section>
 
-    <div class="motum-container partners-cta-wrapper">
-      <section class="partners-cta-band reveal-on-scroll">
-        <div>
+    <section class="partners-cta-band">
+      <div class="motum-container partners-cta-band__in">
+        <div class="reveal-on-scroll">
           <h2>Respaldo tecnológico de clase mundial en cada kilómetro</h2>
           <p>Conoce cómo integramos estas alianzas en nuestras soluciones de telemetría, videovigilancia y analítica para el autotransporte.</p>
         </div>
-        <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
-          <a href="soluciones.html" class="btn-secondary" style="border:none;">Explorar soluciones</a>
-        </div>
-      </section>
-    </div>
+        <a href="soluciones.html" class="btn-secondary reveal-on-scroll" style="border:none;">Explorar soluciones</a>
+      </div>
+    </section>
   </main>
 
   <div class="partner-modal-backdrop" id="partnerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

@@ -202,10 +202,10 @@ function cerrar() {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-// Barra para clientes existentes en el inicio: accesos directos
+// Barra para clientes existentes, en todas las páginas: Iniciar sesión, Academy y Soporte
 function mostrarBarraCliente(p, recienRegistrado = false) {
-  const hero = document.querySelector('.hp-hero');
-  if (!hero || document.querySelector('.client-bar')) return;
+  const header = document.getElementById('global-header');
+  if (!header || document.querySelector('.client-bar')) return;
   const bar = document.createElement('div');
   bar.className = 'client-bar';
   bar.setAttribute('role', 'region');
@@ -219,7 +219,7 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
       <button type="button" data-welcome-open class="client-bar__edit">Cambiar mis datos</button>
     </nav>`;
   bar.querySelector('.client-bar__co').textContent = `· ${p.nombre}`;
-  hero.insertAdjacentElement('beforebegin', bar);
+  header.insertAdjacentElement('afterend', bar);
   if (window.refreshIcons) window.refreshIcons();
 }
 
@@ -278,10 +278,8 @@ export function initBienvenida() {
   const esInicio = document.body.classList.contains('home-pro');
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 
-  if (esInicio) {
-    if (!perfil) setTimeout(abrirBienvenida, 700);
-    else if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
-  }
+  if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
+  if (esInicio && !perfil) setTimeout(abrirBienvenida, 700);
   if (esNosotros && perfil && perfil.tipo === 'nuevo' && new URLSearchParams(location.search).has('bienvenida')) {
     mostrarBienvenidaNosotros(perfil);
   }

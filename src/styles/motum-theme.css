@@ -777,53 +777,9 @@ footer.motum-footer {
   font-size: 0.86rem;
 }
 
-.footer-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem 2rem;
-  padding: clamp(2.25rem, 4vw, 3.25rem) 0;
-  border-bottom: 1px solid rgba(243, 245, 250, 0.12);
-}
-.footer-cta__eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--celeste);
-  margin-bottom: 0.4rem;
-}
-.footer-cta__title {
-  font-family: var(--font-titulos);
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  line-height: 1.25;
-  font-weight: 600;
-  color: #FFFFFF;
-  max-width: 28ch;
-}
-.footer-cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.footer-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  height: 48px;
-  padding: 0 1.4rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-.footer-btn svg { width: 17px; height: 17px; }
-.footer-btn--primary { background: var(--azul-motum); color: #FFFFFF; }
-.footer-btn--primary:hover { background: #1A6BC9; }
-.footer-btn--ghost { border: 1px solid rgba(243, 245, 250, 0.35); color: #FFFFFF; }
-.footer-btn--ghost:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
-
 .motum-footer__inner {
   display: grid;
-  grid-template-columns: minmax(260px, 1.6fr) repeat(4, minmax(140px, 1fr));
+  grid-template-columns: minmax(260px, 2fr) repeat(2, minmax(160px, 1fr));
   gap: 2rem clamp(1.5rem, 3vw, 2.75rem);
   padding: clamp(2.5rem, 4vw, 3.25rem) 0;
   border-bottom: 1px solid rgba(243, 245, 250, 0.12);
@@ -903,14 +859,9 @@ footer.motum-footer {
 .footer-legal a { color: rgba(243, 245, 250, 0.6); text-decoration: none; }
 .footer-legal a:hover { color: #FFFFFF; }
 
-@media (max-width: 1100px) {
-  .motum-footer__inner { grid-template-columns: repeat(4, 1fr); }
-  .motum-footer__brand { grid-column: 1 / -1; }
-}
 @media (max-width: 700px) {
   .motum-footer__inner { grid-template-columns: 1fr 1fr; }
-  .footer-cta__actions, .footer-btn { width: 100%; }
-  .footer-btn { justify-content: center; }
+  .motum-footer__brand { grid-column: 1 / -1; }
 }
 
 /* Espacio para la burbuja flotante de ANIA */

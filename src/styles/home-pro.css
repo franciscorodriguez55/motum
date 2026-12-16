@@ -181,21 +181,22 @@
 .hp-metric__label { font-size: 0.86rem; color: rgba(242, 246, 251, 0.75); }
 
 /* ============ ENLACE FREIGHTLINER (franja) ============ */
-.hp-enlace { padding: clamp(2rem, 4vw, 3rem) var(--gutter-x) 0; }
-.hp-enlace__in {
-  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center;
-  background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 24px;
-  padding: clamp(1.5rem, 3.5vw, 2.75rem); box-shadow: var(--shadow-card);
-}
-.hp-enlace__eyebrow { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--azul-motum); }
-.hp-enlace__title { font-family: var(--font-titulos); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); margin: 0.5rem 0 0.75rem; }
-.hp-enlace__text { font-size: 0.98rem; line-height: 1.6; color: var(--text-muted); max-width: 56ch; margin: 0 0 1.4rem; }
+/* Franja azul a todo el ancho, con las cifras como tablero */
+.hp-enlace { padding: clamp(3rem, 6vw, 5.5rem) var(--gutter-x); background: linear-gradient(115deg, #081E43 0%, #003C82 62%, #0056B8 100%); color: #FFFFFF; }
+.hp-enlace__in { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: center; }
+.hp-enlace__eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--celeste); }
+.hp-enlace__title { font-family: var(--font-titulos); font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: #FFFFFF; margin: 0.6rem 0 0.9rem; }
+.hp-enlace__text { font-size: 1.02rem; line-height: 1.6; color: rgba(242, 246, 251, 0.88); max-width: 52ch; margin: 0 0 1.6rem; }
 .hp-enlace__actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
-.hp-enlace__kpis { display: grid; gap: 1rem; background: var(--bg-soft); border-radius: 18px; padding: 1.4rem; }
-.hp-enlace__kpi strong { display: block; font-family: var(--font-titulos); font-size: 2.2rem; line-height: 1; color: var(--azul-motum); }
-.hp-enlace__kpi span { display: block; margin-top: 0.3rem; font-size: 0.84rem; line-height: 1.4; color: var(--text-muted); }
-.hp-enlace__kpi + .hp-enlace__kpi { padding-top: 1rem; border-top: 1px solid var(--border-light); }
-@media (max-width: 860px) { .hp-enlace__in { grid-template-columns: 1fr; } }
+.hp-enlace__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hp-enlace__kpi { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(220px, 21vw, 300px); padding: clamp(1.25rem, 2vw, 1.9rem); border: 1px solid rgba(166, 219, 255, 0.28); border-radius: 22px; background: rgba(255, 255, 255, 0.09); }
+.hp-enlace__cifra { font-family: var(--font-titulos); font-size: clamp(4rem, 7.2vw, 7.2rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; white-space: nowrap; }
+.hp-enlace__cifra small { font-size: 0.26em; font-weight: 600; letter-spacing: 0; color: var(--celeste); }
+.hp-enlace__antes { display: block; margin-bottom: 0.3em; line-height: 1; }
+.hp-enlace__kpi span { display: block; margin-top: 0.9rem; font-size: 0.96rem; line-height: 1.45; min-height: 4.35em; color: rgba(242, 246, 251, 0.88); }
+.hp-enlace .hp-btn--light { color: var(--azul-motum); }
+@media (max-width: 960px) { .hp-enlace__in { grid-template-columns: 1fr; } .hp-enlace__cifra { font-size: clamp(4.2rem, 14vw, 7rem); } }
+@media (max-width: 560px) { .hp-enlace__kpis { grid-template-columns: 1fr; } .hp-enlace__kpi { min-height: 0; } .hp-enlace__cifra { font-size: 5.2rem; } .hp-enlace__kpi span { min-height: 0; } }
 
 /* ============ SOCIOS ============ */
 .hp-partners {
@@ -248,6 +249,7 @@
 /* ============ SECCIONES ============ */
 .hp-section { padding: clamp(4rem, 8vw, 6.5rem) var(--gutter-x); }
 .hp-section--soft { background: var(--bg-soft); }
+.hp-section--tono { background: #E6EFF9; }
 .hp-section__head { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
 
 /* Pasos */

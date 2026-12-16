@@ -1123,6 +1123,34 @@ body.welcome-locked .ania-widget { display: none !important; }
 .client-bar__links svg { width: 17px; height: 17px; stroke-width: 1.5; }
 .client-bar__edit { padding: 0; border: 0; background: none; font: inherit; font-size: 0.82rem; color: var(--pizarra-motum); text-decoration: underline; cursor: pointer; }
 
+/* Desplegable de Soporte en la barra de clientes */
+.client-support { position: relative; display: flex; }
+.client-support__btn {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none;
+  font: inherit; font-weight: 600; color: var(--azul-motum); cursor: pointer;
+}
+.client-support__btn:hover { text-decoration: underline; }
+.client-support__btn:focus-visible { outline: 2px solid var(--azul-motum); outline-offset: 3px; border-radius: 4px; }
+.client-support__btn .client-support__caret { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.client-support__btn[aria-expanded="true"] .client-support__caret { transform: rotate(180deg); }
+.client-support__menu {
+  position: absolute; top: calc(100% + 0.7rem); right: 0; z-index: 900;
+  width: 280px; padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 14px;
+  background: #FFFFFF; box-shadow: var(--shadow-soft);
+}
+.client-support__menu[hidden] { display: none; }
+.client-support__menu a { display: flex; gap: 0.8rem; padding: 0.7rem 0.75rem; border-radius: 10px; }
+.client-support__menu a:hover { background: var(--bg-soft); text-decoration: none; }
+.client-support__menu strong { display: block; line-height: 1.3; }
+.client-support__menu small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
+
+@media (max-width: 700px) {
+  /* En celular el desplegable ocupa el ancho de la barra, justo debajo de ella */
+  .client-bar { position: relative; }
+  .client-support { position: static; }
+  .client-support__menu { top: 100%; left: var(--gutter-x); right: var(--gutter-x); width: auto; }
+}
+
 /* Franja de bienvenida (Nosotros) */
 .welcome-strip {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem;

@@ -6,6 +6,9 @@
 
 const KEY = 'motum-visitante';
 
+// Portal de tickets: la misma dirección está en el menú Soporte (header.html)
+const URL_TICKETS = 'https://ayuda.tecnomotum.com.mx/clientes';
+
 export const ESTADOS = [
   'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua',
   'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero',
@@ -215,12 +218,34 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
     <nav class="client-bar__links" aria-label="Accesos rápidos">
       <a href="https://telematics.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="log-in"></i>Iniciar sesión</a>
       <a href="https://academy.tecnomotum.com/" target="_blank" rel="noopener noreferrer"><i data-lucide="graduation-cap"></i>Academy</a>
-      <a href="soporte.html"><i data-lucide="headset"></i>Soporte</a>
+      <div class="client-support">
+        <button type="button" class="client-support__btn" aria-expanded="false" aria-controls="client-support-menu"><i data-lucide="headset"></i>Soporte<i data-lucide="chevron-down" class="client-support__caret"></i></button>
+        <div class="client-support__menu" id="client-support-menu" hidden>
+          <a href="tel:8008389009"><i data-lucide="phone"></i><span><strong>800 838 9009</strong><small>Llama a Motum, atención 24/7</small></span></a>
+          <a href="${URL_TICKETS}" target="_blank" rel="noopener noreferrer"><i data-lucide="ticket"></i><span><strong>Generar un ticket</strong><small>Levanta tu solicitud en línea</small></span></a>
+        </div>
+      </div>
       <button type="button" data-welcome-open class="client-bar__edit">Cambiar mis datos</button>
     </nav>`;
   bar.querySelector('.client-bar__co').textContent = `· ${p.nombre}`;
   header.insertAdjacentElement('afterend', bar);
+  activarSoporteBarra(bar);
   if (window.refreshIcons) window.refreshIcons();
+}
+
+// Desplegable de Soporte en la barra: se cierra con Escape, al elegir una opción o al salir de él
+function activarSoporteBarra(bar) {
+  const caja = bar.querySelector('.client-support');
+  const btn = caja.querySelector('.client-support__btn');
+  const menu = caja.querySelector('.client-support__menu');
+  const abrir = (si) => { menu.hidden = !si; btn.setAttribute('aria-expanded', String(si)); };
+  btn.addEventListener('click', () => abrir(menu.hidden));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrir(false); });
+  caja.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { abrir(false); btn.focus(); }
+  });
+  caja.addEventListener('focusout', (e) => { if (e.relatedTarget && !caja.contains(e.relatedTarget)) abrir(false); });
+  document.addEventListener('click', (e) => { if (!caja.contains(e.target)) abrir(false); });
 }
 
 // Franja de bienvenida en Nosotros para visitantes nuevos

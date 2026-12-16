@@ -25,12 +25,10 @@
       </div>
     </section>
 
-    <!-- IMÁGENES PENDIENTES: las tres fotos se cargan desde el sitio anterior (HubSpot).
-         Antes de darlo de baja, guardarlas en public/imagenes/soporte/ y cambiar los src. -->
     <section class="motum-container csm-section">
       <h2 class="csm-title-center">Disponibilidad y atención 24/7.</h2>
       <div class="csm-split csm-split--services">
-        <div class="csm-acc">
+        <div class="csm-acc" data-csm-reveal>
           <details class="csm-acc__item" name="csm-servicios">
             <summary>Soporte técnico funcional<i data-lucide="plus" aria-hidden="true"></i></summary>
             <p>Resolvemos dudas sobre la plataforma, los equipos o su configuración.</p>
@@ -53,10 +51,12 @@
           </details>
           <p class="csm-help">¿Prefieres resolverlo por tu cuenta? <a href="https://ayuda.tecnomotum.com.mx" target="_blank" rel="noopener noreferrer">Consulta la base de conocimiento</a></p>
         </div>
-        <img class="csm-img" src="https://39958633.hs-sites.com/hubfs/Sitio%20Web/CSM%20MODULO.png" alt="Ejecutiva del Centro de Soluciones Motum con diadema" loading="lazy"
-             onerror="this.onerror=null; this.classList.add('csm-img--foto'); this.alt='Equipo de Motum'; this.src='imagenes/home/hero-poster.webp';" />
+        <img class="csm-img csm-img--atencion" src="imagenes/soporte/csm-atencion.webp" alt="Ejecutiva del Centro de Soluciones Motum con diadema" width="592" height="554" loading="lazy" data-csm-reveal />
       </div>
-      <dl class="csm-figures">
+    </section>
+
+    <section class="csm-band" aria-label="Cifras del Centro de Soluciones">
+      <dl class="csm-figures" data-csm-reveal>
         <div><dt>Tickets atendidos cada mes</dt><dd>+10,000</dd></div>
         <div><dt>Clientes activos con atención continua</dt><dd>+2,000</dd></div>
         <div><dt>Tiempo promedio de respuesta</dt><dd>&lt; 120 min</dd></div>
@@ -64,11 +64,10 @@
       </dl>
     </section>
 
-    <section class="motum-container csm-section">
+    <section class="motum-container csm-section csm-section--niebla">
       <div class="csm-split csm-split--phone">
-        <img class="csm-img" src="https://39958633.hs-sites.com/hs-fs/hubfs/csm---2.png?width=2000&amp;height=2000&amp;name=csm---2.png" alt="Teléfono llamando al Centro de Soluciones Motum" width="2000" height="2000" loading="lazy"
-             onerror="this.parentElement.classList.add('csm-split--solo'); this.remove();" />
-        <div>
+        <img class="csm-img csm-img--telefono" src="imagenes/soporte/csm-telefono.webp" alt="Teléfono llamando al Centro de Soluciones Motum" width="292" height="468" loading="lazy" data-csm-reveal />
+        <div data-csm-reveal>
           <h2 class="csm-title-line">Actuamos ante tu necesidad, disponibles 24/7.</h2>
           <p>Nuestros canales de atención están abiertos <strong>a toda hora</strong> para apoyarte cuando tu operación lo necesite.</p>
           <ul class="csm-contact">
@@ -92,19 +91,19 @@
 
     <section class="motum-container csm-section">
       <div class="csm-split csm-split--learn">
-        <div>
+        <div data-csm-reveal>
           <h2 class="csm-title-line">Aprender, actualizarse y compartir conocimiento.</h2>
           <p>Cada semana, nuestro equipo imparte <strong>sesiones de capacitación con clientes</strong> para reforzar el uso de la plataforma y presentar <strong>nuevas funciones</strong>.</p>
           <p>Vemos configuración, gestión de alertas y mejores prácticas, con comunicación directa entre tu equipo y nuestras áreas técnicas. Si tu operación lo requiere, también hay <strong>entrenamientos especializados y sesiones de seguridad</strong>.</p>
           <a class="btn-primary" href="mailto:soporte@tecnomotum.com?subject=Sesi%C3%B3n%20de%20capacitaci%C3%B3n">Pedir una sesión</a>
         </div>
-        <img class="csm-img" src="https://39958633.hs-sites.com/hs-fs/hubfs/csm--3.png?width=1200&amp;height=1200&amp;name=csm--3.png" alt="Mapa de la plataforma Motum y equipo en una sesión de capacitación" width="1200" height="1200" loading="lazy"
-             onerror="this.parentElement.classList.add('csm-split--solo'); this.remove();" />
+        <img class="csm-img csm-img--capacitacion" src="imagenes/soporte/csm-capacitacion.webp" alt="Sesión de capacitación en línea con el mapa de la plataforma y cuatro participantes" width="491" height="400" loading="lazy" data-csm-reveal />
       </div>
     </section>
   </main>
 
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/csm.js"></script>
 </body>
 </html>

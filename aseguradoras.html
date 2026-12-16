@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MOTUM | Seguros para flotillas y aseguradoras</title>
+  <meta name="description" content="Motum convierte los datos de tu flotilla en un expediente de riesgo para negociar tu póliza, y da a las aseguradoras una lectura clara de su cartera conectada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/motum-theme.css">
+  <link rel="stylesheet" href="/src/styles/soporte.css">
+  <link rel="stylesheet" href="/src/styles/aseguradoras.css">
+</head>
+<body>
+  <load src="src/partials/header.html" />
+
+  <main id="contenido">
+    <!-- PORTADA: la media circunferencia de la marca es el medidor del score -->
+    <section class="sg-hero">
+      <div class="sg-hero__text">
+        <h1>Que tu póliza refleje cómo manejas.</h1>
+        <p>Reunimos los datos de tus unidades en un expediente de riesgo y lo presentamos a aseguradoras aliadas. Ellas ven hechos; tú negocias con evidencia.</p>
+        <div class="sp-actions">
+          <a class="sp-btn-light" href="#cotizar" data-sg-tipo="conectada">Cotizar mi flotilla</a>
+          <a class="sp-btn-ghost" href="#aseguradoras">Soy aseguradora</a>
+        </div>
+      </div>
+      <figure class="sg-score">
+        <div class="sg-score__arco">
+          <svg viewBox="0 0 400 214" role="img" aria-label="Medidor de ejemplo: score de riesgo de 86 sobre 100">
+            <path class="sg-score__pista" d="M20 200a180 180 0 0 1 360 0" pathLength="100" />
+            <path class="sg-score__valor" d="M20 200a180 180 0 0 1 360 0" pathLength="100" />
+            <circle class="sg-score__punto" cx="362.9" cy="123.4" r="6" />
+          </svg>
+          <p class="sg-score__num"><strong>86</strong><span>de 100</span></p>
+        </div>
+        <figcaption>
+          <strong>Unidad TR-208, riesgo bajo</strong>
+          <span>14 meses de historial. Ejemplo ilustrativo.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- CIFRAS: verificadas en diciembre de 2026. Si se actualizan, cambiar también la fuente -->
+    <section class="motum-container csm-section" aria-labelledby="sg-cifras-titulo">
+      <h2 id="sg-cifras-titulo" class="sg-h2">El robo sigue pesando en cada renovación.</h2>
+      <dl class="sg-cifras">
+        <div>
+          <dt>unidades pesadas aseguradas robadas en México en 12 meses</dt><dd>8,246</dd>
+          <dd class="sg-fuente"><a href="https://www.amisprensa.org/nota/tendencia-en-el-robo-y-recuperacion-de-vehiculos-2025-2026" target="_blank" rel="noopener noreferrer">AMIS</a>, julio de 2025 a junio de 2026</dd>
+        </div>
+        <div>
+          <dt>de los robos de carga ocurrió con la unidad detenida; un año antes fue 21%</dt><dd>33%</dd>
+          <dd class="sg-fuente">Overhaul, 2025, en <a href="https://www.elfinanciero.com.mx/transporte-y-movilidad/2026/02/19/robo-al-autotransporte-de-carga-migro-a-nuevas-modalidades-en-2025/" target="_blank" rel="noopener noreferrer">El Financiero</a></dd>
+        </div>
+        <div>
+          <dt>de recuperación en los robos que atendieron las empresas de rastreo de AMESIS</dt><dd>95.5%</dd>
+          <dd class="sg-fuente">AMESIS, 2024, en <a href="https://www.nmas.com.mx/nacional/seguridad/donde-hay-mas-robo-de-camiones-dos-estados-concentran-asaltos-a-autotransporte-de-carga/" target="_blank" rel="noopener noreferrer">N+</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- FLOTILLAS -->
+    <section class="motum-container csm-section sg-niebla" id="flotillas">
+      <h2 class="sg-h2">Dos formas de empezar, según tu flotilla.</h2>
+      <div class="sg-caminos">
+        <article class="sg-camino" data-csm-reveal>
+          <i data-lucide="radio-tower" aria-hidden="true"></i>
+          <h3>Ya tengo telemática o GPS</h3>
+          <p>Tu historial ya existe. Lo ordenamos para que cuente a tu favor.</p>
+          <ul>
+            <li>Leemos los datos de Motum, de otro GPS o de la telemática de fábrica.</li>
+            <li>Armamos el expediente de riesgo de cada unidad.</li>
+            <li>Te presentamos propuestas de aseguradoras aliadas.</li>
+          </ul>
+          <p class="sg-camino__nota">Empieza de 60 a 90 días antes de que venza tu póliza.</p>
+          <a class="btn-primary" href="#cotizar" data-sg-tipo="conectada">Preparar mi expediente</a>
+        </article>
+        <article class="sg-camino" data-csm-reveal>
+          <i data-lucide="truck" aria-hidden="true"></i>
+          <h3>Mis unidades no están conectadas</h3>
+          <p>Primero las equipamos. El historial empieza a construirse desde ese día.</p>
+          <ul>
+            <li>Instalamos rastreo, videotelemática con IA y paro remoto de motor.</li>
+            <li>El <a href="centro-de-inteligencia.html">Centro de Inteligencia</a> activa el protocolo de reacción ante un robo.</li>
+            <li>Accedes a condiciones preferenciales con aseguradoras aliadas.</li>
+          </ul>
+          <p class="sg-camino__nota">Según la aseguradora, el deducible por robo total puede bajar 10 puntos o condonarse hasta 50%.</p>
+          <a class="btn-primary" href="#cotizar" data-sg-tipo="sin-conectar">Conectar mi flotilla</a>
+        </article>
+      </div>
+      <p class="sg-legal">Los beneficios, deducibles y condiciones los define cada aseguradora.</p>
+    </section>
+
+    <section class="motum-container csm-section">
+      <div class="csm-split sg-expediente">
+        <img src="imagenes/home/reto-robo-foto.webp" alt="Tractocamión blanco en carretera con su ubicación en tiempo real" width="1400" height="788" loading="lazy" data-csm-reveal />
+        <div data-csm-reveal>
+          <h2 class="sg-h2">Lo que la aseguradora quiere ver.</h2>
+          <p>Tener datos no basta: hay que demostrar que tu flotilla actúa con ellos. Por eso el expediente reúne hechos de cada unidad.</p>
+          <ul class="cim-checks">
+            <li><i data-lucide="map-pin" aria-hidden="true"></i><span><strong>Zonas</strong> por las que circula y donde se detiene</span></li>
+            <li><i data-lucide="clock" aria-hidden="true"></i><span><strong>Horarios</strong> de operación</span></li>
+            <li><i data-lucide="activity" aria-hidden="true"></i><span><strong>Eventos de manejo</strong> y cómo se atendieron</span></li>
+            <li><i data-lucide="file-text" aria-hidden="true"></i><span><strong>Historial de siniestros</strong></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section sg-sin-arriba">
+      <h2 class="sg-h2">Cómo colocamos tu flotilla.</h2>
+      <ol class="sp-steps sp-steps--num sg-pasos">
+        <li><h3>Entendemos tu operación</h3><p>Rutas, carga, unidades y la póliza que tienes hoy.</p></li>
+        <li><h3>Construimos el expediente</h3><p>Convertimos tus datos en un perfil de riesgo claro.</p></li>
+        <li><h3>Elegimos aseguradoras</h3><p>Te mostramos opciones que puedes comparar entre sí.</p></li>
+        <li><h3>Te acompañamos todo el año</h3><p>El expediente sigue creciendo para tu próxima renovación.</p></li>
+      </ol>
+    </section>
+
+    <!-- ASEGURADORAS -->
+    <section class="sg-riesgo" id="aseguradoras">
+      <div class="sg-riesgo__intro">
+        <h2 class="sg-h2">Para aseguradoras: tu cartera conectada, en una sola vista.</h2>
+        <div>
+          <p>El Centro de riesgo Motum reúne el score por unidad, el mapa de riesgo por estado, la siniestralidad con y sin Motum y las recomendaciones de Ania.</p>
+          <div class="sp-actions">
+            <a class="sp-btn-light" href="#cotizar" data-sg-tipo="aseguradora">Agendar una demo</a>
+            <a class="sp-btn-ghost" href="https://motum-risk-mvp.vercel.app/risk/" target="_blank" rel="noopener noreferrer">Ver el prototipo <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <p class="sg-riesgo__nota">El prototipo usa datos simulados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section">
+      <h2 class="sg-h2">Dos niveles de detalle para leer tu cartera.</h2>
+      <p class="sp-sub">El mismo análisis funciona con unidades identificadas o con la cartera anonimizada.</p>
+      <table class="sg-tabla">
+        <thead><tr><td></td><th scope="col">Con datos por unidad</th><th scope="col">Por póliza, sin individualizar</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Qué se ve</th><td data-col="Con datos por unidad">La unidad y la flotilla a la que pertenece</td><td data-col="Por póliza">Unidades sin agrupar por flotilla</td></tr>
+          <tr><th scope="row">Identificación</th><td data-col="Con datos por unidad">Número económico, cliente y operador</td><td data-col="Por póliza">Folio de póliza y VIN, con cliente anonimizado</td></tr>
+          <tr><th scope="row">Score</th><td data-col="Con datos por unidad">Por unidad y por flotilla</td><td data-col="Por póliza">Por unidad y por segmento</td></tr>
+          <tr><th scope="row">Mapa</th><td data-col="Con datos por unidad">Ubicación en vivo</td><td data-col="Por póliza">Mapa de calor por estado</td></tr>
+          <tr><th scope="row">Sirve para decidir</th><td data-col="Con datos por unidad">Desvíos, paro de motor y coaching</td><td data-col="Por póliza">Tarifa, deducible y renovación</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sg-detalle">
+        <div>
+          <h3>Empieza con un Excel</h3>
+          <p>En la primera etapa cargas tus pólizas en una plantilla y Motum las cruza con los datos de cada unidad. Son seis columnas: póliza, VIN, tipo, vigencia, cobertura y deducible por robo.</p>
+        </div>
+        <div>
+          <h3>Ania recomienda, tu equipo decide</h3>
+          <p>Cada recomendación explica su razón y el impacto esperado. Una persona la acepta o la descarta.</p>
+        </div>
+        <div>
+          <h3>Pruébalo con un piloto</h3>
+          <p>Proponemos de 6 a 12 meses para comparar la siniestralidad con y sin Motum en tu propia cartera.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section sg-niebla">
+      <div class="csm-split sg-preguntas">
+        <h2 class="sg-h2">Preguntas frecuentes</h2>
+        <div class="csm-acc">
+          <details class="csm-acc__item"><summary>¿Necesito tener equipos Motum para cotizar?<i data-lucide="plus" aria-hidden="true"></i></summary><p>No. También leemos datos de otro GPS o de la telemática de fábrica. Si tus unidades no están conectadas, empezamos por instalar los equipos.</p></details>
+          <details class="csm-acc__item"><summary>¿Cuándo conviene empezar?<i data-lucide="plus" aria-hidden="true"></i></summary><p>De 60 a 90 días antes del vencimiento de tu póliza, para tener tiempo de armar el expediente y comparar propuestas.</p></details>
+          <details class="csm-acc__item"><summary>¿Motum garantiza un descuento en mi póliza?<i data-lucide="plus" aria-hidden="true"></i></summary><p>No. Motum presenta la evidencia de tu operación; la prima, el deducible y los beneficios los define cada aseguradora.</p></details>
+          <details class="csm-acc__item"><summary>Soy aseguradora, ¿puedo trabajar sin identificar al cliente?<i data-lucide="plus" aria-hidden="true"></i></summary><p>Puedes trabajar por póliza: ves el folio y el VIN con el cliente anonimizado, y el riesgo agregado por segmento y por estado.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO: abre el correo del visitante con la solicitud lista (aseguradoras.js).
+         PENDIENTE: conectar a CRM o servicio de correo para recibirla directo -->
+    <section class="motum-container csm-section" id="cotizar">
+      <div class="csm-split sg-contacto">
+        <div>
+          <h2 class="sg-h2">Cuéntanos de tu flotilla o de tu cartera.</h2>
+          <p>Con estos datos preparamos la primera conversación. Al continuar se abre tu correo con la solicitud lista; solo tienes que enviarla.</p>
+          <p class="sg-contacto__correo">También puedes escribir a <a href="mailto:insurtech@tecnomotum.com">insurtech@tecnomotum.com</a></p>
+        </div>
+        <form class="sg-form" id="sg-form" novalidate>
+          <fieldset class="sg-form__tipo">
+            <legend>Soy</legend>
+            <label><input type="radio" name="tipo" value="conectada" checked /><span>Flotilla con telemática o GPS</span></label>
+            <label><input type="radio" name="tipo" value="sin-conectar" /><span>Flotilla sin conectar</span></label>
+            <label><input type="radio" name="tipo" value="aseguradora" /><span>Aseguradora</span></label>
+          </fieldset>
+          <label class="sg-campo"><span>Nombre</span><input type="text" name="nombre" autocomplete="name" maxlength="80" required /></label>
+          <label class="sg-campo"><span>Empresa</span><input type="text" name="empresa" autocomplete="organization" maxlength="100" required /></label>
+          <label class="sg-campo"><span>Correo</span><input type="email" name="correo" autocomplete="email" maxlength="120" required /></label>
+          <label class="sg-campo"><span>Teléfono (opcional)</span><input type="tel" name="telefono" autocomplete="tel" maxlength="20" /></label>
+          <label class="sg-campo" data-solo-flotilla><span>Número de unidades</span>
+            <select name="unidades" required><option value="">Selecciona</option><option>1 a 10</option><option>11 a 50</option><option>51 a 200</option><option>Más de 200</option></select></label>
+          <label class="sg-campo" data-solo-flotilla><span>Vencimiento de tu póliza</span>
+            <select name="vencimiento" required><option value="">Selecciona</option><option>Menos de 3 meses</option><option>De 3 a 6 meses</option><option>Más de 6 meses</option><option>No tengo póliza</option></select></label>
+          <div class="sg-form__fin">
+            <button type="submit" class="btn-primary">Preparar mi solicitud</button>
+            <p class="sg-form__estado" role="status" aria-live="polite"></p>
+            <button type="button" class="btn-secondary" id="sg-copiar" hidden>Copiar solicitud</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <load src="src/partials/footer.html" />
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/csm.js"></script>
+  <script type="module" src="/src/js/aseguradoras.js"></script>
+</body>
+</html>

@@ -30,7 +30,7 @@
       <div class="csm-split cim-intro">
         <div class="cim-retrato" data-csm-reveal>
           <img src="imagenes/soporte/cim-reaccion.webp" alt="Persona encapuchada intenta entrar a la cabina de un tractocamión" width="358" height="548" loading="lazy" />
-          <p class="cim-retrato__dato"><strong>+85%</strong> de frustración y recuperación de eventos de robo</p>
+          <p class="cim-retrato__dato"><strong>+85%</strong> de recuperación de unidades robadas</p>
         </div>
         <div data-csm-reveal>
           <h2 class="csm-title-line">En CIM, cada segundo se traduce en protección.</h2>
@@ -138,36 +138,81 @@
       </div>
     </section>
 
-    <section class="motum-container csm-section csm-section--niebla">
+    <section class="motum-container csm-section csm-section--niebla" aria-labelledby="cim-robos-titulo">
       <div class="cim-centro" data-csm-reveal>
-        <h2>De la predicción a la recuperación.</h2>
-        <p>Tecnología Motum para anticipar, prevenir y responder ante riesgos en ruta.</p>
+        <h2 id="cim-robos-titulo">Dónde, cuándo y cómo ocurren los robos.</h2>
+        <p>Conocer los patrones ayuda a planear rutas, horarios y alertas antes de salir.</p>
       </div>
-      <div class="csm-split cim-resultados">
-        <figure class="cim-grafica" data-csm-reveal>
-          <div class="cim-grafica__area" role="img" aria-label="Abril 2024 a abril 2025: 199 unidades robadas y 169 frustradas o recuperadas. Abril 2025 a abril 2026: 276 unidades robadas y 226 frustradas o recuperadas.">
-            <div class="cim-grafica__grupo"><div class="cim-grafica__barras"><div class="cim-barra cim-barra--robadas" style="--alto: 66.3%"><span>199</span></div><div class="cim-barra cim-barra--recuperadas" style="--alto: 56.3%"><span>169</span></div></div><p>Abril 2024 a abril 2025</p></div>
-            <div class="cim-grafica__grupo"><div class="cim-grafica__barras"><div class="cim-barra cim-barra--robadas" style="--alto: 92.0%"><span>276</span></div><div class="cim-barra cim-barra--recuperadas" style="--alto: 75.3%"><span>226</span></div></div><p>Abril 2025 a abril 2026</p></div>
-          </div>
-          <figcaption><span class="cim-clave cim-clave--robadas">Unidades robadas</span><span class="cim-clave cim-clave--recuperadas">Frustración y recuperación de Motum</span></figcaption>
-        </figure>
-        <div data-csm-reveal>
-          <h3 class="cim-diez"><strong>10x</strong> menos robos con tecnología Motum.</h3>
-          <p>Las flotas con tecnología Tecnomotum <strong>frustran el 99.8% de los intentos de robo y son 10 veces más efectivas</strong> que los sistemas convencionales.</p>
-          <p>En 2025, los tractocamiones sin Motum registraron <strong>743 robos</strong>.</p>
+      <div class="cim-mapa" data-csm-reveal>
+        <img src="imagenes/soporte/cim-mapa-robos.svg" alt="Mapa de México con los cinco estados con más robos, numerados del 1 al 5" width="1000" height="660" loading="lazy" />
+        <div>
+          <h3>Dos de cada tres robos ocurren en cinco estados</h3>
+          <ol class="cim-barras cim-barras--num"><li><span>Estado de México</span><strong>22.2%</strong><i style="--ancho: 100.0%"></i></li><li><span>Puebla</span><strong>16.2%</strong><i style="--ancho: 73.0%"></i></li><li><span>San Luis Potosí</span><strong>12%</strong><i style="--ancho: 54.1%"></i></li><li><span>Veracruz</span><strong>10.3%</strong><i style="--ancho: 46.4%"></i></li><li><span>Jalisco</span><strong>6.8%</strong><i style="--ancho: 30.6%"></i></li></ol>
         </div>
       </div>
+      <div class="cim-patrones" data-csm-reveal>
+        <div>
+          <h3><strong>7 de cada 10</strong> son en martes, miércoles o viernes</h3>
+          <ul class="cim-dias" aria-label="Días de la semana; resaltados los de más robos"><li><abbr title="Lunes">Lun</abbr></li><li class="es-alto"><abbr title="Martes">Mar</abbr></li><li class="es-alto"><abbr title="Miércoles">Mié</abbr></li><li><abbr title="Jueves">Jue</abbr></li><li class="es-alto"><abbr title="Viernes">Vie</abbr></li><li><abbr title="Sábado">Sáb</abbr></li><li><abbr title="Domingo">Dom</abbr></li></ul>
+        </div>
+        <div>
+          <h3><strong>3 de cada 4</strong> son entre 6 a. m. y 10 p. m.</h3>
+          <ul class="cim-barras"><li><span>6 a. m. a 2 p. m.</span><strong>38%</strong><i style="--ancho: 100.0%"></i></li><li><span>2 p. m. a 10 p. m.</span><strong>36%</strong><i style="--ancho: 94.7%"></i></li><li><span>10 p. m. a 6 a. m.</span><strong>26%</strong><i style="--ancho: 68.4%"></i></li></ul>
+        </div>
+        <div>
+          <h3><strong>8 de cada 10</strong> tienen uno de estos tres factores</h3>
+          <ul class="cim-barras"><li><span>Pérdida de comunicación con el operador</span><strong>33%</strong><i style="--ancho: 86.8%"></i></li><li><span>Uso de jammer</span><strong>26%</strong><i style="--ancho: 68.4%"></i></li><li><span>Reacción tardía</span><strong>22%</strong><i style="--ancho: 57.9%"></i></li></ul>
+        </div>
+      </div>
+      <p class="cim-nota">Datos de flotas monitoreadas por Motum; no representan el total nacional.</p>
+    </section>
+
+    <section class="motum-container csm-section" aria-labelledby="cim-accidentes-titulo">
+      <div class="csm-split cim-accidentes">
+        <div data-csm-reveal>
+          <p class="cim-grande">79%</p>
+          <h2 id="cim-accidentes-titulo">de los accidentes fueron moderados y prevenibles.</h2>
+          <p>La videotelemática con inteligencia artificial detecta exceso de velocidad, fatiga y distracción para corregir a tiempo.</p>
+        </div>
+        <div data-csm-reveal>
+          <h3>Qué hay detrás de los accidentes</h3>
+          <ul class="cim-barras"><li><span>Exceso de velocidad</span><strong>45.5%</strong><i style="--ancho: 100.0%"></i></li><li><span>Maniobras</span><strong>24.2%</strong><i style="--ancho: 53.2%"></i></li><li><span>Fatiga del operador</span><strong>15.2%</strong><i style="--ancho: 33.4%"></i></li><li><span>Falta de precaución</span><strong>15.2%</strong><i style="--ancho: 33.4%"></i></li></ul>
+        </div>
+      </div>
+      <p class="cim-nota">Datos de flotas monitoreadas por Motum; no representan el total nacional.</p>
     </section>
 
     <section class="motum-container csm-section cim-fases">
       <div class="cim-fases__caja">
-        <h2 data-csm-reveal>Motum no recupera los vehículos. <span>Frustra robos con tecnología.</span></h2>
+        <h2 data-csm-reveal>Frustramos robos con tecnología <span>y apoyamos la recuperación.</span></h2>
         <ol data-csm-reveal>
           <li><span class="cim-fase"><small>Fase</small>1</span><h3>Predicción</h3><p>Anticipamos riesgos con inteligencia artificial y datos en tiempo real: patrones de conducción, zonas de riesgo y alertas tempranas.</p></li>
           <li><span class="cim-fase"><small>Fase</small>2</span><h3>Prevención</h3><p>Convertimos esos datos en decisiones sobre rutas, horarios y hábitos de conducción para evitar incidentes.</p></li>
           <li><span class="cim-fase"><small>Fase</small>3</span><h3>Frustración</h3><p>Activamos protocolos e intervención remota, como el paro de motor, para detener robos en curso.</p></li>
           <li><span class="cim-fase"><small>Fase</small>4</span><h3>Recuperación</h3><p>Apoyamos la recuperación de unidades y mercancía con localización continua y trazabilidad.</p></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="motum-container csm-section csm-section--niebla" id="ante-un-robo" aria-labelledby="cim-protocolo-titulo">
+      <div class="cim-centro" data-csm-reveal>
+        <h2 id="cim-protocolo-titulo">Ante un robo, no estás solo.</h2>
+        <p>Sigue estos pasos y ten los datos a la mano: cada minuto cuenta.</p>
+      </div>
+      <div class="cim-protocolo" data-csm-reveal>
+        <ol class="cim-pasos">
+          <li><h3>Repórtalo al CIM</h3><p>Llama al <a href="tel:8008389009">800 838 9009</a>. Revisamos contigo si la unidad tiene posición actualizada.</p></li>
+          <li><h3>Autoriza el paro de motor</h3><p>Si hay posición actualizada, envía la autorización a <a href="mailto:soporte@tecnomotum.com">soporte@tecnomotum.com</a>. Si no la hay, te decimos cuánto tiempo lleva sin conexión y damos seguimiento.</p></li>
+          <li><h3>Haz la predenuncia</h3><p>Marca al <a href="tel:911">911</a> o al <a href="tel:088">088</a> y pide tu folio. Es necesario para el proceso de recuperación.</p></li>
+        </ol>
+        <div class="cim-datos">
+          <h3>Datos que te vamos a pedir</h3>
+          <ul class="cim-checks"><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Placas, número económico o de serie</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Nombre y teléfono del operador</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Nombre y teléfono de quien reporta</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Fecha y hora del presunto robo</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Cómo se detectó el robo</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Tipo de carga</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Origen y hora de salida</span></li><li><i data-lucide="circle-check" aria-hidden="true"></i><span>Destino y hora estimada de llegada</span></li></ul>
+        </div>
+      </div>
+      <div class="cim-alianzas" data-csm-reveal>
+        <i data-lucide="handshake" aria-hidden="true"></i>
+        <div><h3>Coordinación con autoridades</h3><p>Trabajamos con la estrategia Espejo Balam de la Guardia Nacional y con los C4 y C5 de distintos estados para agilizar la respuesta.</p></div>
       </div>
     </section>
 

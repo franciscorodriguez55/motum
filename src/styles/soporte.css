@@ -199,7 +199,8 @@
 /* ================================================================= */
 .csm-hero--cs { --portada: url('/imagenes/soporte/cs-portada.webp'); }
 @media (min-width: 1081px) {
-  .csm-hero--cs { background: linear-gradient(90deg, #00265A 48%, rgba(0, 38, 90, 0) 66%), var(--portada) right center / auto 100% no-repeat, #00265A; }
+  /* La foto cubre todo el ancho y el azul translúcido va encima, más denso bajo el texto */
+  .csm-hero--cs { background: linear-gradient(90deg, rgba(0, 38, 90, 0.86) 0%, rgba(0, 46, 108, 0.78) 42%, rgba(0, 56, 130, 0.36) 68%, rgba(0, 56, 130, 0.16) 100%), var(--portada) 50% 30% / cover no-repeat, #00265A; }
 }
 
 .cs-intro { grid-template-columns: 1.15fr 0.85fr; }

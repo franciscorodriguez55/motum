@@ -101,8 +101,11 @@
 .pd-escena__producto img {
   max-width: min(310px, 100%); max-height: 100%; width: auto; height: auto; object-fit: contain;
   filter: drop-shadow(0 22px 26px rgba(8, 30, 67, 0.45));
-  animation: pd-aparece 0.7s ease 0.9s backwards, pd-flota 5s ease-in-out 1.6s infinite;
+  animation: pd-aparece 1.2s ease 0.7s backwards;
 }
+/* El render 3D ya trae su sombra de piso */
+.pd-escena__producto img[src*="equipo-3d"], .pd-shop .pd-shop__media img[src*="equipo-3d"] { filter: none; }
+.pd-escena__producto img[src*="equipo-3d"] { max-width: min(350px, 100%); }
 .pd-camion { position: relative; flex: none; width: 100%; animation: pd-entra 1.6s cubic-bezier(0.16, 0.8, 0.3, 1) backwards; }
 .pd-camion::before {
   content: ""; position: absolute; left: 1%; right: 1%; bottom: -9px; height: 20px; border-radius: 50%;
@@ -139,8 +142,7 @@
 
 @keyframes pd-entra { from { opacity: 0; transform: translateX(-90px); } }
 @keyframes pd-entra-izq { from { opacity: 0; transform: translateX(90px); } }
-@keyframes pd-aparece { from { opacity: 0; translate: 0 18px; } }
-@keyframes pd-flota { 50% { transform: translateY(-9px); } }
+@keyframes pd-aparece { from { opacity: 0; } }
 @keyframes pd-gira { to { transform: rotate(360deg); } }
 @keyframes pd-rayas { to { transform: translateX(124px); } }
 
@@ -658,7 +660,7 @@
   .pd-escena--reparto .pd-escena__grupo { width: min(62%, 280px); }
   .pd-escena--mixta .pd-escena__grupo { width: min(92%, 560px); }
   .pd-escena__par .pd-camion--caja { margin-bottom: 12px; }
-  .pd-escena__producto img { max-width: 170px; }
+  .pd-escena__producto img, .pd-escena__producto img[src*="equipo-3d"] { max-width: 180px; }
 }
 @media (max-width: 700px) {
   .pd-grid, .pd-grid--2, .pd-links, .pd-values, .pd-kit, .pd-needs { grid-template-columns: 1fr; }

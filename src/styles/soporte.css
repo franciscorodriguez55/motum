@@ -125,9 +125,10 @@
 /* CENTRO DE SOLUCIONES (CSM)                                         */
 /* ================================================================= */
 .csm-hero {
+  --portada: url('/imagenes/soporte/csm-portada.webp');
   display: flex; align-items: center; min-height: clamp(440px, 34vw, 600px);
   padding: clamp(3rem, 6vw, 5rem) var(--gutter-x);
-  background: linear-gradient(90deg, #00265A 49%, rgba(0, 38, 90, 0) 74%), url('/imagenes/soporte/csm-portada.webp') right center / auto 100% no-repeat, #00265A;
+  background: linear-gradient(90deg, #00265A 49%, rgba(0, 38, 90, 0) 74%), var(--portada) right center / auto 100% no-repeat, #00265A;
   color: #FFFFFF;
 }
 .csm-hero__text { max-width: 560px; }
@@ -198,7 +199,7 @@
   .csm-hero {
     --foto: max(290px, 59vw);
     align-items: flex-start; min-height: 0; padding-bottom: calc(var(--foto) + 10px);
-    background: linear-gradient(180deg, #00265A calc(100% - var(--foto)), rgba(0, 38, 90, 0) calc(100% - var(--foto) * 0.6)), url('/imagenes/soporte/csm-portada.webp') 52% bottom / auto var(--foto) no-repeat, #00265A;
+    background: linear-gradient(180deg, #00265A calc(100% - var(--foto)), rgba(0, 38, 90, 0) calc(100% - var(--foto) * 0.6)), var(--portada) 52% bottom / auto var(--foto) no-repeat, #00265A;
   }
 }
 
@@ -207,3 +208,78 @@
 .csm-oculto { opacity: 0; transform: translateY(32px); }
 @media (prefers-reduced-motion: reduce) { [data-csm-reveal] { transition: none; } }
 @media print { .csm-oculto { opacity: 1; transform: none; } }
+
+/* ================================================================= */
+/* CUSTOMER SUCCESS                                                   */
+/* ================================================================= */
+.csm-hero--cs { --portada: url('/imagenes/soporte/cs-portada.webp'); }
+@media (min-width: 1081px) {
+  .csm-hero--cs { background: linear-gradient(90deg, #00265A 48%, rgba(0, 38, 90, 0) 66%), var(--portada) right center / auto 100% no-repeat, #00265A; }
+}
+
+.cs-intro { grid-template-columns: 1.15fr 0.85fr; }
+.cs-intro p + p { margin-top: 1rem; }
+.cs-figures { grid-template-columns: 1fr 1fr; gap: 2.25rem 1.25rem; padding: clamp(1.75rem, 3vw, 2.75rem) 1.25rem; border-radius: 24px; background: var(--azul-motum); color: #FFFFFF; }
+
+/* Pestañas */
+.cs-tabs__lista { display: flex; width: fit-content; max-width: 100%; margin: 0 auto clamp(2rem, 4vw, 3.25rem); padding: 8px; border-radius: 999px; background: #FFFFFF; box-shadow: var(--shadow-card); }
+.cs-tabs__lista[hidden], .cs-panel[hidden] { display: none; }
+.cs-tabs__lista button { min-height: 48px; padding: 0 clamp(1rem, 3vw, 2rem); border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 600; line-height: 1.2; color: var(--tinta); cursor: pointer; }
+.cs-tabs__lista button:hover { color: var(--azul-motum); }
+.cs-tabs__lista button[aria-selected="true"] { background: var(--azul-motum); color: #FFFFFF; }
+.cs-tabs__lista button:focus-visible { outline: 2px solid var(--azul-motum); outline-offset: 2px; }
+.cs-panel { text-align: center; }
+.cs-panel + .cs-panel:not([hidden]) { margin-top: 3rem; }
+[data-cs-tabs] .cs-panel[role="tabpanel"] { margin-top: 0; animation: cs-entra 0.35s ease; }
+@keyframes cs-entra { from { opacity: 0; transform: translateY(10px); } }
+.cs-panel__intro { max-width: 68ch; margin: 1rem auto 0; }
+.cs-panel__nota { margin-top: 1.75rem; }
+
+/* Plan de cuatro semanas: 12 columnas, 3 por semana */
+.cs-plan { position: relative; max-width: 960px; margin: clamp(2rem, 4vw, 3rem) auto 0; padding-bottom: 0.5rem; text-align: left; }
+.cs-plan__semanas { display: grid; grid-template-columns: repeat(4, 1fr); position: absolute; inset: 0; }
+.cs-plan__semanas span { padding-left: 0.75rem; border-left: 1px dashed #9DB2CC; font-size: 0.88rem; font-weight: 600; color: var(--pizarra-motum); }
+.cs-plan__filas { list-style: none; position: relative; display: grid; gap: 0.9rem; padding-top: 2.6rem; }
+.cs-plan__fila { display: grid; grid-template-columns: repeat(12, 1fr); }
+.cs-plan__barra { grid-column: var(--tramo); display: flex; align-items: center; min-height: 54px; padding: 0 1.75rem; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow-card); }
+.cs-plan__barra--a { background: #A6DBFF; color: var(--marino); }
+.cs-plan__barra--b { background: var(--azul-motum); color: #FFFFFF; }
+.cs-plan__barra--c { background: #FFFFFF; color: var(--marino); }
+.cs-plan__barra--d { background: var(--marino); color: #FFFFFF; }
+.cs-plan__cuando { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Tarjetas de crecimiento continuo */
+.cs-cards { list-style: none; display: flex; flex-wrap: wrap; gap: 1.15rem; margin-top: clamp(2rem, 4vw, 3rem); text-align: left; }
+.cs-cards li { flex: 1 1 calc((100% - 2.3rem) / 3); min-width: min(100%, 270px); padding: clamp(1.4rem, 2.4vw, 2rem); border-radius: 12px; background: #FFFFFF; }
+.cs-cards h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
+.cs-cards p { margin-top: 0.6rem; font-size: 0.94rem; line-height: 1.6; color: var(--pizarra-motum); }
+.cs-cards .cs-cards__lema { font-weight: 600; color: var(--tinta); }
+
+/* Motum Academy: el celular asoma desde el borde inferior de la sección */
+.cs-academy { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(1.75rem, 5vw, 4.5rem); align-items: center; padding-top: clamp(3rem, 6vw, 5rem); overflow: hidden; }
+.cs-academy__tel { align-self: end; display: block; width: 100%; max-width: 372px; height: auto; margin-inline: auto; }
+.cs-academy__txt { padding-bottom: clamp(3rem, 6vw, 5rem); text-align: center; }
+.cs-academy__logo { display: block; width: 210px; height: auto; margin: 0 auto 1rem; }
+.cs-academy h2 { max-width: 20ch; margin: 0 auto 1rem; font-size: clamp(1.5rem, 2.9vw, 2.4rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+.cs-academy__txt > p { max-width: 52ch; margin-inline: auto; line-height: 1.65; }
+.cs-academy__datos { display: grid; grid-template-columns: 1fr 1fr; max-width: 460px; margin: 1.75rem auto; }
+.cs-academy__datos div { display: flex; flex-direction: column-reverse; }
+.cs-academy__datos dd { font-size: 1.6rem; font-weight: 700; line-height: 1.3; color: var(--azul-motum); }
+.cs-academy .btn-primary { margin-top: 1.5rem; }
+
+@media (max-width: 860px) {
+  .cs-intro, .cs-academy { grid-template-columns: 1fr; }
+  .cs-academy__txt { order: -1; padding-bottom: 0; }
+  .cs-academy__tel { max-width: 300px; }
+}
+@media (max-width: 720px) {
+  /* En celular el nombre y la semana van arriba de la barra */
+  .cs-plan__semanas { display: none; }
+  .cs-plan__filas { padding-top: 0; gap: 1.35rem; }
+  .cs-plan__fila { position: relative; padding-top: 1.9rem; background: linear-gradient(#FFFFFF, #FFFFFF) bottom / 100% 14px no-repeat; border-radius: 0 0 7px 7px; }
+  .cs-plan__barra { min-height: 14px; padding: 0; box-shadow: none; }
+  .cs-plan__barra--c { background: #5B8FD0; }
+  .cs-plan__txt { position: absolute; top: 0; left: 0; color: var(--tinta); font-size: 0.95rem; }
+  .cs-plan__cuando { width: auto; height: auto; clip-path: none; top: 0.1rem; right: 0; font-size: 0.82rem; color: var(--pizarra-motum); }
+}
+@media (prefers-reduced-motion: reduce) { [data-cs-tabs] .cs-panel[role="tabpanel"] { animation: none; } }

@@ -1,4 +1,4 @@
-// Centro de Soluciones: cada bloque entra con suavidad al bajar por la página.
+// Páginas de soporte: cada bloque entra con suavidad al bajar por la página.
 // Sin JavaScript, o si la persona pidió menos movimiento, todo se ve desde el inicio.
 const bloques = document.querySelectorAll('[data-csm-reveal]');
 const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

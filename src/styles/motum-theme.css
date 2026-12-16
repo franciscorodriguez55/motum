@@ -375,9 +375,6 @@ html.perfil-cliente [data-para="nuevo"] { display: none !important; }
 .perfil-cliente .nav-link,
 .perfil-cliente .nav-ania { padding: 0 0.55rem; }
 .perfil-cliente .nav-list { gap: 0; }
-@media (min-width: 1181px) and (max-width: 1400px) {
-  .perfil-cliente .btn-academy { display: none; } /* Academy sigue en Recursos */
-}
 
 /* Opciones que aún no existen */
 .is-soon { cursor: default; opacity: 0.7; }
@@ -1080,6 +1077,7 @@ body.welcome-locked .ania-widget { display: none !important; }
 .welcome__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.25rem; }
 .welcome__field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
 .welcome__field--full { grid-column: 1 / -1; }
+.welcome__fields[hidden] { display: none; }
 .welcome__field span { font-size: 0.85rem; font-weight: 500; color: var(--ania-medianoche); }
 .welcome__field input, .welcome__field select {
   width: 100%; min-width: 0;

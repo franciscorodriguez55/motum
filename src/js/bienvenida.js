@@ -25,6 +25,7 @@ export const INDUSTRIAS = [
   { clave: 'utilitarios', nombre: 'Utilitarios y servicios' },
   { clave: 'otra', nombre: 'Otra industria' }
 ];
+const CORREO_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const nombreIndustria = (clave) => (INDUSTRIAS.find(i => i.clave === clave) || {}).nombre || '';
 const PAGINAS_OPERACION = ['autotransporte-federal', 'reparto', 'refrigerado', 'alto-valor', 'flota-mixta'];
 
@@ -33,6 +34,7 @@ export function leerPerfil() {
     const p = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (p && p.industria === 'largo-recorrido') p.industria = 'autotransporte-federal'; // perfiles guardados antes
     if (p && p.industria === 'pasajeros') p.industria = 'otra'; // opción retirada; perfiles guardados antes
+    if (p && p.tipo === 'cliente' && !(p.nombre && p.correo)) return null; // los clientes se identifican con nombre y correo
     if (p && (p.tipo === 'nuevo' || p.tipo === 'cliente') && p.industria && p.estado) return p;
   } catch { /* sin datos */ }
   return null;
@@ -75,6 +77,16 @@ function construir() {
             <span class="welcome__option-box"><i data-lucide="badge-check"></i><strong>Ya soy cliente</strong><small>Ir a mi plataforma y recursos</small></span>
           </label>
         </fieldset>
+        <div class="welcome__fields welcome__fields--cliente" hidden>
+          <label class="welcome__field">
+            <span>Tu nombre</span>
+            <input type="text" name="nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido" />
+          </label>
+          <label class="welcome__field">
+            <span>Correo con el que te registraste</span>
+            <input type="email" name="correo" autocomplete="email" maxlength="120" placeholder="tu@empresa.com" />
+          </label>
+        </div>
         <div class="welcome__fields">
           <label class="welcome__field">
             <span>Industria</span>
@@ -94,7 +106,7 @@ function construir() {
         <p class="welcome__error" role="alert" hidden></p>
         <button type="submit" class="welcome__submit">Continuar <i data-lucide="arrow-right"></i></button>
         <!-- PENDIENTE: enlazar el aviso de privacidad -->
-        <p class="welcome__legal">Usamos estos datos solo para personalizar tu visita.</p>
+        <p class="welcome__legal" data-legal>Usamos estos datos solo para personalizar tu visita.</p>
       </form>
     </div>`;
   document.body.appendChild(dialog);
@@ -108,8 +120,16 @@ function construir() {
   form.addEventListener('change', (e) => {
     error.hidden = true;
     if (e.target.name !== 'tipo') return;
-    submit.firstChild.textContent = e.target.value === 'nuevo' ? 'Conocer Motum ' : 'Continuar ';
+    ajustarTipo(e.target.value);
   });
+  const ajustarTipo = (tipo) => {
+    form.querySelector('.welcome__fields--cliente').hidden = tipo !== 'cliente';
+    submit.firstChild.textContent = tipo === 'nuevo' ? 'Conocer Motum ' : 'Continuar ';
+    dialog.querySelector('[data-legal]').textContent = tipo === 'cliente'
+      ? 'Usamos tu nombre y correo para identificarte como cliente y atenderte mejor.'
+      : 'Usamos estos datos solo para personalizar tu visita.';
+  };
+  dialog._ajustarTipo = ajustarTipo;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -118,16 +138,24 @@ function construir() {
       tipo: data.get('tipo'),
       industria: String(data.get('industria') || ''),
       estado: String(data.get('estado') || ''),
+      ...(data.get('tipo') === 'cliente' ? {
+        nombre: String(data.get('nombre') || '').trim().replace(/\s+/g, ' '),
+        correo: String(data.get('correo') || '').trim().toLowerCase()
+      } : {}),
       fecha: new Date().toISOString()
     };
     const falta = !perfil.tipo ? 'Elige si ya eres cliente o quieres conocer Motum.'
+      : perfil.tipo === 'cliente' && perfil.nombre.length < 2 ? 'Escribe tu nombre.'
+      : perfil.tipo === 'cliente' && !CORREO_OK.test(perfil.correo) ? 'Escribe un correo válido.'
       : !nombreIndustria(perfil.industria) ? 'Selecciona tu industria.'
       : !ESTADOS.includes(perfil.estado) ? 'Selecciona tu estado.' : '';
     if (falta) {
       error.textContent = falta;
       error.hidden = false;
       const campo = !perfil.tipo ? form.querySelector('[name="tipo"]')
-        : form.querySelector(`[name="${!nombreIndustria(perfil.industria) ? 'industria' : 'estado'}"]`);
+        : form.querySelector(`[name="${perfil.tipo === 'cliente' && perfil.nombre.length < 2 ? 'nombre'
+          : perfil.tipo === 'cliente' && !CORREO_OK.test(perfil.correo) ? 'correo'
+          : !nombreIndustria(perfil.industria) ? 'industria' : 'estado'}"]`);
       campo && campo.focus();
       return;
     }
@@ -157,6 +185,8 @@ export function abrirBienvenida() {
   if (p) {
     form.industria.value = p.industria; form.estado.value = p.estado;
     const r = form.querySelector(`[name="tipo"][value="${p.tipo}"]`); if (r) r.checked = true;
+    form.nombre.value = p.nombre || ''; form.correo.value = p.correo || '';
+    dialog._ajustarTipo(p.tipo);
   }
   dialog.querySelector('[data-welcome-close]').hidden = !p;
   lastFocus = document.activeElement;
@@ -172,10 +202,10 @@ function cerrar() {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-// Barra para clientes existentes en el inicio: accesos directos
+// Barra para clientes existentes, en todas las páginas: Iniciar sesión, Academy y Soporte
 function mostrarBarraCliente(p, recienRegistrado = false) {
-  const hero = document.querySelector('.hp-hero');
-  if (!hero || document.querySelector('.client-bar')) return;
+  const header = document.getElementById('global-header');
+  if (!header || document.querySelector('.client-bar')) return;
   const bar = document.createElement('div');
   bar.className = 'client-bar';
   bar.setAttribute('role', 'region');
@@ -188,8 +218,8 @@ function mostrarBarraCliente(p, recienRegistrado = false) {
       <a href="soporte.html"><i data-lucide="headset"></i>Soporte</a>
       <button type="button" data-welcome-open class="client-bar__edit">Cambiar mis datos</button>
     </nav>`;
-  bar.querySelector('.client-bar__co').textContent = `· ${nombreIndustria(p.industria)}`;
-  hero.insertAdjacentElement('beforebegin', bar);
+  bar.querySelector('.client-bar__co').textContent = `· ${p.nombre}`;
+  header.insertAdjacentElement('afterend', bar);
   if (window.refreshIcons) window.refreshIcons();
 }
 
@@ -248,10 +278,8 @@ export function initBienvenida() {
   const esInicio = document.body.classList.contains('home-pro');
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 
-  if (esInicio) {
-    if (!perfil) setTimeout(abrirBienvenida, 700);
-    else if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
-  }
+  if (perfil && perfil.tipo === 'cliente') mostrarBarraCliente(perfil);
+  if (esInicio && !perfil) setTimeout(abrirBienvenida, 700);
   if (esNosotros && perfil && perfil.tipo === 'nuevo' && new URLSearchParams(location.search).has('bienvenida')) {
     mostrarBienvenidaNosotros(perfil);
   }

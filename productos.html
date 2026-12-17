@@ -16,7 +16,7 @@
 
   <main>
     <!-- Contenido basado en el Catálogo de productos Telematics 2026 (DC-03-PRD v6). Sin precios ni números de parte. -->
-    <!-- Fotos de equipos: public/imagenes/productos/equipos/, un archivo por equipo. Motum Telematics, Motum Track y Motum BackUp comparten motum-equipo-3d.webp (render 3D con sombra). Motum Plug | Clon, Motum Portátil y Sensores llevan un ícono como imagen -->
+    <!-- Sin fotos de equipos (seguridad): cada producto se muestra en una unidad, public/imagenes/productos/unidades/, con un punto donde va instalado. Banners: .pd-puntos dentro de cada .pd-camion (coordenadas en % del vehículo). -->
     <!-- PENDIENTE: imágenes temporales; reemplazar por fotos reales de cada operación y de cada producto -->
     <nav class="pd-subnav" aria-label="Secciones de productos">
       <div class="pd-subnav__inner">
@@ -36,11 +36,9 @@
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
               <ul class="pd-escena__producto">
-                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Telematics</span></li>
-                <li><img src="/imagenes/productos/equipos/maxcam-plus.webp" alt="" /><span class="pd-equipo__nombre">MaxCam Plus</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-remolque.webp" alt="" /><span class="pd-equipo__nombre">Motum Remolque</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="video"></i></span><span class="pd-equipo__nombre">MaxCam Plus</span></li><li><span class="pd-equipo__icono"><i data-lucide="cpu"></i></span><span class="pd-equipo__nombre">Motum Telematics</span></li><li><span class="pd-equipo__icono"><i data-lucide="container"></i></span><span class="pd-equipo__nombre">Motum Remolque</span></li><li><span class="pd-equipo__icono"><i data-lucide="magnet"></i></span><span class="pd-equipo__nombre">Sensor de enganche</span></li>
               </ul>
-              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="91" y1="36" x2="88" y2="-60" /><line x1="97" y1="64" x2="86" y2="-20" /><line x1="84" y1="46" x2="66" y2="-100" /><line x1="48" y1="22" x2="44" y2="-55" /><line x1="20" y1="40" x2="16" y2="-100" /><line x1="80" y1="74" x2="56" y2="40" /><line x1="69" y1="76" x2="34" y2="62" /></svg><ul class="pd-puntos__lista"><li style="--x:91%;--y:36%;--cx:88%;--cy:-60%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="video"></i></span>MaxCam Plus</span></li><li style="--x:97%;--y:64%;--cx:86%;--cy:-20%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cpu"></i></span>Motum Telematics</span></li><li style="--x:84%;--y:46%;--cx:66%;--cy:-100%;--i:2"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="siren"></i></span>Botón de pánico</span></li><li style="--x:48%;--y:22%;--cx:44%;--cy:-55%;--i:3"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="container"></i></span>Motum Remolque</span></li><li style="--x:20%;--y:40%;--cx:16%;--cy:-100%;--i:4"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map"></i></span>Geocercas y zonas de riesgo</span></li><li style="--x:80%;--y:74%;--cx:56%;--cy:40%;--i:5"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="power"></i></span>Paro de motor</span></li><li style="--x:69%;--y:76%;--cx:34%;--cy:62%;--i:6"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="magnet"></i></span>Sensor de enganche</span></li></ul></div></div>
             </div>
           </div>
           <div class="pd-bslide__inner">
@@ -88,10 +86,9 @@
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
               <ul class="pd-escena__producto">
-                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Track</span></li>
-                <li><img src="/imagenes/productos/equipos/motumcam.webp" alt="" /><span class="pd-equipo__nombre">MotumCam</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="cctv"></i></span><span class="pd-equipo__nombre">MotumCam</span></li><li><span class="pd-equipo__icono"><i data-lucide="map-pin"></i></span><span class="pd-equipo__nombre">Motum Track</span></li><li><span class="pd-equipo__icono"><i data-lucide="door-open"></i></span><span class="pd-equipo__nombre">Sensor de puertas</span></li>
               </ul>
-              <div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+              <div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="88" y1="40" x2="90" y2="-20" /><line x1="74" y1="45" x2="64" y2="-36" /><line x1="40" y1="8" x2="24" y2="-28" /><line x1="78" y1="58" x2="40" y2="54" /><line x1="1.5" y1="45" x2="18" y2="30" /><line x1="46" y1="42" x2="56" y2="14" /></svg><ul class="pd-puntos__lista"><li style="--x:88%;--y:40%;--cx:90%;--cy:-20%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cctv"></i></span>MotumCam</span></li><li style="--x:74%;--y:45%;--cx:64%;--cy:-36%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="siren"></i></span>Botón de pánico</span></li><li style="--x:40%;--y:8%;--cx:24%;--cy:-28%;--i:2"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="route"></i></span>Rutas y paradas</span></li><li style="--x:78%;--y:58%;--cx:40%;--cy:54%;--i:3"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map-pin"></i></span>Motum Track</span></li><li style="--x:1.5%;--y:45%;--cx:18%;--cy:30%;--i:4"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Sensor de puertas</span></li><li style="--x:46%;--y:42%;--cx:56%;--cy:14%;--i:5"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="chart-column"></i></span>Reportes automáticos</span></li></ul></div></div>
             </div>
           </div>
           <div class="pd-bslide__inner">
@@ -112,11 +109,9 @@
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
               <ul class="pd-escena__producto">
-                <li><span class="pd-equipo__icono"><i data-lucide="thermometer"></i></span><span class="pd-equipo__nombre">Sensores y accesorios</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-remolque.webp" alt="" /><span class="pd-equipo__nombre">Motum Remolque</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum Telematics</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="cpu"></i></span><span class="pd-equipo__nombre">Motum Telematics</span></li><li><span class="pd-equipo__icono"><i data-lucide="door-closed"></i></span><span class="pd-equipo__nombre">Sensor de puertas (cabina)</span></li><li><span class="pd-equipo__icono"><i data-lucide="thermometer"></i></span><span class="pd-equipo__nombre">Sensor de temperatura</span></li><li><span class="pd-equipo__icono"><i data-lucide="container"></i></span><span class="pd-equipo__nombre">Motum Remolque</span></li>
               </ul>
-              <div class="pd-camion pd-camion--trailer pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+              <div class="pd-camion pd-camion--trailer pd-camion--izq"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="3" y1="64" x2="18" y2="-25" /><line x1="16" y1="50" x2="24" y2="-75" /><line x1="28" y1="22" x2="50" y2="-45" /><line x1="52" y1="30" x2="64" y2="-95" /><line x1="98.5" y1="40" x2="86" y2="-45" /><line x1="70" y1="55" x2="62" y2="30" /></svg><ul class="pd-puntos__lista"><li style="--x:3%;--y:64%;--cx:18%;--cy:-25%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cpu"></i></span>Motum Telematics</span></li><li style="--x:16%;--y:50%;--cx:24%;--cy:-75%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-closed"></i></span>Sensor de puertas (cabina)</span></li><li style="--x:28%;--y:22%;--cx:50%;--cy:-45%;--i:2"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="thermometer"></i></span>Sensor de temperatura</span></li><li style="--x:52%;--y:30%;--cx:64%;--cy:-95%;--i:3"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="container"></i></span>Motum Remolque</span></li><li style="--x:98.5%;--y:40%;--cx:86%;--cy:-45%;--i:4"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Sensor de puertas (caja)</span></li><li style="--x:70%;--y:55%;--cx:62%;--cy:30%;--i:5"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="bell-ring"></i></span>Alertas de temperatura</span></li></ul></div></div>
             </div>
           </div>
           <div class="pd-bslide__inner">
@@ -137,11 +132,9 @@
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
               <ul class="pd-escena__producto">
-                <li><img src="/imagenes/productos/equipos/motum-hibrido.webp" alt="" /><span class="pd-equipo__nombre">Motum Híbrido</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /><span class="pd-equipo__nombre">Motum BackUp</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-tag.webp" alt="" /><span class="pd-equipo__nombre">Motum Tag</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="satellite"></i></span><span class="pd-equipo__nombre">Motum Híbrido</span></li><li><span class="pd-equipo__icono"><i data-lucide="radar"></i></span><span class="pd-equipo__nombre">Motum Tag</span></li><li><span class="pd-equipo__icono"><i data-lucide="door-open"></i></span><span class="pd-equipo__nombre">Sensor de puertas (caja)</span></li><li><span class="pd-equipo__icono"><i data-lucide="battery-charging"></i></span><span class="pd-equipo__nombre">Motum BackUp</span></li>
               </ul>
-              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div>
+              <div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" fetchpriority="high" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="80" y1="8" x2="78" y2="-70" /><line x1="89" y1="30" x2="91" y2="-25" /><line x1="40" y1="45" x2="42" y2="-70" /><line x1="1.5" y1="42" x2="14" y2="-25" /><line x1="97" y1="64" x2="60" y2="-25" /><line x1="86" y1="74" x2="54" y2="40" /><line x1="69" y1="76" x2="26" y2="62" /></svg><ul class="pd-puntos__lista"><li style="--x:80%;--y:8%;--cx:78%;--cy:-70%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="satellite"></i></span>Motum Híbrido</span></li><li style="--x:89%;--y:30%;--cx:91%;--cy:-25%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="shield"></i></span>Anti-jammer</span></li><li style="--x:40%;--y:45%;--cx:42%;--cy:-70%;--i:2"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="radar"></i></span>Motum Tag</span></li><li style="--x:1.5%;--y:42%;--cx:14%;--cy:-25%;--i:3"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Sensor de puertas (caja)</span></li><li style="--x:97%;--y:64%;--cx:60%;--cy:-25%;--i:4"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="power"></i></span>Paro de motor</span></li><li style="--x:86%;--y:74%;--cx:54%;--cy:40%;--i:5"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="battery-charging"></i></span>Motum BackUp</span></li><li style="--x:69%;--y:76%;--cx:26%;--cy:62%;--i:6"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="lock"></i></span>Traba 5ta rueda</span></li></ul></div></div>
             </div>
           </div>
           <div class="pd-bslide__inner">
@@ -162,11 +155,9 @@
             <div class="pd-escena__rayas"></div>
             <div class="pd-escena__grupo">
               <ul class="pd-escena__producto">
-                <li><span class="pd-equipo__icono"><i data-lucide="plug"></i></span><span class="pd-equipo__nombre">Motum Plug | Clon</span></li>
-                <li><img src="/imagenes/productos/equipos/motum-tag.webp" alt="" /><span class="pd-equipo__nombre">Motum Tag</span></li>
-                <li><span class="pd-equipo__icono"><i data-lucide="magnet"></i></span><span class="pd-equipo__nombre">Motum Portátil</span></li>
+                <li><span class="pd-equipo__icono"><i data-lucide="locate-fixed"></i></span><span class="pd-equipo__nombre">Motum Portátil</span></li><li><span class="pd-equipo__icono"><i data-lucide="radar"></i></span><span class="pd-equipo__nombre">Motum Tag</span></li><li><span class="pd-equipo__icono"><i data-lucide="plug-zap"></i></span><span class="pd-equipo__nombre">Motum Plug | Clon</span></li>
               </ul>
-              <div class="pd-escena__par"><div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div></div><div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div></div></div>
+              <div class="pd-escena__par"><div class="pd-camion pd-camion--trailer"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-trailer.webp" alt="" width="1600" height="393" /><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="88" y1="40" x2="78" y2="-60" /><line x1="40" y1="40" x2="32" y2="-40" /><line x1="15" y1="40" x2="22" y2="45" /></svg><ul class="pd-puntos__lista"><li style="--x:88%;--y:40%;--cx:78%;--cy:-60%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="locate-fixed"></i></span>Motum Portátil</span></li><li style="--x:40%;--y:40%;--cx:32%;--cy:-40%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="radar"></i></span>Motum Tag</span></li><li style="--x:15%;--y:40%;--cx:22%;--cy:45%;--i:2"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="chart-column"></i></span>Reportes por unidad</span></li></ul></div></div><div class="pd-camion pd-camion--caja"><div class="pd-camion__cuerpo"><img src="/imagenes/productos/operaciones/camion-caja.webp" alt="" width="898" height="426" /><span class="pd-rin"></span><span class="pd-rin"></span></div><div class="pd-puntos"><svg class="pd-puntos__lineas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="82" y1="60" x2="72" y2="-50" /><line x1="40" y1="20" x2="30" y2="-120" /></svg><ul class="pd-puntos__lista"><li style="--x:82%;--y:60%;--cx:72%;--cy:-50%;--i:0"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="plug-zap"></i></span>Motum Plug | Clon</span></li><li style="--x:40%;--y:20%;--cx:30%;--cy:-120%;--i:1"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="layers"></i></span>Varios proveedores, una pantalla</span></li></ul></div></div></div>
             </div>
           </div>
           <div class="pd-bslide__inner">
@@ -336,7 +327,7 @@
         </div>
         <article class="pd-shop pd-shop--hl">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-rojo.webp" alt="Motum Telematics: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:69%;--y:51%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cpu"></i></span>Equipo principal</span></span></div></div>
           <h3 class="pd-shop__title">Motum Telematics</h3>
           <p class="pd-shop__sub">Telemetría de motor</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -347,7 +338,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motumcam.webp" alt="MotumCam" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-blanco-izq.webp" alt="MotumCam: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto" style="--x:14%;--y:42%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cctv"></i></span>Video con IA</span></span></div></div>
           <h3 class="pd-shop__title">MotumCam</h3>
           <p class="pd-shop__sub">Video con IA</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -358,7 +349,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Track" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-azul.webp" alt="Motum Track: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:78%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map-pin"></i></span>Rastreo GPS</span></span></div></div>
           <h3 class="pd-shop__title">Motum Track</h3>
           <p class="pd-shop__sub">Rastreo y rutas</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -378,7 +369,7 @@
         </div>
         <article class="pd-shop pd-shop--hl">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-hibrido.webp" alt="Motum Híbrido" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-verde-izq.webp" alt="Motum Híbrido: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto" style="--x:47%;--y:8%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="satellite"></i></span>Satelital</span></span></div></div>
           <h3 class="pd-shop__title">Motum Híbrido</h3>
           <p class="pd-shop__sub">Celular + satélite</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -389,7 +380,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum BackUp" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-gris.webp" alt="Motum BackUp: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:58%;--y:74%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="battery-charging"></i></span>Respaldo oculto</span></span></div></div>
           <h3 class="pd-shop__title">Motum BackUp</h3>
           <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -400,7 +391,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/maxcam-plus.webp" alt="MaxCam Plus" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-blanco.webp" alt="MaxCam Plus: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:77%;--y:38%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="video"></i></span>Cámara frontal</span></span><span class="pd-unidad__punto is-izq" style="--x:64%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cctv"></i></span>Cabina</span></span></div></div>
           <h3 class="pd-shop__title">MaxCam Plus</h3>
           <p class="pd-shop__sub">Video con IA + telemetría</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -420,7 +411,7 @@
         </div>
         <article class="pd-shop pd-shop--hl">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Track" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-azul.webp" alt="Motum Track: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:78%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map-pin"></i></span>Rastreo GPS</span></span></div></div>
           <h3 class="pd-shop__title">Motum Track</h3>
           <p class="pd-shop__sub">Rastreo y rutas</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -431,7 +422,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-remolque.webp" alt="Motum Remolque" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-naranja-izq.webp" alt="Motum Remolque: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:81%;--y:36%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="container"></i></span>Remolque</span></span></div></div>
           <h3 class="pd-shop__title">Motum Remolque</h3>
           <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -442,7 +433,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/sensores-accesorios.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-amarillo.webp" alt="Sensores y accesorios: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto" style="--x:30%;--y:25%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="thermometer"></i></span>Temperatura</span></span><span class="pd-unidad__punto" style="--x:3%;--y:50%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Puertas</span></span></div></div>
           <h3 class="pd-shop__title">Sensores y accesorios</h3>
           <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -462,7 +453,7 @@
         </div>
         <article class="pd-shop pd-shop--hl">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-rojo.webp" alt="Motum Telematics: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:69%;--y:51%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cpu"></i></span>Equipo principal</span></span></div></div>
           <h3 class="pd-shop__title">Motum Telematics</h3>
           <p class="pd-shop__sub">Telemetría de motor</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -473,7 +464,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Track" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-azul.webp" alt="Motum Track: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:78%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map-pin"></i></span>Rastreo GPS</span></span></div></div>
           <h3 class="pd-shop__title">Motum Track</h3>
           <p class="pd-shop__sub">Rastreo y rutas</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -500,7 +491,7 @@
         <p class="pd-promo__legal">Válida hasta diciembre de 2026. Pago único.</p>
       </div>
       <div class="pd-promo__visual">
-        <img src="/imagenes/productos/equipos/motum-tag.webp" alt="" loading="lazy" />
+        <div class="pd-unidad pd-unidad--promo"><img src="/imagenes/productos/unidades/tracto-azul.webp" alt="Motum Tag: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto" style="--x:22%;--y:42%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="radar"></i></span>Oculto en la carga</span></span></div>
         <p class="pd-promo__big"><span>pago único</span>24 meses<small>de servicio incluidos</small></p>
       </div>
     </section>
@@ -533,7 +524,7 @@
         </a>
         <article class="pd-shop pd-shop--hl">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/sensores-accesorios.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-amarillo.webp" alt="Sensores y accesorios: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto" style="--x:30%;--y:25%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="thermometer"></i></span>Temperatura</span></span><span class="pd-unidad__punto" style="--x:3%;--y:50%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Puertas</span></span></div></div>
           <h3 class="pd-shop__title">Sensores y accesorios</h3>
           <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -544,7 +535,7 @@
         </article>
         <article class="pd-shop">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-portatil.webp" alt="Motum Portátil" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-rojo-izq.webp" alt="Motum Portátil: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:65%;--y:50%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="locate-fixed"></i></span>En la carga</span></span></div></div>
           <h3 class="pd-shop__title">Motum Portátil</h3>
           <p class="pd-shop__sub">Con imanes y recargable</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -566,7 +557,7 @@
       <div class="pd-shop-track" tabindex="0" aria-label="Todos los equipos, desplázate para ver más">
         <article class="pd-shop pd-shop--hl" id="card-tag">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Compra en línea</span><span class="pd-chip">Lanzamiento</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-tag.webp" alt="Motum Tag" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-azul.webp" alt="Motum Tag: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto" style="--x:22%;--y:42%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="radar"></i></span>Oculto en la carga</span></span></div></div>
           <h3 class="pd-shop__title">Motum Tag</h3>
           <p class="pd-shop__sub">Rastreador sin cables ni SIM</p>
           <p class="pd-shop__price">$1,150 <span>MXN · 24 meses de servicio</span></p>
@@ -577,7 +568,7 @@
         </article>
         <article class="pd-shop" id="card-core">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Telematics" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-rojo.webp" alt="Motum Telematics: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:69%;--y:51%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cpu"></i></span>Equipo principal</span></span></div></div>
           <h3 class="pd-shop__title">Motum Telematics</h3>
           <p class="pd-shop__sub">Telemetría de motor</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -588,7 +579,7 @@
         </article>
         <article class="pd-shop" id="card-track">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum Track" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-azul.webp" alt="Motum Track: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:78%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="map-pin"></i></span>Rastreo GPS</span></span></div></div>
           <h3 class="pd-shop__title">Motum Track</h3>
           <p class="pd-shop__sub">Rastreo y rutas</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -599,7 +590,7 @@
         </article>
         <article class="pd-shop" id="card-hibrido">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-hibrido.webp" alt="Motum Híbrido" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-verde-izq.webp" alt="Motum Híbrido: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto" style="--x:47%;--y:8%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="satellite"></i></span>Satelital</span></span></div></div>
           <h3 class="pd-shop__title">Motum Híbrido</h3>
           <p class="pd-shop__sub">Celular + satélite</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -610,7 +601,7 @@
         </article>
         <article class="pd-shop" id="card-maxcam">
           <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/maxcam-plus.webp" alt="MaxCam Plus" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-blanco.webp" alt="MaxCam Plus: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:77%;--y:38%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="video"></i></span>Cámara frontal</span></span><span class="pd-unidad__punto is-izq" style="--x:64%;--y:58%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cctv"></i></span>Cabina</span></span></div></div>
           <h3 class="pd-shop__title">MaxCam Plus</h3>
           <p class="pd-shop__sub">Video con IA + telemetría</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -621,7 +612,7 @@
         </article>
         <article class="pd-shop" id="card-motumcam">
           <div class="pd-shop__badges"><span class="pd-chip">Con IA</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motumcam.webp" alt="MotumCam" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-blanco-izq.webp" alt="MotumCam: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto" style="--x:14%;--y:42%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="cctv"></i></span>Video con IA</span></span></div></div>
           <h3 class="pd-shop__title">MotumCam</h3>
           <p class="pd-shop__sub">Video con IA</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -632,7 +623,7 @@
         </article>
         <article class="pd-shop" id="card-backup">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="Motum BackUp" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-gris.webp" alt="Motum BackUp: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:58%;--y:74%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="battery-charging"></i></span>Respaldo oculto</span></span></div></div>
           <h3 class="pd-shop__title">Motum BackUp</h3>
           <p class="pd-shop__sub">Rastreo de respaldo antirrobo</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -643,7 +634,7 @@
         </article>
         <article class="pd-shop" id="card-remolque">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-remolque.webp" alt="Motum Remolque" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/tracto-naranja-izq.webp" alt="Motum Remolque: dónde se instala" width="640" height="393" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:81%;--y:36%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="container"></i></span>Remolque</span></span></div></div>
           <h3 class="pd-shop__title">Motum Remolque</h3>
           <p class="pd-shop__sub">Remolques, batería hasta 30 días</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -654,7 +645,7 @@
         </article>
         <article class="pd-shop" id="shelf-accesorios">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/sensores-accesorios.webp" alt="Sensores y accesorios" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-amarillo.webp" alt="Sensores y accesorios: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto" style="--x:30%;--y:25%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="thermometer"></i></span>Temperatura</span></span><span class="pd-unidad__punto" style="--x:3%;--y:50%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="door-open"></i></span>Puertas</span></span></div></div>
           <h3 class="pd-shop__title">Sensores y accesorios</h3>
           <p class="pd-shop__sub">Puertas, temperatura y quinta rueda</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -665,7 +656,7 @@
         </article>
         <article class="pd-shop" id="card-portatil">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-portatil.webp" alt="Motum Portátil" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-rojo-izq.webp" alt="Motum Portátil: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:65%;--y:50%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="locate-fixed"></i></span>En la carga</span></span></div></div>
           <h3 class="pd-shop__title">Motum Portátil</h3>
           <p class="pd-shop__sub">Con imanes y recargable</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -676,7 +667,7 @@
         </article>
         <article class="pd-shop" id="card-plug">
           <div class="pd-shop__badges"><span class="pd-chip pd-chip--light">Cotización</span></div>
-          <div class="pd-shop__media"><img src="/imagenes/productos/equipos/motum-plug-clon.webp" alt="Motum Plug | Clon" loading="lazy" /></div>
+          <div class="pd-shop__media"><div class="pd-unidad"><img src="/imagenes/productos/unidades/caja-gris.webp" alt="Motum Plug | Clon: dónde se instala" width="720" height="342" loading="lazy" /><span class="pd-unidad__punto is-izq" style="--x:82%;--y:60%"><span class="pd-punto" aria-hidden="true"></span><span class="pd-etiqueta"><span class="pd-etiqueta__ic"><i data-lucide="plug-zap"></i></span>Conector OBD</span></span></div></div>
           <h3 class="pd-shop__title">Motum Plug | Clon</h3>
           <p class="pd-shop__sub">Unifica equipos de otras marcas</p>
           <p class="pd-shop__price pd-shop__price--quote">Precio según tu flota</p>
@@ -734,7 +725,7 @@
   <div class="spec-modal-backdrop" id="spec-modal" onclick="if(event.target===this) closeSpecModal()">
     <div class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button class="modal-close-btn" onclick="closeSpecModal()" aria-label="Cerrar"><i data-lucide="x"></i></button>
-      <div class="spec-modal__media"><img id="modal-img" src="/imagenes/productos/equipos/motum-equipo-3d.webp" alt="" /></div>
+      <div class="spec-modal__media"><img id="modal-img" src="/imagenes/productos/unidades/tracto-rojo.webp" alt="" /></div>
       <span class="pd-tag" id="modal-tag">Especificaciones</span>
       <h3 id="modal-title" class="spec-modal__title">Motum Telematics</h3>
       <p id="modal-desc" class="spec-modal__desc"></p>
@@ -751,7 +742,7 @@
   <script>
     const specsData = {
   "telematics": {
-    "img": "motum-equipo-3d",
+    "img": "tracto-rojo",
     "tag": "Telemetría de motor",
     "title": "Motum Telematics",
     "desc": "Telemetría avanzada para tractocamiones: lee los datos del ECM para reducir costos, prevenir fallas y proteger la unidad.",
@@ -767,7 +758,7 @@
     "solUrl": "soluciones.html#web-services"
   },
   "track": {
-    "img": "motum-equipo-3d",
+    "img": "caja-azul",
     "tag": "Rastreo",
     "title": "Motum Track",
     "desc": "Rastreo confiable y simple. Tres versiones según tu unidad: Track (utilitarios), Track Estándar (ligeros y pesados) y Track Especializado (ligeras con arnés especializado).",
@@ -783,7 +774,7 @@
     "solUrl": "soluciones.html#card-app-manager"
   },
   "hibrido": {
-    "img": "motum-hibrido",
+    "img": "tracto-verde-izq",
     "tag": "Celular + satélite",
     "title": "Motum Híbrido",
     "desc": "Posicionamiento satelital cuando no hay cobertura celular y reconexión automática a la red celular al volver la señal.",
@@ -798,7 +789,7 @@
     "solUrl": "soluciones.html#integraciones-erp"
   },
   "motumcam": {
-    "img": "motumcam",
+    "img": "caja-blanco-izq",
     "tag": "Video con IA",
     "title": "MotumCam",
     "desc": "Videotelemática con inteligencia artificial para medir y mejorar los hábitos de conducción.",
@@ -813,7 +804,7 @@
     "solUrl": "ania.html"
   },
   "maxcam": {
-    "img": "maxcam-plus",
+    "img": "tracto-blanco",
     "tag": "Video con IA + telemetría",
     "title": "MaxCam Plus",
     "desc": "Monitoreo integral: video Full HD de carretera y cabina con telemetría en un solo dispositivo.",
@@ -828,7 +819,7 @@
     "solUrl": "ania.html"
   },
   "backup": {
-    "img": "motum-equipo-3d",
+    "img": "tracto-gris",
     "tag": "Antirrobo",
     "title": "Motum BackUp",
     "desc": "Equipo de rastreo adicional que mantiene la unidad localizable y te da más tiempo de reacción ante un intento de robo.",
@@ -843,7 +834,7 @@
     "solUrl": "soporte.html"
   },
   "remolque": {
-    "img": "motum-remolque",
+    "img": "tracto-naranja-izq",
     "tag": "Remolques",
     "title": "Motum Remolque",
     "desc": "Seguimiento de remolques con diseño robusto a prueba de intemperie: ubicación, movimiento y evidencia de entrega.",
@@ -858,7 +849,7 @@
     "solUrl": "soluciones.html#integraciones-erp"
   },
   "sensores": {
-    "img": "sensores-accesorios",
+    "img": "caja-amarillo",
     "tag": "Caja, frío y cabina",
     "title": "Sensores y accesorios",
     "desc": "Accesorios que amplían lo que mide tu solución, según la unidad y la licencia.",
@@ -873,7 +864,7 @@
     "solUrl": "soluciones.html#integraciones-erp"
   },
   "portatil": {
-    "img": "motum-portatil",
+    "img": "caja-rojo-izq",
     "tag": "Activos móviles",
     "title": "Motum Portátil",
     "desc": "Seguimiento rápido de activos: se coloca y retira con imanes, y se recarga para uso continuo.",
@@ -887,7 +878,7 @@
     "solUrl": "soporte.html"
   },
   "tag": {
-    "img": "motum-tag",
+    "img": "tracto-azul",
     "tag": "Compra en línea",
     "title": "Motum Tag",
     "desc": "Rastreador ultracompacto y sin cables que se localiza con la red Motum Network, sin tarjeta SIM. Pago único con 24 meses de servicio incluidos.",
@@ -904,7 +895,7 @@
     "buy": "tag"
   },
   "plug": {
-    "img": "motum-plug-clon",
+    "img": "caja-gris",
     "tag": "Flotas mixtas",
     "title": "Motum Plug | Clon",
     "desc": "Centraliza el monitoreo de unidades con equipos de distintos proveedores.",
@@ -924,7 +915,7 @@
       const data = specsData[key];
       if (!data) return;
       lastFocus = document.activeElement;
-      document.getElementById('modal-img').src = `imagenes/productos/equipos/${data.img}.webp`;
+      document.getElementById('modal-img').src = `imagenes/productos/unidades/${data.img}.webp`;
       document.getElementById('modal-tag').textContent = data.tag;
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-desc').textContent = data.desc;

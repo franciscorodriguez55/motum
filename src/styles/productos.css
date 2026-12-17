@@ -929,3 +929,54 @@
 @media (max-width: 960px) {
   .pd-dock__cambiar { margin: 4px calc(var(--gutter-x) - 0.75rem) 0; }
 }
+
+/* ============ EQUIPOS SIN FOTO: UNIDADES Y PUNTOS DE INSTALACIÓN ============ */
+/* Por seguridad no se muestran fotos de los equipos: cada uno se señala en la unidad, con un punto donde va instalado */
+.pd-punto {
+  position: absolute; left: var(--x); top: var(--y); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: #9DCEFF; border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 6px rgba(157, 206, 255, 0.28), 0 0 0 12px rgba(157, 206, 255, 0.12), 0 2px 6px rgba(6, 39, 70, 0.5);
+}
+.pd-etiqueta {
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 6px 13px 6px 6px; border-radius: 10px; background: rgba(255, 255, 255, 0.97); border: 1px solid rgba(157, 206, 255, 0.9);
+  box-shadow: 0 8px 22px rgba(4, 18, 42, 0.3); font-family: var(--font-texto); font-size: clamp(11px, 0.9vw, 13px); font-weight: 600; line-height: 1.2; color: #062746;
+}
+.pd-etiqueta__ic { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #062746; color: #9DCEFF; }
+.pd-etiqueta__ic svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+/* Banner: las funciones se acomodan alrededor del vehículo (coordenadas en % del vehículo) */
+.pd-puntos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pd-puntos__lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: pd-aparece 0.8s ease 1.3s backwards; }
+.pd-puntos__lineas line { stroke: rgba(157, 206, 255, 0.75); stroke-width: 1.3; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.pd-puntos__lista { list-style: none; margin: 0; padding: 0; }
+.pd-puntos__lista li { position: absolute; inset: 0; animation: pd-aparece 0.8s ease backwards; animation-delay: calc(1.3s + var(--i) * 0.12s); }
+.pd-puntos .pd-etiqueta { position: absolute; left: var(--cx); top: var(--cy); transform: translate(-50%, -50%); }
+@media (min-width: 961px) { .pd-escena__producto { display: none; } }
+@media (max-width: 960px) { .pd-puntos { display: none; } }
+
+/* Tarjetas: cada equipo en una unidad distinta */
+.pd-unidad { position: relative; width: 92%; }
+.pd-shop__media .pd-unidad img, .pd-unidad img {
+  display: block; width: 100%; height: auto; max-width: none; max-height: none; margin: 0; object-fit: contain;
+  filter: drop-shadow(0 12px 12px rgba(6, 39, 70, 0.18)); transition: none;
+}
+.pd-shop:hover .pd-shop__media .pd-unidad img { transform: none; }
+.pd-shop .pd-unidad { transition: transform 0.35s ease; }
+.pd-shop:hover .pd-unidad { transform: translateY(-4px); }
+.pd-unidad__punto { position: absolute; left: var(--x); top: var(--y); }
+.pd-unidad .pd-punto { left: 0; top: 0; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: #062746; border-width: 2.5px; box-shadow: 0 0 0 5px rgba(157, 206, 255, 0.55), 0 0 0 10px rgba(157, 206, 255, 0.22); }
+.pd-unidad .pd-etiqueta { position: absolute; top: 0; left: 18px; transform: translateY(-50%); gap: 6px; padding: 4px 10px 4px 4px; border-radius: 8px; font-size: 11.5px; box-shadow: 0 6px 14px rgba(6, 39, 70, 0.14); }
+.pd-unidad__punto.is-izq .pd-etiqueta { left: auto; right: 18px; }
+.pd-unidad .pd-etiqueta__ic { width: 20px; height: 20px; border-radius: 5px; }
+.pd-unidad .pd-etiqueta__ic svg { width: 12px; height: 12px; stroke-width: 2; }
+.pd-promo__visual .pd-unidad--promo { width: min(52%, 360px); margin-left: 22%; }
+.pd-promo__visual .pd-unidad--promo img { width: 100%; margin: 0; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.35)); }
+.spec-modal__media img[src*="/unidades/"] { width: min(100%, 300px); height: auto; }
+@media (max-width: 600px) { .pd-unidad .pd-etiqueta { font-size: 0; gap: 0; padding: 3px; } } /* en celular solo el ícono, para no salirse de la tarjeta */
+@media (prefers-reduced-motion: reduce) { .pd-puntos__lineas, .pd-puntos__lista li { animation: none; } .pd-shop .pd-unidad { transition: none; } }
+@media (min-width: 961px) and (max-width: 1280px) {
+  .pd-puntos .pd-etiqueta { gap: 6px; padding: 4px 9px 4px 4px; border-radius: 8px; font-size: 10.5px; }
+  .pd-puntos .pd-etiqueta__ic { width: 20px; height: 20px; border-radius: 5px; }
+  .pd-puntos .pd-etiqueta__ic svg { width: 12px; height: 12px; }
+}

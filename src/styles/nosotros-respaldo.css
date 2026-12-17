@@ -1,5 +1,5 @@
 /* ================================================================= */
-/* NOSOTROS: alianzas, certificaciones, normativas y blindaje         */
+/* NOSOTROS: certificaciones, normativas y blindaje         */
 /* ================================================================= */
 .respaldo { padding-block: clamp(3.75rem, 7vw, 6.5rem); overflow: hidden; }
 .respaldo--blanco { background: #FFFFFF; }
@@ -9,7 +9,7 @@
 .respaldo .eyebrow-pill { margin-bottom: 1rem; }
 .respaldo--celeste .eyebrow-pill { background: #FFFFFF; }
 .respaldo__cabeza { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem clamp(2rem, 6vw, 6rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.respaldo__cabeza > p, .alianzas p { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.65; color: var(--pizarra-motum); }
+.respaldo__cabeza > p { font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.65; color: var(--pizarra-motum); }
 .respaldo__cabeza strong { color: var(--tinta); }
 
 /* Reconocimiento Frost & Sullivan: el fondo del sello es el mismo color del logo */
@@ -24,15 +24,6 @@
 .premio__sello { display: grid; place-items: center; padding: clamp(2rem, 4vw, 4rem); background: #8cc2b5; }
 .premio__sello img { width: min(100%, 520px); height: auto; }
 
-/* Alianzas */
-.alianzas { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center; }
-.alianzas h2 { margin-bottom: 1.1rem; }
-.alianzas__logos { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; }
-.alianzas__logos li { display: grid; place-items: center; min-height: clamp(130px, 13vw, 190px); padding: 1rem; }
-.alianzas__logos li:nth-child(3n+2), .alianzas__logos li:nth-child(3n) { border-left: 1px solid var(--border-light); }
-.alianzas__logos li:nth-child(n+4) { border-top: 1px solid var(--border-light); }
-.alianzas__logos img { max-width: 100%; height: auto; filter: brightness(0) invert(17%) sepia(41%) saturate(2080%) hue-rotate(194deg) brightness(92%); opacity: 0.72; transition: opacity 0.25s ease; }
-.alianzas__logos li:hover img { opacity: 1; }
 
 /* Certificaciones: mosaico casi de orilla a orilla */
 .certificaciones { padding-bottom: clamp(0.5rem, 1vw, 1rem); }
@@ -67,15 +58,13 @@
   .premio { grid-template-columns: 1fr; }
   .premio__texto { padding: 3rem var(--gutter-x); }
   .premio__sello { padding: 2.5rem var(--gutter-x); }
-  .respaldo__cabeza, .alianzas { grid-template-columns: 1fr; }
+  .respaldo__cabeza { grid-template-columns: 1fr; }
   .certificaciones__mosaico { grid-template-columns: 1fr 1fr; }
   .norma { grid-template-columns: 1fr 1.3fr; }
   .norma p { grid-column: 1; }
   .norma ul { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 680px) {
-  .alianzas__logos { grid-template-columns: 1fr 1fr; }
-  .alianzas__logos li { border: 0 !important; }
   .certificaciones__mosaico, .norma, .blindaje { grid-template-columns: 1fr; }
   .certificado__logo { height: 72px; margin-bottom: 1.1rem; }
   .norma p, .norma ul { grid-column: 1; grid-row: auto; }

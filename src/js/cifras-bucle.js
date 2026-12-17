@@ -9,7 +9,7 @@ const SALIDA = 450; // desvanecido antes de repetir
 const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
 function leer(item) {
-  const el = item.querySelector('dd');
+  const el = item.querySelector('[data-cifra]') || item.querySelector('dd'); // data-cifra: solo esa parte cuenta
   const texto = el.textContent.trim();
   const [numero] = texto.match(/\d[\d,]*(?:\.\d+)?/);
   const decimales = (numero.split('.')[1] || '').length;

@@ -194,6 +194,8 @@
 [data-csm-reveal] { transition: opacity 0.6s ease, transform 0.6s ease; }
 .csm-oculto { opacity: 0; transform: translateY(32px); }
 @media (prefers-reduced-motion: reduce) { [data-csm-reveal] { transition: none; } }
+.csm-figures dd small { font-size: 0.52em; font-weight: 600; }
+@media (max-width: 480px) { .csm-figures[data-cifras-bucle] { column-gap: 0.75rem; } .csm-figures dd small { font-size: 0.46em; } .csm-figures[data-cifras-bucle] dd { font-size: 1.5rem; } }
 /* Cifras en bucle (src/js/cifras-bucle.js) */
 .cifras-bucle dd { font-variant-numeric: tabular-nums; }
 .cifras-bucle > div { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }

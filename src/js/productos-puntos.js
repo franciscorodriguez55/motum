@@ -19,6 +19,10 @@ function acomodar(escena) {
 
   const EW = escena.clientWidth, EH = escena.clientHeight;
   const minX = offsetEn(grupo, escena).x;              // a la izquierda está el texto del banner
+  // Techo: nada más arriba que el inicio del texto del banner, para que al bajar un poco la página
+  // la barra fija no tape las etiquetas
+  const ceja = escena.closest('.pd-bslide')?.querySelector('.pd-bslide__eyebrow');
+  const techo = Math.max(MARGEN, ceja ? ceja.getBoundingClientRect().top - escena.getBoundingClientRect().top - 6 : MARGEN);
   const etiquetas = [];
 
   for (const capa of capas) {
@@ -40,25 +44,29 @@ function acomodar(escena) {
 
   const dentro = e => {
     e.cx = Math.min(Math.max(e.cx, minX + MARGEN + e.w / 2), EW - MARGEN - e.w / 2);
-    e.cy = Math.min(Math.max(e.cy, MARGEN + e.h / 2), EH - MARGEN - e.h / 2);
+    e.cy = Math.min(Math.max(e.cy, techo + e.h / 2), EH - MARGEN - e.h / 2);
   };
   const chocan = (a, b) => Math.abs(a.cx - b.cx) < (a.w + b.w) / 2 + HUECO && Math.abs(a.cy - b.cy) < (a.h + b.h) / 2 + HUECO;
 
-  etiquetas.forEach(dentro);
-  // Si dos etiquetas se enciman, la de arriba sube hacia el espacio libre sobre el vehículo;
-  // si ya no cabe arriba, la de abajo baja
-  for (let vuelta = 0; vuelta < 12; vuelta++) {
-    let cambio = false;
-    etiquetas.sort((a, b) => b.cy - a.cy);               // de abajo hacia arriba
-    for (let i = 0; i < etiquetas.length; i++) for (let j = 0; j < i; j++) {
-      const abajo = etiquetas[j], arriba = etiquetas[i];
-      if (!chocan(abajo, arriba)) continue;
-      const sube = abajo.cy - (abajo.h + arriba.h) / 2 - HUECO;
-      if (sube - arriba.h / 2 >= MARGEN) arriba.cy = sube;
-      else abajo.cy = arriba.cy + (abajo.h + arriba.h) / 2 + HUECO;
-      dentro(arriba); dentro(abajo); cambio = true;
+  // Cada etiqueta toma el lugar libre más cercano a su posición de diseño:
+  // primero se prueban movimientos cortos y verticales, luego más lejanos y de lado
+  const pasosY = [0, -1, 1, -2, 2, -3, 3, -4, 4];
+  const pasosX = [0, -40, 40, -80, 80, -130, 130, -190, 190, -260, 260];
+  const opciones = [];
+  for (const py of pasosY) for (const dx of pasosX) opciones.push({ py, dx, costo: Math.abs(py) * 55 + Math.abs(dx) });
+  opciones.sort((a, b) => a.costo - b.costo);
+
+  const colocadas = [];
+  etiquetas.sort((a, b) => a.cy - b.cy);
+  for (const e of etiquetas) {
+    const x0 = e.cx, y0 = e.cy, paso = e.h + HUECO;
+    let elegida = null;
+    for (const o of opciones) {
+      e.cx = x0 + o.dx; e.cy = y0 + o.py * paso; dentro(e);
+      if (!colocadas.some(c => chocan(c, e))) { elegida = { cx: e.cx, cy: e.cy }; break; }
     }
-    if (!cambio) break;
+    if (elegida) Object.assign(e, elegida); else { e.cx = x0; e.cy = y0; dentro(e); }
+    colocadas.push(e);
   }
 
   for (const e of etiquetas) {
@@ -81,6 +89,9 @@ if (document.querySelector('.pd-puntos')) {
   window.addEventListener('load', programar);
   window.addEventListener('resize', programar);
   document.fonts?.ready.then(programar);
+  // Las etiquetas cambian de ancho cuando cargan su ícono o la tipografía
+  const medida = new ResizeObserver(programar);
+  document.querySelectorAll('.pd-puntos .pd-etiqueta').forEach(el => medida.observe(el));
   // Al cambiar de operación se muestra otra escena
   const banner = document.querySelector('.pd-banner');
   if (banner) new MutationObserver(programar).observe(banner, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], childList: true });

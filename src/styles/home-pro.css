@@ -245,6 +245,10 @@
   transition: filter 0.2s ease, opacity 0.2s ease;
 }
 .hp-partners__list li:hover img { filter: none; opacity: 1; }
+.hp-partners__list img[src*="logo-qualitas"], .hp-partners__list img[src*="logo-axa"] { height: 46px; }
+@media (min-width: 900px) {
+  .hp-partners__list { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; row-gap: 1.5rem; }
+}
 
 /* ============ SECCIONES ============ */
 .hp-section { padding: clamp(4rem, 8vw, 6.5rem) var(--gutter-x); }

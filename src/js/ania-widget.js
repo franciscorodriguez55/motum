@@ -48,15 +48,35 @@ var BTN = 84,
   RING = 38,
   MAXR = C - 1,
   TAU = Math.PI * 2;
-// Opacidad de la base blanca, del centro (0) al borde del lienzo (1)
+// Opacidad de la base blanca, del centro (0) al borde del lienzo (1).
+// Sólida solo detrás del logo; bajo el anillo se desvanece poco a poco para no marcar un contorno.
 var BASE_STOPS = [
   [0, 1],
-  [0.56, 1],
-  [0.64, 0.78],
-  [0.72, 0.34],
-  [0.78, 0.1],
-  [0.84, 0],
+  [0.38, 1],
+  [0.46, 0.86],
+  [0.54, 0.58],
+  [0.62, 0.3],
+  [0.7, 0.12],
+  [0.78, 0.035],
+  [0.88, 0],
   [1, 0],
+];
+// Trazos apilados de cada banda del anillo: [grosor, opacidad], de fuera hacia dentro.
+// Muchos pasos pequeños: con pocos, el borde de cada trazo se nota como una línea.
+var RING_LAYERS = [
+  [31, 0.016],
+  [27, 0.02],
+  [23.5, 0.024],
+  [20, 0.03],
+  [17, 0.036],
+  [14.5, 0.045],
+  [12, 0.06],
+  [10, 0.08],
+  [8, 0.11],
+  [6.2, 0.16],
+  [4.6, 0.24],
+  [3.2, 0.34],
+  [1.9, 0.48],
 ];
 function rand(a, b) {
   return a + Math.random() * (b - a);
@@ -370,7 +390,8 @@ function plasma(cv) {
     p.col = ra(p.c, 1);
   });
   function resize() {
-    dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 3);
+    // Tope de 1.5: el lienzo lleva blur, más resolución no se nota y cuesta el doble (el logo va aparte)
+    dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 1.5);
     cv.width = Math.round(SZ * dpr);
     cv.height = Math.round(SZ * dpr);
     if (!run) draw(time || 2.4);
@@ -509,13 +530,13 @@ function plasma(cv) {
   function drawSpeakingBars(t, mix) {
     if (mix <= 0.01) return;
     var bars = [
-      { xOff: -24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.lavanda, speed: 2.6, phase: 0.2 },
-      { xOff: -16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.indigo, glow: P.lavanda, speed: 3.2, phase: 1.1 },
-      { xOff: -8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.azul, glow: P.lavanda, speed: 3.7, phase: 2.0 },
-      { xOff: 0, baseH: 21.5, amp: 8.5, w: 4.2, col: P.profundo, glow: P.lavanda, speed: 4.1, phase: 0.7 },
-      { xOff: 8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.azul, glow: P.lavanda, speed: 3.7, phase: 2.0 },
-      { xOff: 16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.indigo, glow: P.lavanda, speed: 3.2, phase: 1.1 },
-      { xOff: 24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.lavanda, speed: 2.6, phase: 0.2 },
+      { xOff: -24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.indigo, speed: 2.6, phase: 0.2 },
+      { xOff: -16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.lavanda, glow: P.indigo, speed: 3.2, phase: 1.1 },
+      { xOff: -8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.niebla, glow: P.lavanda, speed: 3.7, phase: 2.0 },
+      { xOff: 0, baseH: 21.5, amp: 8.5, w: 4.2, col: P.niebla, glow: P.lavanda, speed: 4.1, phase: 0.7 },
+      { xOff: 8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.niebla, glow: P.lavanda, speed: 3.7, phase: 2.0 },
+      { xOff: 16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.lavanda, glow: P.indigo, speed: 3.2, phase: 1.1 },
+      { xOff: 24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.indigo, speed: 2.6, phase: 0.2 },
     ];
 
     ctx.save();
@@ -571,15 +592,16 @@ function plasma(cv) {
     drawRadarSweep(t);
 
     if (ringVisibility > 0.01) {
-      g = ctx.createRadialGradient(C, C, RING - 10 + radiusOffset * 0.35, C, C, RING + 20 + radiusOffset);
+      g = ctx.createRadialGradient(C, C, RING - 10 + radiusOffset * 0.35, C, C, RING + 34 + radiusOffset);
       g.addColorStop(0, rg(P.lavanda, 0));
-      g.addColorStop(0.45, rg(P.niebla, (0.24 + pulse * 0.14) * ringVisibility));
-      g.addColorStop(0.65, rg(P.violeta, (0.12 + pulse * mood.haloBoost * 0.45) * ringVisibility));
-      g.addColorStop(0.84, rg(P.indigo, (0.12 + pulse * mood.haloBoost * 0.35) * ringVisibility));
+      g.addColorStop(0.3, rg(P.niebla, (0.24 + pulse * 0.14) * ringVisibility));
+      g.addColorStop(0.45, rg(P.violeta, (0.1 + pulse * mood.haloBoost * 0.45) * ringVisibility));
+      g.addColorStop(0.6, rg(P.indigo, (0.07 + pulse * mood.haloBoost * 0.35) * ringVisibility));
+      g.addColorStop(0.8, rg(P.indigo, 0.02 * ringVisibility));
       g.addColorStop(1, rg(P.indigo, 0));
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(C, C, RING + 20 + Math.max(0, radiusOffset), 0, TAU);
+      ctx.arc(C, C, RING + 34 + radiusOffset, 0, TAU);
       ctx.fill();
     }
 
@@ -596,8 +618,8 @@ function plasma(cv) {
           cr = Math.cos(rot),
           sr = Math.sin(rot);
         ctx.beginPath();
-        for (var s = 0; s <= 150; s++) {
-          var th = (s / 150) * TAU,
+        for (var s = 0; s <= 96; s++) {
+          var th = (s / 96) * TAU,
             r =
               q.rx +
               radiusOffset * 0.4 +
@@ -611,21 +633,11 @@ function plasma(cv) {
         }
         ctx.closePath();
         ctx.strokeStyle = grad(q, t);
-        ctx.lineWidth = q.wid * 24;
-        ctx.globalAlpha = 0.065 * ringVisibility;
-        ctx.stroke();
-        ctx.lineWidth = q.wid * 15;
-        ctx.globalAlpha = 0.12 * ringVisibility;
-        ctx.stroke();
-        ctx.lineWidth = q.wid * 9;
-        ctx.globalAlpha = 0.24 * ringVisibility;
-        ctx.stroke();
-        ctx.lineWidth = q.wid * 5;
-        ctx.globalAlpha = 0.44 * ringVisibility;
-        ctx.stroke();
-        ctx.lineWidth = q.wid * 2.2;
-        ctx.globalAlpha = 0.68 * ringVisibility;
-        ctx.stroke();
+        for (var l = 0; l < RING_LAYERS.length; l++) {
+          ctx.lineWidth = q.wid * RING_LAYERS[l][0];
+          ctx.globalAlpha = RING_LAYERS[l][1] * ringVisibility;
+          ctx.stroke();
+        }
       });
     }
 
@@ -649,10 +661,13 @@ function plasma(cv) {
   // Base blanca detrás de todo lo dibujado: el logo es azul marino y el anillo translúcido,
   // así que sin ella se pierden sobre fondos oscuros. Sobre blanco no se nota.
   // Va al final y con destination-over porque drawRadarSweep borra el centro del lienzo.
+  // Al hablar se retira: las barras son claras al centro y el logo está oculto.
   function drawBase() {
+    var mix = 1 - mood.speakMix;
+    if (mix <= 0.01) return;
     var g = ctx.createRadialGradient(C, C, 0, C, C, MAXR);
     BASE_STOPS.forEach(function (s) {
-      g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] + ')');
+      g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] * mix + ')');
     });
     ctx.globalCompositeOperation = 'destination-over';
     ctx.fillStyle = g;

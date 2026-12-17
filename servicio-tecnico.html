@@ -48,10 +48,10 @@
 
     <section class="csm-band" aria-label="Servicios realizados y tiempos de atención">
       <div class="st-banda" data-csm-reveal>
-        <p class="st-cifra"><strong>5,626</strong> servicios realizados</p>
+        <p class="st-cifra" data-cifras-bucle><strong data-cifra>5,626</strong> servicios realizados</p>
         <ul>
-          <li><h3>Servicios locales</h3><p>Atención en menos de 48 horas.</p></li>
-          <li><h3>Servicios foráneos</h3><p>Atención en menos de 72 horas.</p></li>
+          <li><h3>Servicios locales</h3><p class="st-tiempo"><small>Menos de</small> 48 h</p><p>de tiempo de atención</p></li>
+          <li><h3>Servicios foráneos</h3><p class="st-tiempo"><small>Menos de</small> 72 h</p><p>de tiempo de atención</p></li>
           <li><h3>Reportes de servicio</h3><p>Cada visita genera una hoja digital con evidencia y validación.</p></li>
         </ul>
       </div>
@@ -145,5 +145,6 @@
   <load src="src/partials/footer.html" />
   <script type="module" src="/src/js/main.js"></script>
   <script type="module" src="/src/js/csm.js"></script>
+  <script type="module" src="/src/js/cifras-bucle.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // Cifras en bucle, con el mismo ritmo que las de Inicio: cuentan de 0 a su valor una por una,
 // se quedan fijas y el ciclo se repite mientras la franja esté en pantalla.
-// Uso: data-cifras-bucle en el <dl>. Sin JavaScript, o con menos movimiento, se ven fijas.
+// Uso: data-cifras-bucle en el contenedor; cada hijo es una cifra (su <dd>, o la parte marcada con data-cifra). Sin JavaScript, o con menos movimiento, se ven fijas.
 const CONTEO = 1100; // lo que tarda en contar cada cifra
 const RESPIRO = 150; // antes de pasar a la siguiente
 const PAUSA = 10000; // todas fijas antes de repetir
@@ -9,7 +9,7 @@ const SALIDA = 450; // desvanecido antes de repetir
 const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
 
 function leer(item) {
-  const el = item.querySelector('[data-cifra]') || item.querySelector('dd'); // data-cifra: solo esa parte cuenta
+  const el = item.matches('[data-cifra]') ? item : item.querySelector('[data-cifra]') || item.querySelector('dd'); // data-cifra: solo esa parte cuenta
   const texto = el.textContent.trim();
   const [numero] = texto.match(/\d[\d,]*(?:\.\d+)?/);
   const decimales = (numero.split('.')[1] || '').length;

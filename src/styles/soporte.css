@@ -198,9 +198,9 @@
 @media (max-width: 480px) { .csm-figures[data-cifras-bucle] { column-gap: 0.75rem; } .csm-figures dd small { font-size: 0.46em; } .csm-figures[data-cifras-bucle] dd { font-size: 1.5rem; } }
 /* Cifras en bucle (src/js/cifras-bucle.js) */
 .cifras-bucle dd { font-variant-numeric: tabular-nums; }
-.cifras-bucle > div { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
+.cifras-bucle > * { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
 .cifras-bucle > .es-visible { opacity: 1; transform: none; }
-@media print { .csm-oculto, .cifras-bucle > div { opacity: 1; transform: none; } }
+@media print { .csm-oculto, .cifras-bucle > * { opacity: 1; transform: none; } }
 
 /* ================================================================= */
 /* CUSTOMER SUCCESS                                                   */
@@ -405,6 +405,8 @@
 .st-banda li + li { border-left-color: rgba(255, 255, 255, 0.3); }
 :is(.st-banda, .st-tablero) h3 { font-size: 1.08rem; line-height: 1.35; margin-bottom: 0.4rem; }
 :is(.st-banda, .st-tablero) li p { font-size: 0.95rem; line-height: 1.55; }
+.st-banda .st-tiempo { margin: 0.35rem 0 0.15rem; font-family: var(--font-titulos); font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.1; color: #9dceff; white-space: nowrap; }
+.st-banda .st-tiempo small { font-size: 0.5em; font-weight: 600; color: #FFFFFF; }
 .st-tablero li p { color: var(--pizarra-motum); }
 .st-tablero + .st-tablero { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .st-tablero .st-cifra { display: grid; align-content: center; min-height: 180px; padding: 1.5rem; border-radius: 20px; color: #FFFFFF; }

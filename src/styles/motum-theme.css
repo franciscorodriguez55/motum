@@ -458,6 +458,7 @@ html.perfil-cliente [data-para="nuevo"] { display: none !important; }
   color: var(--text-primary);
   transition: background-color 0.16s ease;
 }
+.mega-link[hidden] { display: none; }
 .mega-link:hover { background: var(--bg-soft); }
 .mega-link strong {
   display: flex;

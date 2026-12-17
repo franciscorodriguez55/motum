@@ -21,7 +21,7 @@
     <nav class="pd-subnav" aria-label="Secciones de productos">
       <div class="pd-subnav__inner">
         <a href="#por-operacion">Por tipo de operación</a>
-        <a href="#pilares">Por pilar</a>
+        <a href="#pilares" data-catalogo>Por pilar</a>
         <a href="#equipos">Equipos y licencias</a>
         <a href="#respaldo">Respaldo</a>
       </div>
@@ -77,6 +77,7 @@
           </button>
           </div>
         </div>
+        <button type="button" class="pd-dock__cambiar" data-ver-todo hidden><i data-lucide="repeat"></i>Ver otras operaciones</button>
       </div>
     </section>
     <!-- Portada de cada operación: reemplaza a la de Autotransporte federal al elegir otra o al llegar desde el menú (?operacion=…) -->
@@ -315,7 +316,7 @@
       </div>
     </section>
 
-    <section class="pd-section" id="pilares" aria-labelledby="pilares-title">
+    <section class="pd-section" id="pilares" data-catalogo aria-labelledby="pilares-title">
       <div class="pd-section__head pd-section__head--center">
         <h2 id="pilares-title" class="pd-h2">Encuentra lo que tu operación necesita</h2>
       </div>
@@ -484,7 +485,7 @@
       </div>
     </section>
 
-    <section class="pd-promo" aria-labelledby="promo-title">
+    <section class="pd-promo" data-catalogo="tag" aria-labelledby="promo-title">
       <!-- Precios y vigencia: src/data/tienda.js. PENDIENTE: confirmar si incluyen IVA y envío. -->
       <div class="pd-promo__panel">
         <p class="pd-promo__eyebrow">Compra en línea · Lanzamiento</p>
@@ -504,7 +505,7 @@
       </div>
     </section>
 
-    <section class="pd-tiles" aria-label="Destacados">
+    <section class="pd-tiles" data-catalogo aria-label="Destacados">
       <a class="pd-tile pd-tile--top pd-tile--abajo pd-tile--cabina" href="#card-maxcam" style="background-image:url('/imagenes/home/reto-seguridad-foto.webp')">
         <div class="pd-tile__copy">
           <h3 class="pd-tile__title">Ve lo que pasa en el camino y en la cabina</h3>
@@ -521,7 +522,7 @@
       </a>
     </section>
 
-    <section class="pd-section pd-section--tono pd-acc" id="accesorios" aria-label="Accesorios">
+    <section class="pd-section pd-section--tono pd-acc" id="accesorios" data-catalogo aria-label="Accesorios">
       <div class="pd-acc__grid">
         <a class="pd-tile pd-tile--side" href="#shelf-accesorios" style="background-image:url('/imagenes/productos/operaciones/banner-refrigerado.webp')">
           <div class="pd-tile__copy">
@@ -559,6 +560,7 @@
       <div class="pd-section__head">
         <h2 id="equipos-title" class="pd-h2">Todos los equipos</h2>
         <p class="pd-lead">El detalle de cada pieza, para tu equipo de mantenimiento o compras. Compatibles con las principales marcas: Freightliner, Kenworth, International, Volvo, Scania, Mercedes-Benz, Isuzu y más.</p>
+        <button type="button" class="pd-btn pd-btn--link" data-ver-todo hidden>Ver todos los equipos <i data-lucide="arrow-right"></i></button>
       </div>
       <div class="pd-shop-carousel" data-shop-carousel>
       <div class="pd-shop-track" tabindex="0" aria-label="Todos los equipos, desplázate para ver más">
@@ -1010,7 +1012,7 @@
       fila.scrollTo({ left: tab.offsetLeft - parseFloat(getComputedStyle(fila).paddingLeft), behavior: 'auto' });
     }
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => selectSector(t));
+      t.addEventListener('click', () => elegirGiro(claveDe(t)));
       t.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (d) { e.preventDefault(); selectSector(tabs[(i + d + tabs.length) % tabs.length], true); }
@@ -1021,12 +1023,66 @@
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // productos.html?operacion=reparto → la página abre desde el inicio, con la portada y la pestaña de esa operación
-    let fromQuery = new URLSearchParams(location.search).get('operacion');
-    if (fromQuery === 'largo-recorrido') fromQuery = 'autotransporte-federal'; // enlaces anteriores
-    if (fromQuery && tabFor(fromQuery)) {
-      selectSector(tabFor(fromQuery));
+    // GIRO ELEGIDO: con un giro, la página muestra solo su portada animada, su solución y sus equipos.
+    // El giro sale de ?operacion= (menú) o, si no viene, de la industria elegida en la bienvenida.
+    // ?operacion=todas, o "Ver otras operaciones", muestra la página completa.
+    // Los equipos de cada giro son los de su lista "Tu solución incluye": al editarla cambia también el catálogo.
+    const claveDe = (t) => t.getAttribute('aria-controls').replace('sector-', '');
+    const normalizar = (key) => key === 'largo-recorrido' ? 'autotransporte-federal' : key; // enlaces y perfiles anteriores
+    const equiposEn = (el) => Array.from(el.querySelectorAll('[onclick^="openSpecModal"]'), b => b.getAttribute('onclick').match(/'(.+?)'/)[1]);
+    const tituloEquipos = document.getElementById('equipos-title');
+    const fuera = (el, si) => el.classList.toggle('pd-fuera-de-giro', si);
+
+    function verGiro(key) { // sin key: página completa
+      const tab = key && tabFor(key);
+      if (tab) selectSector(tab);
+      const equipos = tab ? equiposEn(document.getElementById('sector-' + key)) : null;
+      tabs.forEach(t => fuera(t, !!tab && t !== tab));
+      document.querySelector('.pd-dock').classList.toggle('pd-dock--fijo', !!tab);
+      document.getElementById('operacion-title').textContent = tab ? 'Tu tipo de operación' : '¿Qué tipo de operación tienes?';
+      document.querySelectorAll('[data-ver-todo]').forEach(b => { b.hidden = !tab; });
+      document.querySelectorAll('[data-catalogo]').forEach(s => fuera(s, !!tab && !equipos.includes(s.dataset.catalogo)));
+      document.querySelectorAll('.pd-shop-track > article').forEach(c => fuera(c, !!tab && !equiposEn(c).some(e => equipos.includes(e))));
+      tituloEquipos.textContent = tab ? 'Equipos para tu operación' : 'Todos los equipos';
+      document.querySelector('.pd-shop-track').scrollLeft = 0;
+      window.dispatchEvent(new Event('resize')); // el carrusel recalcula sus páginas
     }
+    // Elección hecha en esta página: queda en la dirección para conservarla al recargar o compartir
+    function elegirGiro(key) {
+      const url = new URL(location.href);
+      url.searchParams.set('operacion', key || 'todas');
+      url.hash = '';
+      try { history.replaceState(null, '', url); } catch { /* */ }
+      verGiro(key);
+    }
+    document.querySelectorAll('[data-ver-todo]').forEach(b => b.addEventListener('click', () => {
+      const enPortada = !!b.closest('.pd-dock');
+      elegirGiro(null);
+      if (enPortada) tabs.find(t => t.tabIndex === 0).focus({ preventScroll: true });
+      else {
+        document.getElementById('equipos').scrollIntoView({ behavior: 'instant' });
+        document.querySelector('.pd-shop-track').focus({ preventScroll: true });
+      }
+    }));
+    function giroDelPerfil() {
+      try { return normalizar((JSON.parse(localStorage.getItem('motum-visitante') || 'null') || {}).industria); } catch { return ''; }
+    }
+    // Si un enlace apunta a algo que el giro oculta (p. ej. #card-hibrido), se muestra la página completa
+    function destinoOculto() {
+      const destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (!destino || !destino.closest('.pd-fuera-de-giro')) return;
+      verGiro(null);
+      destino.scrollIntoView({ behavior: 'instant' });
+    }
+    const operacion = normalizar(new URLSearchParams(location.search).get('operacion'));
+    if (operacion === 'todas') {
+      if (tabFor(giroDelPerfil())) selectSector(tabFor(giroDelPerfil()));
+    } else {
+      const giro = [operacion, giroDelPerfil()].find(k => k && tabFor(k));
+      if (giro) verGiro(giro);
+    }
+    // "Cambiar mis datos" en la barra de clientes: la página se ajusta al nuevo giro
+    window.addEventListener('motum:visitante', (e) => elegirGiro(tabFor(e.detail.industria) ? e.detail.industria : null));
     // "Ver solución": abre la pestaña de esa operación
     document.addEventListener('click', (e) => {
       const a = e.target.closest('[data-go-sector]');
@@ -1040,10 +1096,11 @@
     // Enlaces antiguos con #sector-…
     function sectorFromHash() {
       const t = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
-      if (t) { selectSector(t); document.getElementById('por-operacion').scrollIntoView(); }
+      if (t) { verGiro(claveDe(t)); document.getElementById('por-operacion').scrollIntoView(); }
     }
     sectorFromHash();
-    window.addEventListener('hashchange', sectorFromHash);
+    destinoOculto();
+    window.addEventListener('hashchange', () => { sectorFromHash(); destinoOculto(); });
   </script>
   <script>
     // Carrusel de "Todos los equipos": flechas y puntitos por página
@@ -1052,16 +1109,18 @@
       const dots = box.querySelector('.pd-shop-dots');
       const [prev, next] = box.querySelectorAll('.pd-shop-arrow');
       const paso = () => {
-        const card = track.querySelector('.pd-shop');
+        const visibles = Array.from(track.children).filter(c => !c.classList.contains('pd-fuera-de-giro'));
+        const card = visibles[0];
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         const porVista = Math.max(1, Math.round((track.clientWidth + gap) / (card.offsetWidth + gap)));
-        return { ancho: (card.offsetWidth + gap) * porVista, paginas: Math.ceil(track.children.length / porVista) };
+        return { ancho: (card.offsetWidth + gap) * porVista, paginas: Math.ceil(visibles.length / porVista) };
       };
       const pintar = () => {
         const { ancho, paginas } = paso();
         if (dots.children.length !== paginas) dots.innerHTML = '<span></span>'.repeat(paginas);
         const actual = Math.min(paginas - 1, Math.round(track.scrollLeft / ancho));
         Array.from(dots.children).forEach((d, i) => d.classList.toggle('is-active', i === actual));
+        box.querySelector('.pd-shop-controls').hidden = paginas < 2;
         prev.disabled = track.scrollLeft <= 4;
         next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
       };

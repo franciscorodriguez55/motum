@@ -48,8 +48,29 @@ function aplicarMenuPerfil(tipo) {
   document.documentElement.classList.toggle('perfil-cliente', tipo === 'cliente');
 }
 
+// Menú Productos: con giro elegido solo aparece ese, más el enlace para ver los demás
+function aplicarMenuGiro(industria) {
+  const menu = document.getElementById('mega-productos');
+  if (!menu) return;
+  menu.querySelector('[data-giro-propio]')?.remove();
+  const giros = Array.from(menu.querySelectorAll('[data-giro]'));
+  const propio = giros.find(a => a.dataset.giro === industria);
+  const titulo = menu.querySelector('[data-giro-titulo]');
+  giros.forEach(a => { a.hidden = !!propio; });
+  menu.querySelector('[data-giro-otros]').hidden = !propio;
+  titulo.textContent = propio ? 'Tu tipo de operación' : 'Por tipo de operación';
+  if (!propio) return;
+  // Copia en la primera columna, para que no quede un hueco cuando el giro está en la segunda
+  const copia = propio.cloneNode(true);
+  copia.hidden = false;
+  copia.removeAttribute('data-giro');
+  copia.setAttribute('data-giro-propio', '');
+  titulo.insertAdjacentElement('afterend', copia);
+}
+
 function guardarPerfil(perfil) {
   aplicarMenuPerfil(perfil.tipo);
+  aplicarMenuGiro(perfil.industria);
   try { localStorage.setItem(KEY, JSON.stringify(perfil)); } catch { /* sin almacenamiento */ }
   // Punto de integración con el CRM / analítica
   window.dispatchEvent(new CustomEvent('motum:visitante', { detail: perfil }));
@@ -315,6 +336,7 @@ export function initBienvenida() {
   });
   const perfil = leerPerfil();
   aplicarMenuPerfil(perfil && perfil.tipo);
+  aplicarMenuGiro(perfil && perfil.industria);
   const esInicio = document.body.classList.contains('home-pro');
   const esNosotros = /nosotros\.html$/.test(location.pathname);
 

@@ -910,3 +910,22 @@
 
 #por-operacion { scroll-margin-top: calc(var(--header-row-h) + 57px); }
 .pd-solucion { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+/* ============ GIRO ELEGIDO ============ */
+/* Con un giro elegido solo se ve lo suyo; "Ver otras operaciones" regresa la página completa */
+.pd-fuera-de-giro, .pd-dock__cambiar[hidden], .pd-btn[hidden], .pd-shop-controls[hidden] { display: none !important; }
+.pd-dock--fijo { grid-template: "titulo titulo" auto "opciones cambiar" auto / minmax(0, 360px) auto; justify-content: start; }
+.pd-dock--fijo .pd-sectors { grid-template-columns: minmax(0, 1fr); }
+.pd-dock--fijo .pd-sector { cursor: default; }
+.pd-dock__cambiar {
+  grid-area: cambiar; display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 44px; padding: 0 0.75rem;
+  font: inherit; font-size: 0.92rem; font-weight: 600; color: #FFFFFF;
+  background: none; border: 0; border-radius: 10px; cursor: pointer;
+}
+.pd-dock__cambiar svg { width: 18px; height: 18px; color: var(--celeste); }
+.pd-dock__cambiar:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pd-dock__cambiar:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
+@media (max-width: 960px) {
+  .pd-dock__cambiar { margin: 4px calc(var(--gutter-x) - 0.75rem) 0; }
+}

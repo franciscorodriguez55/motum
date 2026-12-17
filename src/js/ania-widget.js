@@ -48,6 +48,16 @@ var BTN = 84,
   RING = 38,
   MAXR = C - 1,
   TAU = Math.PI * 2;
+// Opacidad de la base blanca, del centro (0) al borde del lienzo (1)
+var BASE_STOPS = [
+  [0, 1],
+  [0.56, 1],
+  [0.64, 0.78],
+  [0.72, 0.34],
+  [0.78, 0.1],
+  [0.84, 0],
+  [1, 0],
+];
 function rand(a, b) {
   return a + Math.random() * (b - a);
 }
@@ -499,13 +509,13 @@ function plasma(cv) {
   function drawSpeakingBars(t, mix) {
     if (mix <= 0.01) return;
     var bars = [
-      { xOff: -24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.indigo, speed: 2.6, phase: 0.2 },
-      { xOff: -16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.lavanda, glow: P.indigo, speed: 3.2, phase: 1.1 },
-      { xOff: -8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.niebla, glow: P.lavanda, speed: 3.7, phase: 2.0 },
-      { xOff: 0, baseH: 21.5, amp: 8.5, w: 4.2, col: P.niebla, glow: P.lavanda, speed: 4.1, phase: 0.7 },
-      { xOff: 8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.niebla, glow: P.lavanda, speed: 3.7, phase: 2.0 },
-      { xOff: 16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.lavanda, glow: P.indigo, speed: 3.2, phase: 1.1 },
-      { xOff: 24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.indigo, speed: 2.6, phase: 0.2 },
+      { xOff: -24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.lavanda, speed: 2.6, phase: 0.2 },
+      { xOff: -16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.indigo, glow: P.lavanda, speed: 3.2, phase: 1.1 },
+      { xOff: -8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.azul, glow: P.lavanda, speed: 3.7, phase: 2.0 },
+      { xOff: 0, baseH: 21.5, amp: 8.5, w: 4.2, col: P.profundo, glow: P.lavanda, speed: 4.1, phase: 0.7 },
+      { xOff: 8, baseH: 15.5, amp: 7.0, w: 3.8, col: P.azul, glow: P.lavanda, speed: 3.7, phase: 2.0 },
+      { xOff: 16, baseH: 10.5, amp: 4.8, w: 3.6, col: P.indigo, glow: P.lavanda, speed: 3.2, phase: 1.1 },
+      { xOff: 24, baseH: 5.5, amp: 2.2, w: 3.4, col: P.indigo, glow: P.lavanda, speed: 2.6, phase: 0.2 },
     ];
 
     ctx.save();
@@ -633,7 +643,22 @@ function plasma(cv) {
       ctx.fill();
     });
     ctx.globalAlpha = 1;
+    drawBase();
     ctx.globalCompositeOperation = 'source-over';
+  }
+  // Base blanca detrás de todo lo dibujado: el logo es azul marino y el anillo translúcido,
+  // así que sin ella se pierden sobre fondos oscuros. Sobre blanco no se nota.
+  // Va al final y con destination-over porque drawRadarSweep borra el centro del lienzo.
+  function drawBase() {
+    var g = ctx.createRadialGradient(C, C, 0, C, C, MAXR);
+    BASE_STOPS.forEach(function (s) {
+      g.addColorStop(s[0], 'rgba(255,255,255,' + s[1] + ')');
+    });
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(C, C, MAXR, 0, TAU);
+    ctx.fill();
   }
   function frame(now) {
     if (!run) return;

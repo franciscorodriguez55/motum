@@ -25,7 +25,8 @@ export default defineConfig({
         articulo: resolve(__dirname, 'articulo.html'),
         soporte: resolve(__dirname, 'soporte.html'),
         centroSoluciones: resolve(__dirname, 'centro-de-soluciones.html'),
-        customerSuccess: resolve(__dirname, 'customer-success.html'),
+        customerExperience: resolve(__dirname, 'customer-experience.html'),
+        customerSuccess: resolve(__dirname, 'customer-success.html'), // redirige a customer-experience.html
         centroInteligencia: resolve(__dirname, 'centro-de-inteligencia.html'),
         servicioTecnico: resolve(__dirname, 'servicio-tecnico.html'),
         ania: resolve(__dirname, 'ania.html'),

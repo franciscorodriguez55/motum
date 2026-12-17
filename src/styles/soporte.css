@@ -203,7 +203,7 @@
 @media print { .csm-oculto, .cifras-bucle > * { opacity: 1; transform: none; } }
 
 /* ================================================================= */
-/* CUSTOMER SUCCESS                                                   */
+/* CUSTOMER EXPERIENCE                                                */
 /* ================================================================= */
 .csm-hero--cs { --portada: url('/imagenes/soporte/cs-portada.webp'); --encuadre: 30%; }
 

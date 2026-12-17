@@ -340,13 +340,9 @@
 .cim-pasos { list-style: none; counter-reset: paso; display: grid; gap: 1.75rem; }
 .cim-pasos li { position: relative; padding-left: 68px; counter-increment: paso; }
 .cim-pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--azul-motum); color: #FFFFFF; font-size: 1.15rem; font-weight: 700; }
-.cim-pasos h3, .cim-datos h3, .cim-alianzas h3 { font-size: 1.12rem; line-height: 1.35; margin-bottom: 0.4rem; }
+.cim-pasos h3, .cim-datos h3 { font-size: 1.12rem; line-height: 1.35; margin-bottom: 0.4rem; }
 .cim-pasos a { color: var(--azul-motum); font-weight: 700; white-space: nowrap; }
 .cim-datos { padding: clamp(1.4rem, 2.6vw, 2.2rem); border-radius: 20px; background: #FFFFFF; }
-.cim-alianzas { display: flex; gap: 1.25rem; align-items: center; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 20px; background: var(--marino); color: #FFFFFF; }
-.cim-alianzas svg { width: 44px; height: 44px; flex-shrink: 0; stroke-width: 1.4; color: var(--celeste); }
-.csm-section .cim-alianzas p { color: rgba(242, 246, 251, 0.9); }
-.cim-alianzas h3 { color: #FFFFFF; }
 
 /* Fases */
 .cim-fases { background: var(--grad-profundo); color: #FFFFFF; }

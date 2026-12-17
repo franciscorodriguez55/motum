@@ -194,7 +194,11 @@
 [data-csm-reveal] { transition: opacity 0.6s ease, transform 0.6s ease; }
 .csm-oculto { opacity: 0; transform: translateY(32px); }
 @media (prefers-reduced-motion: reduce) { [data-csm-reveal] { transition: none; } }
-@media print { .csm-oculto { opacity: 1; transform: none; } }
+/* Cifras en bucle (src/js/cifras-bucle.js) */
+.cifras-bucle dd { font-variant-numeric: tabular-nums; }
+.cifras-bucle > div { opacity: 0; transform: translateY(10px); transition: opacity 420ms ease-out, transform 420ms ease-out; }
+.cifras-bucle > .es-visible { opacity: 1; transform: none; }
+@media print { .csm-oculto, .cifras-bucle > div { opacity: 1; transform: none; } }
 
 /* ================================================================= */
 /* CUSTOMER SUCCESS                                                   */
